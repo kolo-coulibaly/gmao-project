@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@carbon/styles/scss/config' with (
+    $use-flexbox-grid: true,
+    $font-path: '@ibm/plex'
+);
+@use '@carbon/styles';
+
+$feature-flags: (
+  grid-columns-16: true
+);
+
+
+html {
+    @include styles.theme(styles.$white);
+}
+
+@import './../node_modules/carbon-components/scss/globals/scss/styles.scss';
+@import './assets/scss/carbon-override';
+
+@import './../node_modules/bootstrap/scss/bootstrap.scss';
+
