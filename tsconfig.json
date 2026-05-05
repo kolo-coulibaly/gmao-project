@@ -22,6 +22,10 @@
       "@shared/*": ["./src/app/shared/*"]
     }
   },
+  
+  "references": [
+    { "path": "./tsconfig.spec.json" }
+  ],
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
