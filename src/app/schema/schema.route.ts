@@ -2,8 +2,18 @@ import { Routes } from "@angular/router";
 
 export const routes:Routes = [
     {
-        path: 'levels',
-        loadComponent: () => import('./levels/level-list/level-list.component').then(c =>c.LevelListComponent)
-        
+        path: '',
+        loadComponent: () => import('./schema/schema.component').then(c => c.SchemaComponent),
+        children: [
+             {
+                path: 'levels',
+                loadComponent: () => import('./levels/level-list/level-list.component').then(c =>c.LevelListComponent)
+            },
+            {
+                path: 'levels/create',
+                loadComponent: () => import('./levels/create-level/create-level.component').then(c => c.CreateLevelComponent)
+            }
+        ]
     }
+   
 ]

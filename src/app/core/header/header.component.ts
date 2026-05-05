@@ -4,20 +4,21 @@ import { RouterModule } from '@angular/router';
 
 import Notification20 from '@carbon/icons/es/notification/20';
 import UserAvatar20 from '@carbon/icons/es/user--avatar/20';
-// import AppSwitcher20 from '@carbon/icons/es/app-switcher/20';
-import {HeaderModule, IconModule, IconService, NavigationItem, ThemeModule, ThemeType, ToggleModule, UIShellModule} from 'carbon-components-angular'
+import Apps20 from '@carbon/icons/es/apps/20';
+import {HeaderModule, I18nModule, IconModule, IconService, NavigationItem, ThemeModule, ThemeType, ToggleModule, UIShellModule} from 'carbon-components-angular'
 import { SidebarComponent } from '../sidebar/sidebar.component';
 
 
 @Component({
   selector: 'app-header',
-  imports: [CommonModule, ThemeModule, RouterModule, HeaderModule, UIShellModule, IconModule, SidebarComponent],
+  imports: [CommonModule, ThemeModule, RouterModule,I18nModule, HeaderModule, UIShellModule, IconModule, SidebarComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent implements OnInit{
 
   @HostBinding('class.cds--header') headerClass = true;
+  @HostBinding("class.cds--switcher") switcher = true;
 
 
   
@@ -25,13 +26,13 @@ export class HeaderComponent implements OnInit{
   navigationItems: NavigationItem[] = [];
 
   hasHamburger: boolean = true;
-  active: boolean = true;
+  active: boolean = false;
   secondAction: boolean = true;
   hasActiveChild: boolean = true;
   theme:ThemeType = 'g100';
-
+  expand = true;
   constructor(protected iconService:IconService) {
-     this.iconService.registerAll([Notification20, UserAvatar20])
+     this.iconService.registerAll([Notification20, UserAvatar20, Apps20])
   }
 
 
@@ -41,43 +42,104 @@ export class HeaderComponent implements OnInit{
     this.navigationItems = [
      {
         type: "item",
-        content: "Catalog",
+        content: "Tableau de bord",
         route: ["catalog"],
+        isCurrentPage: true,
         href: "/catalog"
       },
-      {
-        type: "item",
-        content: "Docs",
-        isCurrentPage: true,
-       route: ['docs']
-      },
-      {
-        type: "item",
-        content: "Support",
-        route: ['support']
-      },
+
       {
         type: "menu",
-        title: "Manage",
+        title: "Maintenances",
         menuItems: [
           {
             route: [''],
             href: '',
             routeExtras: [''],
-            content: "Link 1",
-          },
-          {
-            route: [''],
-            href: '',
-         routeExtras: [''],
-            content: "Link 2",
+            content: "Correctives",
           },
           {
             route: [''],
             href: '',
             routeExtras: [''],
-            content: "Link 3",
+            content: "Predictives systematiques",
+          },
+          {
+            route: [''],
+            href: '',
+            routeExtras: [''],
+            content: "Prédictive conditionnelles",
           }
+          
+        ]
+     },
+      {
+        type: "menu",
+        title: "Interventions",
+        menuItems: [
+          {
+            route: [''],
+            href: '',
+            routeExtras: [''],
+            content: "Demande de OT",
+          },
+          {
+            route: [''],
+            href: '',
+            routeExtras: [''],
+            content: "Toutes les interventions",
+          }
+          
+        ]
+     },
+     {
+        type: "menu",
+        title: "Equipements",
+        menuItems: [
+          {
+            route: [''],
+            href: '',
+            routeExtras: [''],
+            content: "En service",
+          },
+          {
+            route: ['schemas/levels'],
+            href: '',
+            routeExtras: [''],
+            content: "Aboreseances",
+          },
+          {
+            route: [''],
+            href: '',
+            routeExtras: [''],
+            content: "Stock",
+          }
+          
+        ]
+     },
+       {
+        type: "menu",
+        title: "Parametrages",
+        menuItems: [
+          {
+            route: [''],
+            href: '',
+            routeExtras: [''],
+            content: "En service",
+          },
+          {
+            route: [''],
+            href: '',
+            routeExtras: [''],
+            content: "Aboreseances",
+          },
+          {
+            route: [''],
+            href: '',
+            routeExtras: [''],
+            content: "Stock",
+          }
+          
         ]
      }
     ]

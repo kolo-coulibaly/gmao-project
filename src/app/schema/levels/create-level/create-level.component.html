@@ -1,0 +1,136 @@
+<!-- <div ibmGrid class="cds--grid--full-width cds--grid--no-gutter create-level-page">
+	<div ibmRow class="create-level-page__header">
+		<div ibmCol [columnNumbers]="{ lg: 10, md: 8, sm: 4 }">
+			<h3 class="cds--productive-heading-04 create-level-page__heading">Creer un niveau</h3>
+			<p class="cds--body-long-01 create-level-page__subtitle">
+				Definissez les informations de base du niveau de position.
+			</p>
+		</div>
+	</div>
+
+	<div ibmRow class="create-level-page__r2">
+		<div ibmCol [columnNumbers]="{ lg: 3, md: 4, sm: 4 }">
+			<cds-text-label helperText="Numero unique du niveau">
+				Niveau
+				<input ibmText name="level-number" placeholder="Ex: 1" />
+			</cds-text-label>
+		</div>
+		<div ibmCol [columnNumbers]="{ lg: 7, md: 4, sm: 4 }">
+			<cds-text-label helperText="Nom du niveau">
+				Nom
+				<input ibmText name="level-name" placeholder="Saisir le nom du niveau" />
+			</cds-text-label>
+		</div>
+	</div>
+
+	<div ibmRow class="create-level-page__row">
+		<div ibmCol [columnNumbers]="{ lg: 5, md: 4, sm: 4 }">
+			<cds-dropdown
+				label="Niveau parent"
+				placeholder="Selectionner le niveau parent"
+				[invalid]=false
+				invalidText="parentLevelInvalidText"
+				size="md"
+				[warn]=false
+				warnText="parentLevelWarnText"
+				selectionFeedback="top-after-reopen"
+				type="single"
+				(selected)="dropdown26Selected.emit($event)"
+				(close)="dropdown26Close.emit($event)"
+			>
+				<cds-dropdown-list [items]="parentLevelItems"></cds-dropdown-list>
+			</cds-dropdown>
+		</div>
+		<div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+			<cds-textarea-label helperText="Description optionnelle du niveau">
+				Description
+				<textarea
+					ibmTextArea
+					name="level-description"
+					placeholder="Ajouter une description"
+					rows="4"></textarea>
+			</cds-textarea-label>
+		</div>
+	</div>
+
+	<div ibmRow class="create-level-page__actions">
+		<div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+			<button cdsButton="secondary" size="lg" (click)="cancelButtonClicked.emit()">
+				Annuler
+			</button>
+			<button
+				cdsButton="primary"
+				size="lg"
+				(click)="createButtonClicked.emit()"
+				class="create-level-page__submit">
+				Creer
+			</button>
+		</div>
+	</div>
+</div> -->
+
+
+<cds-modal
+    size="md"
+    [open]=true
+    (overlaySelected)="closeModal()">
+    <cds-modal-header (closeSelect)="closeModal()" [showCloseButton]=true>
+        <h2 cdsModalHeaderLabel>Niveau </h2>
+        <h3 cdsModalHeaderHeading>Creer un niveau</h3>
+    </cds-modal-header>
+    <section cdsModalContent [hasForm]=true>
+				<p cdsModalContentText class="cds--modal-content__regular-content modal-text">
+					Definissez les informations de base du niveau de position.
+                </p>
+				<div ibmGrid class="">
+					<div ibmRow class="create-level-page__r2">
+                            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 16 }">
+                                <cds-text-label helperText="Numero unique du niveau">
+                                    Niveau
+                                    <input ibmText name="level-number" placeholder="Ex: 1" />
+                                </cds-text-label>
+                            </div>
+                            <div ibmCol [columnNumbers]="{ lg: 12, md: 12, sm: 16 }">
+                                <cds-text-label helperText="Nom du niveau">
+                                    Nom
+                                    <input ibmText name="level-name" placeholder="Saisir le nom du niveau" />
+                                </cds-text-label>
+                            </div>
+                </div>
+
+                    <div ibmRow class="create-level-page__row">
+                        <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 8 }">
+                            <cds-dropdown
+                                label="Niveau parent"
+                                placeholder="Selectionner le niveau parent"
+                                [invalid]=false
+                                invalidText="parentLevelInvalidText"
+                                size="md"
+                                [warn]=false
+                                warnText="parentLevelWarnText"
+                                selectionFeedback="top-after-reopen"
+                                type="single"
+                                (selected)="dropdown26Selected.emit($event)"
+                                (close)="dropdown26Close.emit($event)"
+                            >
+                                <cds-dropdown-list [items]="parentLevelItems"></cds-dropdown-list>
+                            </cds-dropdown>
+                        </div>
+                        <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 8 }">
+                            <cds-textarea-label helperText="Description optionnelle du niveau">
+                                Description
+                                <textarea
+                                    ibmTextArea
+                                    name="level-description"
+                                    placeholder="Ajouter une description"
+                                    rows="4"></textarea>
+                            </cds-textarea-label>
+                        </div>
+                    </div>
+				</div>
+			</section>
+    <cds-modal-footer>
+        <button class="cds--btn cds--btn--secondary"  (click)="closeModal()" >Annuler</button>
+        <button class="cds--btn cds--btn--primary" modal-primary-focus>Créer</button>
+    </cds-modal-footer>
+</cds-modal>
