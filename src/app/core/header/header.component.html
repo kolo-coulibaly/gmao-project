@@ -1,24 +1,33 @@
 <div>
     <div [cdsTheme]="theme">
-        <ibm-header name="[Platform]">
+        <ibm-header name="CloudPulse GMAO v0.0.1">
             <ibm-hamburger *ngIf="hasHamburger" [active]="active" (click)="active = !active"></ibm-hamburger>
-            <ibm-header-navigation [navigationItems]="navigationItems"></ibm-header-navigation>
+            <ibm-header-navigation ariaLabel="CloudPulse GMAO" [navigationItems]="navigationItems"></ibm-header-navigation>
             <ibm-header-global>
                 <ibm-header-action title="action">
-                <svg ibmIcon="notification" size="20"></svg>
+                    <svg ibmIcon="notification" size="20"></svg>
                 </ibm-header-action>
                 <ibm-header-action title="action">
-                <svg ibmIcon="user--avatar" size="20"></svg>
+                    <svg ibmIcon="user--avatar" size="20"></svg>
                 </ibm-header-action>
-                <ibm-header-action title="action">
-                <svg ibmIcon="app-switcher" size="20"></svg>
-                </ibm-header-action>
+                <!-- <ibm-header-action title="action">
+                    <svg ibmIcon="apps" size="20"></svg>
+                </ibm-header-action> -->
             </ibm-header-global>
         </ibm-header>
        
 
     </div> 
-    <app-sidebar [isToggle]="active"></app-sidebar>
+    <!-- <app-sidebar [isToggle]="active"></app-sidebar> -->
+
+    <!-- <ibm-panel [expanded]="secondAction">
+        <ibm-switcher-list>
+            <ibm-switcher-list-item>Switcher item one</ibm-switcher-list-item>
+            <ibm-switcher-list-item>Switcher item two</ibm-switcher-list-item>
+            <ibm-switcher-list-item>Switcher item three</ibm-switcher-list-item>
+            <ibm-switcher-list-item>Switcher item four</ibm-switcher-list-item>
+        </ibm-switcher-list>
+    </ibm-panel> -->
     
 </div>
 
