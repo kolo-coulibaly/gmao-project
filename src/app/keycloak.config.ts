@@ -9,7 +9,7 @@ export const keycloakProviders: (EnvironmentProviders | Provider)[] = [
       clientId: 'gmao'
     },
     initOptions: {
-      onLoad: 'login-required'
+      onLoad: 'check-sso'
     }
   })
 ];

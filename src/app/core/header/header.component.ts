@@ -7,7 +7,7 @@ import UserAvatar20 from '@carbon/icons/es/user--avatar/20';
 import Apps20 from '@carbon/icons/es/apps/20';
 import {HeaderModule, I18nModule, IconModule, IconService, NavigationItem, ThemeModule, ThemeType, ToggleModule, UIShellModule} from 'carbon-components-angular'
 import { SidebarComponent } from '../sidebar/sidebar.component';
-
+import {navigationItems} from './../nav';
 
 @Component({
   selector: 'app-header',
@@ -23,7 +23,7 @@ export class HeaderComponent implements OnInit{
 
   
 
-  navigationItems: NavigationItem[] = [];
+  navigationItems: NavigationItem[] = navigationItems;
 
   hasHamburger: boolean = true;
   active: boolean = false;
@@ -39,110 +39,6 @@ export class HeaderComponent implements OnInit{
 
   ngOnInit(): void {
     this.hasHamburger = true;
-    this.navigationItems = [
-     {
-        type: "item",
-        content: "Tableau de bord",
-        route: ["catalog"],
-        isCurrentPage: true,
-        href: "/catalog"
-      },
-
-      {
-        type: "menu",
-        title: "Maintenances",
-        menuItems: [
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "Correctives",
-          },
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "Predictives systematiques",
-          },
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "Prédictive conditionnelles",
-          }
-          
-        ]
-     },
-      {
-        type: "menu",
-        title: "Interventions",
-        menuItems: [
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "Demande de OT",
-          },
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "Toutes les interventions",
-          }
-          
-        ]
-     },
-     {
-        type: "menu",
-        title: "Equipements",
-        menuItems: [
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "En service",
-          },
-          {
-            route: ['schemas/levels'],
-            href: '',
-            routeExtras: [''],
-            content: "Aboreseances",
-          },
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "Stock",
-          }
-          
-        ]
-     },
-       {
-        type: "menu",
-        title: "Parametrages",
-        menuItems: [
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "En service",
-          },
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "Aboreseances",
-          },
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "Stock",
-          }
-          
-        ]
-     }
-    ]
   }
 
   expanded(event: Event): void {
