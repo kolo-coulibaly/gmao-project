@@ -104,8 +104,8 @@ export class HeaderComponent implements OnInit{
           },
 
           {
-            route: [''],
-            href: '',
+            route: ['/schemas/equipments/en-service'],
+            href: '/schemas/equipments/en-service',
             routeExtras: [''],
             content: "En service",
           },
@@ -113,7 +113,7 @@ export class HeaderComponent implements OnInit{
             route: ['schemas/levels'],
             href: '',
             routeExtras: [''],
-            content: "Aboreseances",
+            content: "Arborescences",
           },
           {
             route: [''],
@@ -138,7 +138,7 @@ export class HeaderComponent implements OnInit{
             route: [''],
             href: '',
             routeExtras: [''],
-            content: "Aboreseances",
+            content: "Arborescences",
           },
           {
             route: [''],

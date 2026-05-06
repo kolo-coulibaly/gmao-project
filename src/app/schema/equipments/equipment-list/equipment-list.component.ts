@@ -1,8 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, Inject, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { EquipmentDetailComponent } from '../equipment-detail/equipment-detail.component';
-import { EquipmentLocationComponent } from '../equipment-location/equipment-location.component';
+import { Component, effect, Inject, OnInit, AfterViewInit, TemplateRef, ViewChild } from '@angular/core';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import {
   ButtonModule,
   ModalModule,
@@ -13,9 +11,13 @@ import {
   TableItem,
   TableHeaderItem,
   PaginationModule,
-  PlaceholderModule
+  PlaceholderModule,
+  TagModule,
+  TagType
 } from 'carbon-components-angular';
 import { GridModule } from 'carbon-components-angular/grid';
+import { EquipmentService } from '../equipment.service';
+import { Equipment } from '../equipment.model';
 import { CreateEquipmentComponent } from '../create-equipment/create-equipment.component';
 
 @Component({
@@ -30,64 +32,90 @@ import { CreateEquipmentComponent } from '../create-equipment/create-equipment.c
     ButtonModule,
     TableModule,
     PaginationModule,
-    PlaceholderModule
+    PlaceholderModule,
+    TagModule
   ],
   templateUrl: './equipment-list.component.html',
   styleUrl: './equipment-list.component.scss'
 })
-export class EquipmentListComponent implements OnInit {
+export class EquipmentListComponent implements OnInit, AfterViewInit {
+
+  @ViewChild('actionsTemplate') actionsTemplate!: TemplateRef<any>;
 
   model = new TableModel();
   skeleton = false;
   showSelectionColumn = true;
   stickyHeader = false;
+  statusFilter: Equipment['etat'] | undefined;
+
+  selectedEquipment: Equipment | null = null;
+  locationTree: { level: number; name: string; type: string }[] = [];
 
   batchText = {
     SINGLE: '1 élément sélectionné',
     MULTIPLE: '{{count}} éléments sélectionnés'
   };
 
-  constructor(@Inject(ModalService) protected modalService: ModalService) {}
+  constructor(
+    @Inject(ModalService) protected modalService: ModalService,
+    private equipmentService: EquipmentService,
+    private route: ActivatedRoute
+  ) {}
 
   ngOnInit(): void {
+    this.statusFilter = this.route.snapshot.data['statusFilter'];
+
     this.model.header = [
       new TableHeaderItem({ data: 'Code' }),
       new TableHeaderItem({ data: 'Référence' }),
-      new TableHeaderItem({ data: 'Numéro de série' }),
-      new TableHeaderItem({ data: 'Code barre / QR' }),
       new TableHeaderItem({ data: 'Nom' }),
       new TableHeaderItem({ data: 'Catégorie' }),
       new TableHeaderItem({ data: 'Localisation' }),
       new TableHeaderItem({ data: 'État' }),
-      new TableHeaderItem({ data: 'Date d\'acquisition' }),
+      new TableHeaderItem({ data: 'Actions' }),
     ];
+  }
 
-    this.model.data = [
-      [
-        new TableItem({ data: 'EQ-001' }),
-        new TableItem({ data: 'REF-2024-001' }),
-        new TableItem({ data: 'SN-123456' }),
-        new TableItem({ data: 'BC-789012' }),
-        new TableItem({ data: 'Pompe centrifuge' }),
-        new TableItem({ data: 'Mécanique' }),
-        new TableItem({ data: 'Bâtiment A' }),
-        new TableItem({ data: 'En service' }),
-        new TableItem({ data: '2026-01-15' }),
-      ],
-      [
-        new TableItem({ data: 'EQ-002' }),
-        new TableItem({ data: 'REF-2024-002' }),
-        new TableItem({ data: 'SN-789012' }),
-        new TableItem({ data: 'BC-345678' }),
-        new TableItem({ data: 'Compresseur' }),
-        new TableItem({ data: 'Électrique' }),
-        new TableItem({ data: 'Bâtiment B' }),
-        new TableItem({ data: 'En maintenance' }),
-        new TableItem({ data: '2026-03-10' }),
-      ]
+  ngAfterViewInit(): void {
+    // ✅ actionsTemplate disponible ici
+    this.refreshTable();
+
+    // ✅ réagir aux changements du signal
+    effect(() => {
+      this.refreshTable();
+    });
+  }
+
+  refreshTable(): void {
+    const equipments = this.statusFilter
+      ? this.equipmentService.getByStatus(this.statusFilter)
+      : this.equipmentService.getAll()();
+
+    this.model.data = equipments.map(e => [
+      new TableItem({ data: e.code }),
+      new TableItem({ data: e.reference }),
+      new TableItem({ data: e.nom }),
+      new TableItem({ data: e.categorie }),
+      new TableItem({ data: e.localisation }),
+      new TableItem({ data: e.etat }),
+      new TableItem({ data: e, template: this.actionsTemplate }),
+    ]);
+
+    this.model.totalDataLength = equipments.length;
+  }
+
+  selectEquipment(equipment: Equipment): void {
+    this.selectedEquipment = equipment;
+    this.locationTree = [
+      { level: 0, name: 'Site principal', type: 'Site' },
+      { level: 1, name: equipment.localisation, type: 'Bâtiment' },
+      { level: 2, name: equipment.nom, type: 'Équipement' }
     ];
+  }
 
-    this.model.totalDataLength = 2;
+  clearSelection(): void {
+    this.selectedEquipment = null;
+    this.locationTree = [];
   }
 
   selectPage(page: number): void {
@@ -96,21 +124,17 @@ export class EquipmentListComponent implements OnInit {
 
   openCreateEquipmentForm(): void {
     this.modalService.create({
-      component: CreateEquipmentComponent 
+      component: CreateEquipmentComponent
     });
   }
 
-  openEquipmentDetail(equipmentId: string): void {
-  this.modalService.create({
-    component: EquipmentDetailComponent,
-    inputs: { equipmentId }
-  });
-  }
-
-  openEquipmentLocation(equipmentId: string): void {
-  this.modalService.create({
-    component: EquipmentLocationComponent,
-    inputs: { equipmentId }
-  });
+  getTagType(etat: Equipment['etat']): TagType {
+    switch (etat) {
+      case 'En service': return 'green';
+      case 'En maintenance': return 'cyan';
+      case 'En panne': return 'red';
+      case 'Hors service': return 'gray';
+      default: return 'gray';
+    }
   }
 }

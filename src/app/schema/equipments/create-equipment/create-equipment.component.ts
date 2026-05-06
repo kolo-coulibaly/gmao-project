@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Inject, OnInit, Output, EventEmitter } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import {
   ButtonModule,
@@ -8,16 +9,18 @@ import {
   UIShellModule,
   InputModule,
   DatePickerModule,
-  BaseModal,
-  ListItem
+  BaseModal
 } from 'carbon-components-angular';
 import { GridModule } from 'carbon-components-angular/grid';
+import { EquipmentService } from '../equipment.service';
+import { Equipment } from '../equipment.model';
 
 @Component({
   selector: 'app-create-equipment',
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     RouterModule,
     ModalModule,
     UIShellModule,
@@ -31,27 +34,26 @@ import { GridModule } from 'carbon-components-angular/grid';
 })
 export class CreateEquipmentComponent extends BaseModal implements OnInit {
 
-  // Catégorie
-  categoryItems: ListItem[] = [
-    { content: 'Mécanique', selected: false },
-    { content: 'Électrique', selected: false },
-    { content: 'Hydraulique', selected: false },
-    { content: 'Pneumatique', selected: false },
-    { content: 'Instrumentation', selected: false }
-  ];
-
-  // État
-  statusItems: ListItem[] = [
-    { content: 'En service', selected: false },
-    { content: 'En maintenance', selected: false },
-    { content: 'En panne', selected: false },
-    { content: 'Hors service', selected: false }
-  ];
+  form = {
+    code: '',
+    reference: '',
+    numeroSerie: '',
+    codeBarre: '',
+    nom: '',
+    categorie: '',
+    localisation: '',
+    etat: 'En service' as Equipment['etat'],
+    dateAcquisition: '',
+    description: ''
+  };
 
   @Output() cancelButtonClicked = new EventEmitter();
   @Output() createButtonClicked = new EventEmitter();
 
-  constructor(@Inject(ModalService) protected modalService: ModalService) {
+  constructor(
+    @Inject(ModalService) protected modalService: ModalService,
+    private equipmentService: EquipmentService
+  ) {
     super();
   }
 
@@ -63,7 +65,10 @@ export class CreateEquipmentComponent extends BaseModal implements OnInit {
   }
 
   onCreate(): void {
-    this.createButtonClicked.emit();
-    this.closeModal();
+    if (this.form.code && this.form.nom) {
+      this.equipmentService.add(this.form);
+      this.createButtonClicked.emit();
+      this.closeModal();
+    }
   }
 }

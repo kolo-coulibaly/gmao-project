@@ -1,75 +1,73 @@
-<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter equipment-detail">
+<ibm-modal [open]="open" (overlaySelected)="closeModal()">
+  <ibm-modal-header (closeSelect)="closeModal()">
+    <p class="cds--modal-header__label cds--type-delta">Équipements</p>
+    <p class="cds--modal-header__heading cds--type-beta">
+      Détail — {{ equipment?.nom }}
+    </p>
+  </ibm-modal-header>
 
-  <!-- En-tête -->
-  <div ibmRow class="equipment-detail__header">
-    <div ibmCol [columnNumbers]="{ lg: 12, md: 6, sm: 4 }">
-      <p class="cds--label">Équipements / Détail</p>
-      <h3 class="cds--productive-heading-04">{{ equipment.name }}</h3>
-      <ibm-tag type="green">{{ equipment.status }}</ibm-tag>
-    </div>
-    <div ibmCol [columnNumbers]="{ lg: 4, md: 2, sm: 4 }" class="equipment-detail__actions">
-      <button ibmButton="secondary" size="md">
-        Modifier
-        <svg ibmIcon="edit" size="16" class="cds--btn__icon"></svg>
-      </button>
-      <button ibmButton="danger" size="md">
-        Supprimer
-        <svg ibmIcon="delete" size="16" class="cds--btn__icon"></svg>
-      </button>
-    </div>
-  </div>
+  <div class="cds--modal-content" *ngIf="equipment">
+    <div ibmGrid>
 
-  <!-- Informations principales -->
-  <div ibmRow class="equipment-detail__section">
-    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-      <h4 class="cds--productive-heading-02 equipment-detail__section-title">
-        Informations générales
-      </h4>
-    </div>
+      <div ibmRow class="detail-section">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <h4 class="cds--productive-heading-02">Informations générales</h4>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
+          <p class="cds--label">Code équipement</p>
+          <p class="cds--body-long-01">{{ equipment.code }}</p>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
+          <p class="cds--label">Référence</p>
+          <p class="cds--body-long-01">{{ equipment.reference }}</p>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
+          <p class="cds--label">Numéro de série</p>
+          <p class="cds--body-long-01">{{ equipment.numeroSerie }}</p>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
+          <p class="cds--label">Code barre / QR</p>
+          <p class="cds--body-long-01">{{ equipment.codeBarre }}</p>
+        </div>
+      </div>
 
-    <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
-      <p class="cds--label">Code équipement</p>
-      <p class="cds--body-long-01">{{ equipment.code }}</p>
-    </div>
+      <div ibmRow class="detail-section">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <h4 class="cds--productive-heading-02">Classification</h4>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
+          <p class="cds--label">Catégorie</p>
+          <p class="cds--body-long-01">{{ equipment.categorie }}</p>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
+          <p class="cds--label">État</p>
+          <ibm-tag [type]="equipment.etat === 'En service' ? 'green' : 'red'">
+            {{ equipment.etat }}
+          </ibm-tag>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
+          <p class="cds--label">Localisation</p>
+          <p class="cds--body-long-01">{{ equipment.localisation }}</p>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
+          <p class="cds--label">Date d'acquisition</p>
+          <p class="cds--body-long-01">{{ equipment.dateAcquisition }}</p>
+        </div>
+      </div>
 
-    <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
-      <p class="cds--label">Référence</p>
-      <p class="cds--body-long-01">{{ equipment.reference }}</p>
-    </div>
+      <div ibmRow class="detail-section">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <p class="cds--label">Description</p>
+          <p class="cds--body-long-01">{{ equipment.description }}</p>
+        </div>
+      </div>
 
-    <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
-      <p class="cds--label">Numéro de série</p>
-      <p class="cds--body-long-01">{{ equipment.serialNumber }}</p>
-    </div>
-
-    <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
-      <p class="cds--label">Code barre / QR</p>
-      <p class="cds--body-long-01">{{ equipment.barcode }}</p>
-    </div>
-  </div>
-
-  <!-- Informations secondaires -->
-  <div ibmRow class="equipment-detail__section">
-    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-      <h4 class="cds--productive-heading-02 equipment-detail__section-title">
-        Classification
-      </h4>
-    </div>
-
-    <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
-      <p class="cds--label">Catégorie</p>
-      <p class="cds--body-long-01">{{ equipment.category }}</p>
-    </div>
-
-    <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
-      <p class="cds--label">Date d'acquisition</p>
-      <p class="cds--body-long-01">{{ equipment.acquisitionDate }}</p>
-    </div>
-
-    <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
-      <p class="cds--label">Description</p>
-      <p class="cds--body-long-01">{{ equipment.description }}</p>
     </div>
   </div>
 
-</div>
+  <ibm-modal-footer>
+    <button class="cds--btn cds--btn--secondary" (click)="closeModal()">
+      Fermer
+    </button>
+  </ibm-modal-footer>
+</ibm-modal>
