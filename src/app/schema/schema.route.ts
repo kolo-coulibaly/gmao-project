@@ -12,6 +12,23 @@ export const routes:Routes = [
             {
                 path: 'levels/create',
                 loadComponent: () => import('./levels/create-level/create-level.component').then(c => c.CreateLevelComponent)
+            },
+
+            {
+                path: 'equipments',
+                loadComponent: () => import('./equipments/equipment-list/equipment-list.component').then(c => c.EquipmentListComponent)
+            },
+            {
+                path: 'equipments/create',
+                loadComponent: () => import('./equipments/create-equipment/create-equipment.component').then(c => c.CreateEquipmentComponent)
+            },
+            {
+                path: 'equipments/:id',
+                loadComponent: () => import('./equipments/equipment-detail/equipment-detail.component').then(c => c.EquipmentDetailComponent)
+            },
+            {
+                path: 'equipments/:id/location',
+                loadComponent: () => import('./equipments/equipment-location/equipment-location.component').then(c => c.EquipmentLocationComponent)
             }
         ]
     }

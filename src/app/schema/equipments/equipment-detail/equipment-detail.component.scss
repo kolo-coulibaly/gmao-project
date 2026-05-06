@@ -1,0 +1,33 @@
+.equipment-detail {
+  &__header {
+    padding-top: var(--cds-spacing-07);
+    padding-bottom: var(--cds-spacing-05);
+    align-items: center;
+  }
+
+  &__actions {
+    display: flex;
+    gap: var(--cds-spacing-03);
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  &__section {
+    padding-top: var(--cds-spacing-06);
+    padding-bottom: var(--cds-spacing-05);
+    border-top: 1px solid var(--cds-border-subtle);
+  }
+
+  &__section-title {
+    margin-bottom: var(--cds-spacing-05);
+  }
+
+  .cds--label {
+    color: var(--cds-text-secondary);
+    margin-bottom: var(--cds-spacing-02);
+  }
+
+  .cds--body-long-01 {
+    margin-bottom: var(--cds-spacing-05);
+  }
+}

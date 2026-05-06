@@ -1,0 +1,22 @@
+@use 'carbon-components/scss/globals/scss/spacing' as spacing;
+@use 'carbon-components/scss/globals/scss/typography' as typography;
+
+
+.equipment-list {
+  &__header {
+    padding-top: var(--cds-spacing-07);
+    padding-bottom: var(--cds-spacing-05);
+  }
+
+  &__heading {
+    margin-bottom: var(--cds-spacing-03);
+  }
+
+  &__subtitle {
+    color: var(--cds-text-secondary);
+  }
+
+  &__r2 {
+    padding-bottom: var(--cds-spacing-07);
+  }
+}

@@ -1,0 +1,50 @@
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter equipment-location">
+
+  <!-- En-tête -->
+  <div ibmRow class="equipment-location__header">
+    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+      <p class="cds--label">Équipements / Localisation</p>
+      <h3 class="cds--productive-heading-04">
+        Localisation — {{ equipment.name }}
+      </h3>
+      <ibm-tag type="green">{{ equipment.status }}</ibm-tag>
+    </div>
+  </div>
+
+  <!-- Arborescence de localisation -->
+  <div ibmRow class="equipment-location__section">
+    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+      <h4 class="cds--productive-heading-02 equipment-location__section-title">
+        Position dans l'arborescence
+      </h4>
+    </div>
+
+    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+      <div class="equipment-location__tree">
+        <div
+          *ngFor="let node of locationTree"
+          class="equipment-location__tree-node"
+          [style.padding-left]="(node.level * 32) + 'px'">
+          <div class="equipment-location__tree-content">
+            <svg ibmIcon="chevron--right" size="16" class="equipment-location__tree-icon"></svg>
+            <div>
+              <p class="cds--label">{{ node.type }}</p>
+              <p class="cds--body-long-01">{{ node.name }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div ibmRow class="equipment-location__actions">
+    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+      <button ibmButton="secondary" size="md" [routerLink]="['../']">
+        Retour au détail
+        <svg ibmIcon="arrow--left" size="16" class="cds--btn__icon"></svg>
+      </button>
+    </div>
+  </div>
+
+</div>

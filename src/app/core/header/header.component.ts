@@ -11,7 +11,7 @@ import { SidebarComponent } from '../sidebar/sidebar.component';
 
 @Component({
   selector: 'app-header',
-  imports: [CommonModule, ThemeModule, RouterModule,I18nModule, HeaderModule, UIShellModule, IconModule, SidebarComponent],
+  imports: [CommonModule, ThemeModule, RouterModule,I18nModule, HeaderModule, UIShellModule, IconModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
@@ -96,6 +96,13 @@ export class HeaderComponent implements OnInit{
         type: "menu",
         title: "Equipements",
         menuItems: [
+          {
+            route: ['schemas/equipments'],
+            href: '',
+            routeExtras: [''],
+            content: "Liste des équipements",
+          },
+
           {
             route: [''],
             href: '',
