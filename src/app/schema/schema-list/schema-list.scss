@@ -23,7 +23,27 @@
   margin-bottom: $spacing-06;
 }
 
-.schema-list__r2 .card {
-    border-radius: 0;
-    min-height: 200px;
+.schema-list__r2 .schema-list__item  {
+    margin-bottom: 20px;
+    .card {
+        border-radius: 0px;
+        height: 100%;
+    } 
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 200px;
+        height: 100%;
+        cursor: pointer;
+
+        &:hover{
+            background-color: #f4f4f4;
+        }
+    }
+
+    &-footer {
+        margin-top: 20px;
+    }
+    
 }
