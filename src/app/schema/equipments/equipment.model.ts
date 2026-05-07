@@ -1,13 +1,30 @@
 export interface Equipment {
     id: string;
     code: string;
+    name: string;
     reference: string;
-    numeroSerie: string;
-    codeBarre: string;
-    nom: string;
-    categorie: string;
-    localisation: string;
-    etat: 'En service' | 'En maintenance' | 'En panne' | 'Hors service';
-    dateAcquisition: string;
-    description: string;
+    serialNumber: string;
+    manufacturer:string;
+    model:string;
+    category: string;
+    type:string;
+    positionCode:string
+    state: 'En service' | 'En maintenance' | 'En panne' | 'Hors service';
+    status:string;
+    dateOfComminsioning: string;
+    comment: string;
+    cost:number;
+    installationCost:number
+    characterics:Characteristic
+   
 }
+
+export interface Characteristic {
+    heigth:number;
+    weigth:number;
+    power:number
+    supplyVotage:number;
+}
+
+
+
