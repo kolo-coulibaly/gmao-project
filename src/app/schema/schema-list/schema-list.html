@@ -1,10 +1,23 @@
 <div ibmGrid class="cds--grid--full-width cds--grid--no-gutter schema-list">
+
+  <!-- En-tête -->
   <div ibmRow class="schema-list__header">
     <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
-      <h3 class="cds--productive-heading-04 schema-list__heading">schema des équipements</h3>
+      <h3 class="cds--productive-heading-04 schema-list__heading">
+        Schémas des équipements
+      </h3>
       <p class="cds--body-long-01 schema-list__subheading">
-        Consultez, recherchez et creez des schemas.
+        Consultez, recherchez et créez des schémas.
       </p>
+    </div>
+  </div>
+
+  <div ibmRow>
+    <div ibmCol [columnNumbers]="{ lg: 6, md: 2, sm: 4 }" class="schema-list__actions">
+      <button ibmButton="primary" size="md" (click)="openCreateSchemaForm()">
+        Créer un schéma
+        <svg ibmIcon="add" size="20" class="cds--btn__icon"></svg>
+      </button>
     </div>
   </div>
 
@@ -35,6 +48,14 @@
                 </div>
             </div>
         </div>
+    
     </div>
-  </div>
+
+  <!-- Cartes -->
+  
+
 </div>
+
+
+
+<cds-placeholder></cds-placeholder>

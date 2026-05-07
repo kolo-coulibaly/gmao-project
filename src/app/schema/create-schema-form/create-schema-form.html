@@ -1,13 +1,114 @@
-<div cdsGrid class="multi-step-container">
+<ibm-modal size="md" [open]="open" (overlaySelected)="closeModal()">
+  <ibm-modal-header (closeSelect)="closeModal()">
+    <p class="cds--modal-header__label cds--type-delta">Schémas</p>
+    <p class="cds--modal-header__heading cds--type-beta">Créer un schéma</p>
+  </ibm-modal-header>
 
-  <!-- Progress indicator -->
-    <h3>Create new schema page</h3>
-    <p>
-        Se servir du model pour schema pour creer le formulaire creation de nouveau schema p&id
-    </p>
+  <div class="cds--modal-content">
+    <div ibmGrid>
 
-    <p>
-        Nom, code, Pays, la ville, la rue, coordonnee GPS
-    </p>
+      <!-- Nom du schéma -->
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <ibm-label>
+            Nom du schéma *
+            <input
+              ibmText
+              name="name"
+              [(ngModel)]="form.name"
+              placeholder="Ex: Schema P&ID 1" />
+          </ibm-label>
+        </div>
+      </div>
 
-</div>
+      <!-- Localisation géographique -->
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <h5 class="cds--productive-heading-01 section-title">
+            Localisation géographique
+          </h5>
+        </div>
+      </div>
+
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Pays
+            <input
+              ibmText
+              name="country"
+              [(ngModel)]="form.country"
+              placeholder="Ex: Côte d'Ivoire" />
+          </ibm-label>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Ville
+            <input
+              ibmText
+              name="city"
+              [(ngModel)]="form.city"
+              placeholder="Ex: Abidjan" />
+          </ibm-label>
+        </div>
+      </div>
+
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <ibm-label>
+            Rue / Adresse
+            <input
+              ibmText
+              name="street"
+              [(ngModel)]="form.street"
+              placeholder="Ex: Boulevard de la Paix" />
+          </ibm-label>
+        </div>
+      </div>
+
+      <!-- Géolocalisation -->
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <h5 class="cds--productive-heading-01 section-title">
+            Géolocalisation
+          </h5>
+        </div>
+      </div>
+
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Latitude
+            <input
+              ibmText
+              type="number"
+              name="latitude"
+              [(ngModel)]="form.latitude"
+              placeholder="Ex: 5.3599" />
+          </ibm-label>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Longitude
+            <input
+              ibmText
+              type="number"
+              name="longitude"
+              [(ngModel)]="form.longitude"
+              placeholder="Ex: -4.0082" />
+          </ibm-label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <ibm-modal-footer>
+    <button class="cds--btn cds--btn--secondary" (click)="onCancel()">
+      Annuler
+    </button>
+    <button class="cds--btn cds--btn--primary" (click)="onCreate()">
+      Créer le schéma
+    </button>
+  </ibm-modal-footer>
+</ibm-modal>
