@@ -1,0 +1,24 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
+
+.schema-list {
+    background-color: #fff;
+}
+.schema-list .cds--row {
+  padding-top: $spacing-05;
+  padding-bottom: $spacing-05;
+}
+
+.schema-list__header {
+  padding-top: $spacing-06;
+}
+
+.schema-list__heading {
+  margin-bottom: $spacing-03;
+}
+
+.schema-list__subheading {
+  color: var(--cds-text-secondary, #525252);
+  margin-bottom: $spacing-06;
+}

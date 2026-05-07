@@ -1,0 +1,56 @@
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter equipment-list">
+  <div ibmRow class="equipment-list__header">
+    <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
+      <h3 class="cds--productive-heading-04 equipment-list__heading">Équipements</h3>
+      <p class="cds--body-long-01 equipment-list__subheading">
+        Consultez, recherchez et créez des équipements.
+      </p>
+    </div>
+  </div>
+
+  <div ibmRow class="equipment-list__r2">
+    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+      <ibm-table-container>
+
+        <ibm-table-toolbar [model]="model" [batchText]="batchText" #toolbar>
+          <ibm-table-toolbar-actions>
+            <button ibmButton="danger--ghost">
+              Supprimer
+              <svg ibmIcon="trash-can" size="16" class="cds--btn__icon"></svg>
+            </button>
+            <button ibmButton="primary">
+              Exporter
+              <svg ibmIcon="download" size="16" class="cds--btn__icon"></svg>
+            </button>
+          </ibm-table-toolbar-actions>
+
+          <ibm-table-toolbar-content *ngIf="!toolbar.selected">
+            <ibm-table-toolbar-search [expandable]="true"></ibm-table-toolbar-search>
+            <button cdsButton="ghost" class="toolbar-action" aria-label="Parametres">
+              <svg cdsIcon="settings" size="16" class="cds--toolbar-action__icon"></svg>
+            </button>
+            <button (click)="openCreateEquipmentForm()" ibmButton="primary" size="md">
+              Créer un équipement
+              <svg ibmIcon="add" size="20" class="cds--btn__icon"></svg>
+            </button>
+          </ibm-table-toolbar-content>
+        </ibm-table-toolbar>
+
+        <div class="equipment-list__table">
+          <ibm-table
+            [model]="model"
+            [showSelectionColumn]="showSelectionColumn"
+            [striped]="false"
+            [stickyHeader]="stickyHeader"
+            [skeleton]="skeleton">
+          </ibm-table>
+        </div>
+
+        <ibm-pagination [model]="model" (selectPage)="selectPage($event)"></ibm-pagination>
+
+      </ibm-table-container>
+    </div>
+  </div>
+</div>
+
+<cds-placeholder></cds-placeholder>

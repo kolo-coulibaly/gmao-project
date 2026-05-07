@@ -1,5 +1,6 @@
-@import 'carbon-components/scss/globals/scss/typography';
 @import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
 
 .position-list {
     background-color: #fff;
@@ -17,7 +18,7 @@
   margin-bottom: $spacing-03;
 }
 
-.position-list__subtitle {
+.position-list__subheading {
   color: var(--cds-text-secondary, #525252);
   margin-bottom: $spacing-06;
 }
@@ -47,6 +48,27 @@
   white-space: nowrap;
 }
 
-::ng-deep .cds--table-header-label {
+// ::ng-deep .cds--table-header-label {
 
-}
+// }
+
+
+// .position-list {
+//   background-color: #fff;
+//   &__header {
+//     padding-top: var(--cds-spacing-07);
+//     padding-bottom: var(--cds-spacing-05);
+//   }
+
+//   &__heading {
+//     margin-bottom: var(--cds-spacing-03);
+//   }
+
+//   &__subheading {
+//     color: var(--cds-text-secondary);
+//   }
+
+//   &__r2 {
+//     padding-bottom: var(--cds-spacing-07);
+//   }
+// }

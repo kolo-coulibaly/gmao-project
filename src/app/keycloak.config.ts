@@ -9,7 +9,10 @@ export const keycloakProviders: (EnvironmentProviders | Provider)[] = [
       clientId: 'gmao'
     },
     initOptions: {
-      onLoad: 'check-sso'
+      onLoad: 'login-required',
+      checkLoginIframe: false,
+      redirectUri: `${window.location.origin}/`,
+      enableLogging: true
     }
   })
 ];

@@ -11,7 +11,7 @@ import {navigationItems} from './../nav';
 
 @Component({
   selector: 'app-header',
-  imports: [CommonModule, ThemeModule, RouterModule,I18nModule, HeaderModule, UIShellModule, IconModule, SidebarComponent],
+  imports: [CommonModule, ThemeModule, RouterModule,I18nModule, HeaderModule, UIShellModule, IconModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })

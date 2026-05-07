@@ -57,6 +57,13 @@ export const navigationItems: NavigationItem[] = [
         type: "menu",
         title: "Equipements",
         menuItems: [
+            {
+                route: ['schemas/equipments'],
+                href: '',
+                routeExtras: [''],
+                content: "Liste des équipements",
+          },
+
           {
             route: [''],
             href: '',
@@ -101,7 +108,7 @@ export const navigationItems: NavigationItem[] = [
             content: "En service",
           },
           {
-            route: [''],
+            route: ['/schemas'],
             href: '',
             routeExtras: [''],
             content: "Aboreseances",

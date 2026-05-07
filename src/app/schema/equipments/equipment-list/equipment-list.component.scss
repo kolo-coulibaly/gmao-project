@@ -1,0 +1,43 @@
+@use 'carbon-components/scss/globals/scss/spacing' as spacing;
+@use 'carbon-components/scss/globals/scss/typography' as typography;
+
+
+.equipment-list {
+  background-color: #fff;
+  &__header {
+    padding-top: var(--cds-spacing-07);
+    padding-bottom: var(--cds-spacing-05);
+  }
+
+  &__heading {
+    margin-bottom: var(--cds-spacing-03);
+  }
+
+  &__subheading {
+    color: var(--cds-text-secondary);
+  }
+
+  &__r2 {
+    padding-bottom: var(--cds-spacing-07);
+  }
+  &.cds--data-table-container {
+    border-radius: 0;
+  }
+
+  &__table {
+      overflow-x: auto;
+      width: 100%;
+  }
+}
+
+
+
+::ng-deep .cds--data-table {
+  min-width: 1200px;
+  table-layout: auto;
+}
+
+::ng-deep .cds--data-table th,
+::ng-deep .cds--data-table td {
+  white-space: nowrap;
+}
