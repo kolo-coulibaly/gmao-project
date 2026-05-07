@@ -11,27 +11,23 @@ export class EquipmentService {
       id: '1',
       code: 'EQ-001',
       reference: 'REF-2024-001',
-      numeroSerie: 'SN-123456',
-      codeBarre: 'BC-789012',
-      nom: 'Pompe centrifuge',
-      categorie: 'Mécanique',
-      localisation: 'Bâtiment A',
-      etat: 'En service',
-      dateAcquisition: '2024-01-15',
-      description: 'Pompe principale circuit eau.'
+      serialNumber: 'SN-123456',
+      name: 'Pompe centrifuge',
+      category: 'Mécanique',
+      state: 'En-service',
+      dateOfComminsioning: '2024-01-15',
+      comment: 'Pompe principale circuit eau.'
     },
     {
       id: '2',
       code: 'EQ-002',
       reference: 'REF-2024-002',
-      numeroSerie: 'SN-789012',
-      codeBarre: 'BC-345678',
-      nom: 'Compresseur',
-      categorie: 'Électrique',
-      localisation: 'Bâtiment B',
-      etat: 'En maintenance',
-      dateAcquisition: '2024-03-10',
-      description: 'Compresseur principal.'
+      serialNumber: 'SN-789012',
+      name: 'Compresseur',
+      category: 'Électrique',
+      state: 'En-maintenance',
+      dateOfComminsioning: '2024-03-10',
+      comment: 'Compresseur principal.'
     }
   ]);
 
@@ -39,8 +35,8 @@ export class EquipmentService {
     return this.equipments;
   }
 
-  getByStatus(status: Equipment['etat']) {
-    return this.equipments().filter(e => e.etat === status);
+  getByStatus(status: Equipment['state']) {
+    return this.equipments().filter(e => e.state === status);
   }
 
   getById(id: string) {

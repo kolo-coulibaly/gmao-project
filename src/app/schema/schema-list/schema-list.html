@@ -9,48 +9,18 @@
   </div>
 
   <div ibmRow class="schema-list__r2">
-    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-      <ibm-table-container>
+    <div ibmCol [columnNumbers]="{ lg: 3, md: 3, sm: 8 }">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="cds-production-heading">
+                    Schema P&ID 2
+                </h4>
 
-        <ibm-table-toolbar [model]="model" [batchText]="batchText" #toolbar>
-          <ibm-table-toolbar-actions>
-            <button ibmButton="danger--ghost">
-              Supprimer
-              <svg ibmIcon="trash-can" size="16" class="cds--btn__icon"></svg>
-            </button>
-            <button ibmButton="primary">
-              Exporter
-              <svg ibmIcon="download" size="16" class="cds--btn__icon"></svg>
-            </button>
-          </ibm-table-toolbar-actions>
-
-          <ibm-table-toolbar-content *ngIf="!toolbar.selected">
-            <ibm-table-toolbar-search [expandable]="true"></ibm-table-toolbar-search>
-            <button cdsButton="ghost" class="toolbar-action" aria-label="Parametres">
-              <svg cdsIcon="settings" size="16" class="cds--toolbar-action__icon"></svg>
-            </button>
-            <button [routerLink]="['/schemas/create']" ibmButton="primary" size="md">
-              Creer une schema
-              <svg ibmIcon="add" size="20" class="cds--btn__icon"></svg>
-            </button>
-          </ibm-table-toolbar-content>
-        </ibm-table-toolbar>
-
-        <!-- <div class="schema-list__table">
-            
-        </div> -->
-
-        <ibm-table 
-            [model]="model"
-            [showSelectionColumn]="showSelectionColumn"
-            [striped]="false"
-            [stickyHeader]="stickyHeader"
-            [skeleton]="skeleton">
-        </ibm-table>
-        
-
-        <!-- <ibm-pagination [model]="model" (selectPage)="selectPage($event)"></ibm-pagination> -->
-      </ibm-table-container>
+                <div>
+                    <span>Abidjan, Cote d'Ivore</span>
+                </div>
+            </div>
+        </div>
     </div>
   </div>
 </div>

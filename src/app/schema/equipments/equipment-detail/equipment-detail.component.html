@@ -2,7 +2,7 @@
   <ibm-modal-header (closeSelect)="closeModal()">
     <p class="cds--modal-header__label cds--type-delta">Équipements</p>
     <p class="cds--modal-header__heading cds--type-beta">
-      Détail — {{ equipment?.nom }}
+      Détail — {{ equipment?.name }}
     </p>
   </ibm-modal-header>
 
@@ -23,11 +23,11 @@
         </div>
         <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
           <p class="cds--label">Numéro de série</p>
-          <p class="cds--body-long-01">{{ equipment.numeroSerie }}</p>
+          <p class="cds--body-long-01">{{ equipment.serialNumber }}</p>
         </div>
         <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
           <p class="cds--label">Code barre / QR</p>
-          <p class="cds--body-long-01">{{ equipment.codeBarre }}</p>
+          <p class="cds--body-long-01">equipment.codeBarre</p>
         </div>
       </div>
 
@@ -37,28 +37,28 @@
         </div>
         <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
           <p class="cds--label">Catégorie</p>
-          <p class="cds--body-long-01">{{ equipment.categorie }}</p>
+          <p class="cds--body-long-01">{{ equipment.category }}</p>
         </div>
         <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
           <p class="cds--label">État</p>
-          <ibm-tag [type]="equipment.etat === 'En service' ? 'green' : 'red'">
-            {{ equipment.etat }}
+          <ibm-tag [type]="equipment.state === 'En-service' ? 'green' : 'red'">
+            {{ equipment.state }}
           </ibm-tag>
         </div>
         <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
           <p class="cds--label">Localisation</p>
-          <p class="cds--body-long-01">{{ equipment.localisation }}</p>
+          <p class="cds--body-long-01">equipment.localisation</p>
         </div>
         <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
           <p class="cds--label">Date d'acquisition</p>
-          <p class="cds--body-long-01">{{ equipment.dateAcquisition }}</p>
+          <p class="cds--body-long-01">{{ equipment.dateOfComminsioning }}</p>
         </div>
       </div>
 
       <div ibmRow class="detail-section">
         <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
           <p class="cds--label">Description</p>
-          <p class="cds--body-long-01">{{ equipment.description }}</p>
+          <p class="cds--body-long-01">{{ equipment.comment }}</p>
         </div>
       </div>
 

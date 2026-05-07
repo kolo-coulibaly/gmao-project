@@ -78,33 +78,33 @@
           </div>
           <div class="detail-row">
             <p class="cds--label">Numéro de série</p>
-            <p class="cds--body-long-01">{{ selectedEquipment.numeroSerie }}</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.serialNumber }}</p>
           </div>
           <div class="detail-row">
             <p class="cds--label">Code barre / QR</p>
-            <p class="cds--body-long-01">{{ selectedEquipment.codeBarre }}</p>
+            <p class="cds--body-long-01">Code barre</p>
           </div>
           <div class="detail-row">
             <p class="cds--label">Nom</p>
-            <p class="cds--body-long-01">{{ selectedEquipment.nom }}</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.name }}</p>
           </div>
           <div class="detail-row">
             <p class="cds--label">Catégorie</p>
-            <p class="cds--body-long-01">{{ selectedEquipment.categorie }}</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.category }}</p>
           </div>
           <div class="detail-row">
             <p class="cds--label">État</p>
-            <ibm-tag [type]="getTagType(selectedEquipment.etat)">
-              {{ selectedEquipment.etat }}
+            <ibm-tag [type]="getTagType(selectedEquipment.state)">
+              {{ selectedEquipment.state }}
             </ibm-tag>
           </div>
           <div class="detail-row">
             <p class="cds--label">Date d'acquisition</p>
-            <p class="cds--body-long-01">{{ selectedEquipment.dateAcquisition }}</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.dateOfComminsioning }}</p>
           </div>
           <div class="detail-row">
             <p class="cds--label">Description</p>
-            <p class="cds--body-long-01">{{ selectedEquipment.description }}</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.comment }}</p>
           </div>
         </div>
       </div>

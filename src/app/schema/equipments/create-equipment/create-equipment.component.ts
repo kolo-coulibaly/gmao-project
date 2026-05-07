@@ -34,17 +34,16 @@ import { Equipment } from '../equipment.model';
 })
 export class CreateEquipmentComponent extends BaseModal implements OnInit {
 
-  form = {
+  form:Equipment = {
+    id:'',
     code: '',
     reference: '',
-    numeroSerie: '',
-    codeBarre: '',
-    nom: '',
-    categorie: '',
-    localisation: '',
-    etat: 'En service' as Equipment['etat'],
-    dateAcquisition: '',
-    description: ''
+    serialNumber: '',
+    name: '',
+    category: '',
+    state: 'En-service' as Equipment['state'],
+    dateOfComminsioning: '',
+    comment: ''
   };
 
   @Output() cancelButtonClicked = new EventEmitter();
@@ -65,7 +64,7 @@ export class CreateEquipmentComponent extends BaseModal implements OnInit {
   }
 
   onCreate(): void {
-    if (this.form.code && this.form.nom) {
+    if (this.form.code && this.form.name) {
       this.equipmentService.add(this.form);
       this.createButtonClicked.emit();
       this.closeModal();

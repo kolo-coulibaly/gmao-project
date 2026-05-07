@@ -48,7 +48,7 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
   skeleton = false;
   showSelectionColumn = true;
   stickyHeader = false;
-  statusFilter: Equipment['etat'] | undefined;
+  statusFilter: Equipment['state'] | undefined;
 
   selectedEquipment: Equipment | null = null;
   locationTree: { level: number; name: string; type: string }[] = [];
@@ -74,15 +74,14 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
       new TableHeaderItem({ data: 'Catégorie' }),
       new TableHeaderItem({ data: 'Localisation' }),
       new TableHeaderItem({ data: 'État' }),
-<<<<<<< HEAD
       new TableHeaderItem({ data: 'Actions' }),
-=======
+
+      new TableHeaderItem({ data: 'Actions' }),
       new TableHeaderItem({ data: 'Date d\'acquisition' })
->>>>>>> develop
+
     ];
   }
 
-<<<<<<< HEAD
   ngAfterViewInit(): void {
     // ✅ actionsTemplate disponible ici
     this.refreshTable();
@@ -101,10 +100,10 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
     this.model.data = equipments.map(e => [
       new TableItem({ data: e.code }),
       new TableItem({ data: e.reference }),
-      new TableItem({ data: e.nom }),
-      new TableItem({ data: e.categorie }),
-      new TableItem({ data: e.localisation }),
-      new TableItem({ data: e.etat }),
+      new TableItem({ data: e.name }),
+      new TableItem({ data: e.category }),
+      new TableItem({ data: 'e.localisation' }),
+      new TableItem({ data: e.state }),
       new TableItem({ data: e, template: this.actionsTemplate }),
     ]);
 
@@ -115,9 +114,9 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
     this.selectedEquipment = equipment;
     this.locationTree = [
       { level: 0, name: 'Site principal', type: 'Site' },
-      { level: 1, name: equipment.localisation, type: 'Bâtiment' },
-      { level: 2, name: equipment.nom, type: 'Équipement' }
-=======
+      { level: 1, name: 'equipment.localisation', type: 'Bâtiment' },
+      { level: 2, name: equipment.name, type: 'Équipement' }
+    ]
     this.model.data = [
       [
         new TableItem({ data: 'EQ-001' }),
@@ -141,7 +140,6 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
         new TableItem({ data: 'En maintenance' }),
         new TableItem({ data: '2026-03-10' })
       ]
->>>>>>> develop
     ];
   }
 
@@ -160,12 +158,12 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
     });
   }
 
-  getTagType(etat: Equipment['etat']): TagType {
+  getTagType(etat: Equipment['state']): TagType {
     switch (etat) {
-      case 'En service': return 'green';
-      case 'En maintenance': return 'cyan';
-      case 'En panne': return 'red';
-      case 'Hors service': return 'gray';
+      case 'En-service': return 'green';
+      case 'En-maintenance': return 'cyan';
+      case 'En-panne': return 'red';
+      case 'Hors-service': return 'gray';
       default: return 'gray';
     }
   }

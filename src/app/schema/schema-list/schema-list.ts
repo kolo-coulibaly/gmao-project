@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ButtonModule, GridModule, IconModule, TableHeaderItem, TableModel, TableModule, UIShellModule } from 'carbon-components-angular';
+import { ButtonModule, GridModule, IconModule, TableHeaderItem, TableModel, TableModule, TilesModule, UIShellModule } from 'carbon-components-angular';
 
 @Component({
   selector: 'app-schema-list',
-  imports: [CommonModule, RouterModule, UIShellModule, GridModule, TableModule, IconModule, ButtonModule],
+  imports: [CommonModule, RouterModule, UIShellModule,TilesModule, GridModule, TableModule, IconModule, ButtonModule],
   templateUrl: './schema-list.html',
   styleUrl: './schema-list.scss',
 })

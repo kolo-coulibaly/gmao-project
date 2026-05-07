@@ -47,8 +47,8 @@ export class EquipmentLocationComponent extends BaseModal implements OnInit {
     if (this.equipment) {
       this.locationTree = [
         { level: 0, name: 'Site principal', type: 'Site' },
-        { level: 1, name: this.equipment.localisation, type: 'Bâtiment' },
-        { level: 2, name: this.equipment.nom, type: 'Équipement' }
+        { level: 1, name: 'this.equipment.localisation', type: 'Bâtiment' },
+        { level: 2, name: this.equipment.name, type: 'Équipement' }
       ];
     }
   }

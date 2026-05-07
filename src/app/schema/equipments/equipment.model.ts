@@ -4,19 +4,19 @@ export interface Equipment {
     name: string;
     reference: string;
     serialNumber: string;
-    manufacturer:string;
-    model:string;
+    manufacturer?:string;
+    model?:string;
     category: string;
-    type:string;
-    positionCode:string
+    type?:string;
+    positionCode?:string
     state: 'En-service' | 'En-maintenance' | 'En-panne' | 'Hors-service';
-    status:string;
+    status?:string;
     dateOfComminsioning: string;
     comment: string;
-    cost:number;
-    installationCost:number;
-    characterics:Characteristic; // Objet de valeur
-    criticiy:Criticty;
+    cost?:number;
+    installationCost?:number;
+    characterics?:Characteristic; // Objet de valeur
+    criticiy?:Criticty;
    
 }
 
