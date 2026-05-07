@@ -83,10 +83,10 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    // ✅ actionsTemplate disponible ici
+    
     this.refreshTable();
 
-    // ✅ réagir aux changements du signal
+   
     effect(() => {
       this.refreshTable();
     });
