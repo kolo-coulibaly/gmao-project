@@ -15,8 +15,11 @@
   color: var(--cds-text-secondary, #525252);
 }
 
-.create-level-page__r2 {
-  margin-bottom: $spacing-06;
+.create-level-page {
+    &__r2, &__r1{
+        margin-bottom: $spacing-06;
+    }
+  
 }
 
 .create-level-page__actions {
@@ -25,4 +28,13 @@
 
 .create-level-page__submit {
   margin-left: $spacing-03;
+}
+
+.full-width-textarea {
+    width: 100%;
+}
+
+
+::ng-deep .cds--modal-container {
+  background-color: #fff
 }

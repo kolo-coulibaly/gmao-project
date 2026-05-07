@@ -21,3 +21,14 @@
 .cds--header__nav {
 	display: block;
 }
+
+// Table data 
+::ng-deep .cds--data-table {
+  min-width: 1200px;
+  table-layout: auto;
+}
+
+::ng-deep .cds--data-table th,
+::ng-deep .cds--data-table td {
+  white-space: nowrap;
+}

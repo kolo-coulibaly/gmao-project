@@ -4,7 +4,16 @@ export const routes:Routes = [
     {
         path: '',
         loadComponent: () => import('./schema/schema.component').then(c => c.SchemaComponent),
+
         children: [
+            {
+                path:'',
+                loadComponent: () => import('./schema-list/schema-list').then(c => c.SchemaList)
+            },
+            {
+                path: 'create',
+                loadComponent:() => import('./create-schema-form/create-schema-form').then(c =>c.CreateSchemaForm)
+            },
              {
                 path: 'levels',
                 loadComponent: () => import('./levels/level-list/level-list.component').then(c =>c.LevelListComponent)
@@ -13,7 +22,14 @@ export const routes:Routes = [
                 path: 'levels/create',
                 loadComponent: () => import('./levels/create-level/create-level.component').then(c => c.CreateLevelComponent)
             },
-
+            {
+                path: 'positions/create',
+                loadComponent: () => import('./position/create-position-form/create-position-form').then(c => c.CreatePositionForm)
+            },
+            {
+                path:'positions',
+                loadComponent: () => import('./position/position-list/position-list').then(c => c.PositionList)
+            },
             {
                 path: 'equipments',
                 loadComponent: () => import('./equipments/equipment-list/equipment-list.component').then(c => c.EquipmentListComponent)

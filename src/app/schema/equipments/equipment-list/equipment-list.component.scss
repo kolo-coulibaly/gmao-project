@@ -1,4 +1,5 @@
 .equipment-list {
+  background-color: #fff;
   &__header {
     padding-top: var(--cds-spacing-07);
     padding-bottom: var(--cds-spacing-05);
@@ -8,7 +9,7 @@
     margin-bottom: var(--cds-spacing-03);
   }
 
-  &__subtitle {
+  &__subheading {
     color: var(--cds-text-secondary);
   }
 

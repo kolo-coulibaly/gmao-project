@@ -1,0 +1,74 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
+
+.position-list {
+    background-color: #fff;
+}
+.position-list .cds--row {
+  padding-top: $spacing-05;
+  padding-bottom: $spacing-05;
+}
+
+.position-list__header {
+  padding-top: $spacing-06;
+}
+
+.position-list__heading {
+  margin-bottom: $spacing-03;
+}
+
+.position-list__subheading {
+  color: var(--cds-text-secondary, #525252);
+  margin-bottom: $spacing-06;
+}
+
+.position-list__r2 {
+    // background-color: #fff;
+}
+
+.position-list .cds--data-table-container {
+  border-radius: 0;
+}
+
+.position-list__table {
+    overflow-x: auto;
+    width: 100%;
+}
+
+
+
+::ng-deep .cds--data-table {
+  min-width: 1200px;
+  table-layout: auto;
+}
+
+::ng-deep .cds--data-table th,
+::ng-deep .cds--data-table td {
+  white-space: nowrap;
+}
+
+// ::ng-deep .cds--table-header-label {
+
+// }
+
+
+// .position-list {
+//   background-color: #fff;
+//   &__header {
+//     padding-top: var(--cds-spacing-07);
+//     padding-bottom: var(--cds-spacing-05);
+//   }
+
+//   &__heading {
+//     margin-bottom: var(--cds-spacing-03);
+//   }
+
+//   &__subheading {
+//     color: var(--cds-text-secondary);
+//   }
+
+//   &__r2 {
+//     padding-bottom: var(--cds-spacing-07);
+//   }
+// }

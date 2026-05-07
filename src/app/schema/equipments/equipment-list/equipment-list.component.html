@@ -12,7 +12,7 @@
   <div ibmRow class="equipment-list__header">
     <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
       <h3 class="cds--productive-heading-04 equipment-list__heading">Équipements</h3>
-      <p class="cds--body-long-01 equipment-list__subtitle">
+      <p class="cds--body-long-01 equipment-list__subheading">
         Consultez, recherchez et créez des équipements.
       </p>
     </div>
@@ -26,7 +26,7 @@
           <ibm-table-toolbar-actions>
             <button ibmButton="danger--ghost">
               Supprimer
-              <svg ibmIcon="delete" size="16" class="cds--btn__icon"></svg>
+              <svg ibmIcon="trash-can" size="16" class="cds--btn__icon"></svg>
             </button>
           </ibm-table-toolbar-actions>
           <ibm-table-toolbar-content *ngIf="!toolbar.selected">
@@ -38,13 +38,15 @@
           </ibm-table-toolbar-content>
         </ibm-table-toolbar>
 
-        <ibm-table
-          [model]="model"
-          [showSelectionColumn]="showSelectionColumn"
-          [striped]="false"
-          [stickyHeader]="stickyHeader"
-          [skeleton]="skeleton">
-        </ibm-table>
+        <div class="equipment-list__table">
+          <ibm-table
+            [model]="model"
+            [showSelectionColumn]="showSelectionColumn"
+            [striped]="false"
+            [stickyHeader]="stickyHeader"
+            [skeleton]="skeleton">
+          </ibm-table>
+        </div>
 
         <ibm-pagination [model]="model" (selectPage)="selectPage($event)"></ibm-pagination>
       </ibm-table-container>

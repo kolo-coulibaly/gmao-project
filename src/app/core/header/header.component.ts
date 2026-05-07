@@ -7,7 +7,7 @@ import UserAvatar20 from '@carbon/icons/es/user--avatar/20';
 import Apps20 from '@carbon/icons/es/apps/20';
 import {HeaderModule, I18nModule, IconModule, IconService, NavigationItem, ThemeModule, ThemeType, ToggleModule, UIShellModule} from 'carbon-components-angular'
 import { SidebarComponent } from '../sidebar/sidebar.component';
-
+import {navigationItems} from './../nav';
 
 @Component({
   selector: 'app-header',
@@ -23,7 +23,7 @@ export class HeaderComponent implements OnInit{
 
   
 
-  navigationItems: NavigationItem[] = [];
+  navigationItems: NavigationItem[] = navigationItems;
 
   hasHamburger: boolean = true;
   active: boolean = false;
