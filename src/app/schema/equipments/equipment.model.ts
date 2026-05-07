@@ -9,14 +9,22 @@ export interface Equipment {
     category: string;
     type:string;
     positionCode:string
-    state: 'En service' | 'En maintenance' | 'En panne' | 'Hors service';
+    state: 'En-service' | 'En-maintenance' | 'En-panne' | 'Hors-service';
     status:string;
     dateOfComminsioning: string;
     comment: string;
     cost:number;
-    installationCost:number
-    characterics:Characteristic
+    installationCost:number;
+    characterics:Characteristic; // Objet de valeur
+    criticiy:Criticty;
    
+}
+
+
+export interface Criticty {
+    frequence:number;
+    gravity:number;
+    value:number;
 }
 
 export interface Characteristic {

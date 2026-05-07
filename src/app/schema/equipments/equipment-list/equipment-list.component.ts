@@ -12,12 +12,9 @@ import {
   TableHeaderItem,
   PaginationModule,
   PlaceholderModule,
-<<<<<<< HEAD
   TagModule,
-  TagType
-=======
+  TagType,
   IconModule
->>>>>>> develop
 } from 'carbon-components-angular';
 import { GridModule } from 'carbon-components-angular/grid';
 import { EquipmentService } from '../equipment.service';
@@ -37,11 +34,8 @@ import { CreateEquipmentComponent } from '../create-equipment/create-equipment.c
     TableModule,
     PaginationModule,
     PlaceholderModule,
-<<<<<<< HEAD
-    TagModule
-=======
+    TagModule,
     IconModule
->>>>>>> develop
   ],
   templateUrl: './equipment-list.component.html',
   styleUrl: './equipment-list.component.scss'
