@@ -82,15 +82,17 @@
   width: 100%;
 }
 
-/* Mobile */
-@media (max-width: 672px) {
 
-  .button-group {
-    flex-direction: column;
+.section-title {
+  margin-top: var(--cds-spacing-05);
+  margin-bottom: var(--cds-spacing-04);
+  color: var(--cds-text-secondary);
+}
+
+.cds--modal-content {
+  padding-bottom: var(--cds-spacing-06);
+
+  .cds--row--condensed {
+    margin-bottom: var(--cds-spacing-04);
   }
-
-  .button-group button {
-    width: 100%;
-  }
-
 }

@@ -1,232 +1,114 @@
-<div cdsGrid class="multi-step-container">
-
-  <!-- Progress indicator -->
-  <div cdsRow class="progress-row">
-    <div cdsCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-
-      <cds-progress-indicator
-        [steps]="steps"
-        [current]="currentStep"
-        orientation="horizontal">
-      </cds-progress-indicator>
-
-    </div>
-  </div>
-
-  <!-- Content -->
-  <div cdsRow>
-    <div
-      cdsCol
-      [columnNumbers]="{ lg: 16, md: 8, sm: 4 }"
-      [ngSwitch]="currentStep">
-
-      <!-- STEP 1 -->
-      <ng-container *ngSwitchCase="0">
-
-        <form [formGroup]="step1Form">
-
-          <div cdsGrid>
-
-            <div cdsRow class="page-header">
-              <div cdsCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-                <h3 class="cds--productive-heading-03">
-                  Informations générales
-                </h3>
-
-                <p class="cds--body-long-01">
-                  Définissez les informations de base.
-                </p>
-              </div>
-            </div>
-
-            <div cdsRow class="form-row">
-
-              <div cdsCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
-                <cds-label>
-                  Nom
-
-                  <input
-                    cdsText
-                    formControlName="name"
-                    placeholder="Saisir le nom">
-                </cds-label>
-              </div>
-
-              <div cdsCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
-                <cds-label>
-                  Code
-
-                  <input
-                    cdsText
-                    formControlName="code"
-                    placeholder="Ex: EQ-001">
-                </cds-label>
-              </div>
-
-            </div>
-
-            <div cdsRow class="form-row">
-
-              <div cdsCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-
-                <cds-label>
-                  Description
-
-                  <textarea
-                    cdsTextArea
-                    rows="4"
-                    formControlName="description"
-                    placeholder="Ajouter une description">
-                  </textarea>
-
-                </cds-label>
-
-              </div>
-
-            </div>
-
-            <div cdsRow class="button-row">
-
-              <div cdsCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-
-                <button
-                  cdsButton="primary"
-                  type="button"
-                  (click)="changeStep(1)">
-
-                  Suivant
-
-                </button>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </form>
-
-      </ng-container>
-
-      <!-- STEP 2 -->
-      <ng-container *ngSwitchCase="1">
-
-        <form [formGroup]="step2Form">
-
-          <div cdsGrid>
-
-            <div cdsRow class="page-header">
-              <div cdsCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-
-                <h3 class="cds--productive-heading-03">
-                  Configuration
-                </h3>
-
-              </div>
-            </div>
-
-            <div cdsRow class="form-row">
-
-              <div cdsCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
-
-
-              </div>
-
-         
-
-            </div>
-
-            <div cdsRow class="button-row">
-
-              <div cdsCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-
-                <div class="button-group">
-
-                  <button
-                    cdsButton="secondary"
-                    type="button"
-                    (click)="changeStep(0)">
-
-                    Retour
-
-                  </button>
-
-                  <button
-                    cdsButton="primary"
-                    type="button"
-                    (click)="changeStep(2)">
-
-                    Suivant
-
-                  </button>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </form>
-
-      </ng-container>
-
-      <!-- STEP 3 -->
-      <ng-container *ngSwitchCase="2">
-
-        <div cdsGrid>
-
-          <div cdsRow class="page-header">
-
-            <div cdsCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-
-              <h3 class="cds--productive-heading-03">
-                Confirmation
-              </h3>
-
-              <p class="cds--body-long-01">
-                Vérifiez les informations avant validation.
-              </p>
-
-            </div>
-
-          </div>
-
-          <div cdsRow class="button-row">
-
-            <div cdsCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-
-              <div class="button-group">
-
-                <button
-                  cdsButton="secondary"
-                  type="button"
-                  (click)="changeStep(1)">
-
-                  Retour
-
-                </button>
-
-                <button
-                  cdsButton="primary"
-                  type="button">
-
-                  Enregistrer
-
-                </button>
-
-              </div>
-
-            </div>
-
-          </div>
-
+<ibm-modal [open]="open" (overlaySelected)="closeModal()">
+  <ibm-modal-header (closeSelect)="closeModal()">
+    <p class="cds--modal-header__label cds--type-delta">Schémas</p>
+    <p class="cds--modal-header__heading cds--type-beta">Créer un schéma</p>
+  </ibm-modal-header>
+
+  <div class="cds--modal-content">
+    <div ibmGrid>
+
+      <!-- Nom du schéma -->
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <ibm-label>
+            Nom du schéma *
+            <input
+              ibmText
+              name="name"
+              [(ngModel)]="form.name"
+              placeholder="Ex: Schema P&ID 1" />
+          </ibm-label>
         </div>
+      </div>
 
-      </ng-container>
+      <!-- Localisation géographique -->
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <h5 class="cds--productive-heading-01 section-title">
+            Localisation géographique
+          </h5>
+        </div>
+      </div>
+
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Pays
+            <input
+              ibmText
+              name="country"
+              [(ngModel)]="form.country"
+              placeholder="Ex: Côte d'Ivoire" />
+          </ibm-label>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Ville
+            <input
+              ibmText
+              name="city"
+              [(ngModel)]="form.city"
+              placeholder="Ex: Abidjan" />
+          </ibm-label>
+        </div>
+      </div>
+
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <ibm-label>
+            Rue / Adresse
+            <input
+              ibmText
+              name="street"
+              [(ngModel)]="form.street"
+              placeholder="Ex: Boulevard de la Paix" />
+          </ibm-label>
+        </div>
+      </div>
+
+      <!-- Géolocalisation -->
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <h5 class="cds--productive-heading-01 section-title">
+            Géolocalisation
+          </h5>
+        </div>
+      </div>
+
+      <div ibmRow class="cds--row--condensed">
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Latitude
+            <input
+              ibmText
+              type="number"
+              name="latitude"
+              [(ngModel)]="form.latitude"
+              placeholder="Ex: 5.3599" />
+          </ibm-label>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Longitude
+            <input
+              ibmText
+              type="number"
+              name="longitude"
+              [(ngModel)]="form.longitude"
+              placeholder="Ex: -4.0082" />
+          </ibm-label>
+        </div>
+      </div>
 
     </div>
   </div>
 
-</div>
+  <ibm-modal-footer>
+    <button class="cds--btn cds--btn--secondary" (click)="onCancel()">
+      Annuler
+    </button>
+    <button class="cds--btn cds--btn--primary" (click)="onCreate()">
+      Créer le schéma
+    </button>
+  </ibm-modal-footer>
+</ibm-modal>

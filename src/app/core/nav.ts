@@ -70,17 +70,26 @@ export const navigationItems: NavigationItem[] = [
             routeExtras: [''],
             content: "En service",
           },
-          {
-            route: ['schemas/levels'],
-            href: '',
-            routeExtras: [''],
-            content: "Aboreseances",
-          },
+          
           {
             route: [''],
             href: '',
             routeExtras: [''],
             content: "Stock",
+          },
+          
+          
+        ]
+     },
+       {
+        type: "menu",
+        title: "Parametrages",
+        menuItems: [
+          {
+            route: ['/schemas'],
+            href: '',
+            routeExtras: [''],
+            content: "Usines",
           },
           {
             route: ['schemas/levels'],
@@ -93,31 +102,6 @@ export const navigationItems: NavigationItem[] = [
             href: '',
             routeExtras: [''],
             content: "Positions",
-          }
-          
-        ]
-     },
-       {
-        type: "menu",
-        title: "Parametrages",
-        menuItems: [
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "En service",
-          },
-          {
-            route: ['/schemas'],
-            href: '',
-            routeExtras: [''],
-            content: "Aboreseances",
-          },
-          {
-            route: [''],
-            href: '',
-            routeExtras: [''],
-            content: "Stock",
           }
           
         ]

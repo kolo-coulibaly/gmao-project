@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ButtonModule, GridModule, IconModule, TableHeaderItem, TableModel, TableModule, UIShellModule } from 'carbon-components-angular';
+import { ButtonModule, GridModule, IconModule, ModalModule, ModalService, PlaceholderModule, TableHeaderItem, TableModel, TableModule, UIShellModule } from 'carbon-components-angular';
+import { CreateSchemaForm } from '../create-schema-form/create-schema-form';
 
 @Component({
   selector: 'app-schema-list',
-  imports: [CommonModule, RouterModule, UIShellModule, GridModule, TableModule, IconModule, ButtonModule],
+  imports: [CommonModule,ModalModule, RouterModule, UIShellModule, GridModule, TableModule, IconModule, ButtonModule, PlaceholderModule],
   templateUrl: './schema-list.html',
   styleUrl: './schema-list.scss',
 })
@@ -20,10 +21,20 @@ export class SchemaList implements OnInit{
     MULTIPLE: '{{count}} éléments sélectionnés'
   }
 
+  constructor(private modalService: ModalService) {
+    
+  }
+
   ngOnInit(): void {
     this.model.header = [
       new TableHeaderItem({data: 'Code'}),
       new TableHeaderItem({data: 'Nom'})
     ]
+  }
+
+  openCreateSchemaForm(): void {
+    this.modalService.create({
+      component: CreateSchemaForm
+    });
   }
 }
