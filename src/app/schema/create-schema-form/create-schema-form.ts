@@ -31,6 +31,7 @@ import { GridModule } from 'carbon-components-angular/grid';
 export class CreateSchemaForm extends BaseModal implements OnInit {
 
   form = {
+    code:'',
     name: '',
     country: '',
     city: '',

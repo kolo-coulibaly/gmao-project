@@ -7,8 +7,23 @@
   <div class="cds--modal-content">
     <div ibmGrid>
 
+
+        <!-- code de l'usine -->
+      <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <ibm-label>
+            Code de l'usine *
+            <input
+              ibmText
+              name="name"
+              [(ngModel)]="form.name"
+              placeholder="Ex: Usine de conception" />
+          </ibm-label>
+        </div>
+      </div>
+
       <!-- Nom du schéma -->
-      <div ibmRow class="cds--row--condensed">
+      <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
           <ibm-label>
             Nom du schéma *
@@ -22,7 +37,7 @@
       </div>
 
       <!-- Localisation géographique -->
-      <div ibmRow class="cds--row--condensed">
+      <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
           <h5 class="cds--productive-heading-01 section-title">
             Localisation géographique
@@ -30,7 +45,7 @@
         </div>
       </div>
 
-      <div ibmRow class="cds--row--condensed">
+      <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
           <ibm-label>
             Pays
@@ -53,7 +68,7 @@
         </div>
       </div>
 
-      <div ibmRow class="cds--row--condensed">
+      <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
           <ibm-label>
             Rue / Adresse
@@ -67,7 +82,7 @@
       </div>
 
       <!-- Géolocalisation -->
-      <div ibmRow class="cds--row--condensed">
+      <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
           <h5 class="cds--productive-heading-01 section-title">
             Géolocalisation
@@ -75,7 +90,7 @@
         </div>
       </div>
 
-      <div ibmRow class="cds--row--condensed">
+      <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
           <ibm-label>
             Latitude

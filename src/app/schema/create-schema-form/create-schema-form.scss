@@ -1,13 +1,30 @@
-.section-title {
-  margin-top: var(--cds-spacing-05);
-  margin-bottom: var(--cds-spacing-04);
-  color: var(--cds-text-secondary);
+@import 'carbon-components/scss/globals/scss/spacing';
+
+.create-site-form__r {
+
+  margin-bottom: $spacing-06;
+  
 }
 
-.cds--modal-content {
-  padding-bottom: var(--cds-spacing-06);
-
-  .cds--row--condensed {
-    margin-bottom: var(--cds-spacing-04);
-  }
+.full-width-textarea {
+    width: 100%;
 }
+
+
+::ng-deep .cds--modal-container {
+  background-color: #fff
+}
+
+// .section-title {
+//   margin-top: var(--cds-spacing-05);
+//   margin-bottom: var(--cds-spacing-04);
+//   color: var(--cds-text-secondary);
+// }
+
+// .cds--modal-content {
+//   padding-bottom: var(--cds-spacing-06);
+
+//   .cds--row--condensed {
+//     margin-bottom: var(--cds-spacing-04);
+//   }
+// }
