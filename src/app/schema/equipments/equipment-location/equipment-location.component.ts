@@ -1,13 +1,17 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {
   ButtonModule,
+  ModalModule,
+  ModalService,
   UIShellModule,
-  BreadcrumbModule,
-  TagModule
+  TagModule,
+  BaseModal
 } from 'carbon-components-angular';
 import { GridModule } from 'carbon-components-angular/grid';
+import { Equipment } from '../equipment.model';
+import { EquipmentService } from '../equipment.service';
 
 @Component({
   selector: 'app-equipment-location',
@@ -15,30 +19,37 @@ import { GridModule } from 'carbon-components-angular/grid';
   imports: [
     CommonModule,
     RouterModule,
+    ModalModule,
     UIShellModule,
     GridModule,
     ButtonModule,
-    BreadcrumbModule,
     TagModule
   ],
   templateUrl: './equipment-location.component.html',
   styleUrl: './equipment-location.component.scss'
 })
-export class EquipmentLocationComponent implements OnInit {
+export class EquipmentLocationComponent extends BaseModal implements OnInit {
 
-  equipment = {
-    code: 'EQ-001',
-    name: 'Pompe centrifuge',
-    status: 'En service'
-  };
+  @Input() equipmentId!: string;
+  equipment: Equipment | undefined;
+  locationTree: { level: number; name: string; type: string }[] = [];
 
-  locationTree = [
-    { level: 0, name: 'Site principal', type: 'Site' },
-    { level: 1, name: 'Bâtiment A', type: 'Bâtiment' },
-    { level: 2, name: 'Salle 12', type: 'Salle' },
-    { level: 3, name: 'Zone technique', type: 'Zone' },
-    { level: 4, name: 'Pompe centrifuge', type: 'Équipement' }
-  ];
+  constructor(
+    @Inject(ModalService) protected modalService: ModalService,
+    private equipmentService: EquipmentService
+  ) {
+    super();
+  }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.equipment = this.equipmentService.getById(this.equipmentId);
+
+    if (this.equipment) {
+      this.locationTree = [
+        { level: 0, name: 'Site principal', type: 'Site' },
+        { level: 1, name: 'this.equipment.localisation', type: 'Bâtiment' },
+        { level: 2, name: this.equipment.name, type: 'Équipement' }
+      ];
+    }
+  }
 }

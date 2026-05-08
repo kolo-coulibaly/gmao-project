@@ -56,6 +56,7 @@
                             <ibm-textarea-label >
                                 Description
                                 <textarea
+                                formControlName="description"
                                 class="full-width-textarea"
                                     ibmTextArea
                                     name="level-description"
@@ -71,6 +72,6 @@
 			</section>
     <ibm-modal-footer>
         <button class="cds--btn cds--btn--secondary"  (click)="closeModal()" >Annuler</button>
-        <button class="cds--btn cds--btn--primary" modal-primary-focus>Créer</button>
+        <button class="cds--btn cds--btn--primary" modal-primary-focus (click)="createLevel()">Créer</button>
     </ibm-modal-footer>
 </ibm-modal>

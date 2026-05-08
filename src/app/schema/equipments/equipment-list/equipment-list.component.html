@@ -1,4 +1,14 @@
+<!-- Template actions -->
+<ng-template #actionsTemplate let-data="data">
+  <button ibmButton="ghost" size="sm" (click)="selectEquipment(data)">
+    Voir
+    <svg ibmIcon="view" size="16" class="cds--btn__icon"></svg>
+  </button>
+</ng-template>
+
 <div ibmGrid class="cds--grid--full-width cds--grid--no-gutter equipment-list">
+
+  <!-- En-tête -->
   <div ibmRow class="equipment-list__header">
     <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
       <h3 class="cds--productive-heading-04 equipment-list__heading">Équipements</h3>
@@ -8,27 +18,19 @@
     </div>
   </div>
 
+  <!-- Tableau -->
   <div ibmRow class="equipment-list__r2">
     <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
       <ibm-table-container>
-
         <ibm-table-toolbar [model]="model" [batchText]="batchText" #toolbar>
           <ibm-table-toolbar-actions>
             <button ibmButton="danger--ghost">
               Supprimer
               <svg ibmIcon="trash-can" size="16" class="cds--btn__icon"></svg>
             </button>
-            <button ibmButton="primary">
-              Exporter
-              <svg ibmIcon="download" size="16" class="cds--btn__icon"></svg>
-            </button>
           </ibm-table-toolbar-actions>
-
           <ibm-table-toolbar-content *ngIf="!toolbar.selected">
             <ibm-table-toolbar-search [expandable]="true"></ibm-table-toolbar-search>
-            <button cdsButton="ghost" class="toolbar-action" aria-label="Parametres">
-              <svg cdsIcon="settings" size="16" class="cds--toolbar-action__icon"></svg>
-            </button>
             <button (click)="openCreateEquipmentForm()" ibmButton="primary" size="md">
               Créer un équipement
               <svg ibmIcon="add" size="20" class="cds--btn__icon"></svg>
@@ -47,10 +49,94 @@
         </div>
 
         <ibm-pagination [model]="model" (selectPage)="selectPage($event)"></ibm-pagination>
-
       </ibm-table-container>
     </div>
   </div>
+
+  <!-- Détails + Localisation (visibles seulement si un équipement est sélectionné) -->
+  <div ibmRow *ngIf="selectedEquipment" class="equipment-list__bottom">
+
+    <!-- Détails -->
+    <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }" class="equipment-list__detail">
+      <div class="detail-card">
+        <div class="detail-card__header">
+          <h4 class="cds--productive-heading-03">Détails</h4>
+          <button ibmButton="ghost" size="sm" (click)="clearSelection()">
+            Fermer
+            <svg ibmIcon="close" size="16" class="cds--btn__icon"></svg>
+          </button>
+        </div>
+
+        <div class="detail-card__body">
+          <div class="detail-row">
+            <p class="cds--label">Code équipement</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.code }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Référence</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.reference }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Numéro de série</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.serialNumber }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Code barre / QR</p>
+            <p class="cds--body-long-01">Code barre</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Nom</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.name }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Catégorie</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.category }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">État</p>
+            <ibm-tag [type]="getTagType(selectedEquipment.state)">
+              {{ selectedEquipment.state }}
+            </ibm-tag>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Date d'acquisition</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.dateOfComminsioning }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Description</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.comment }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Localisation -->
+    <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }" class="equipment-list__location">
+      <div class="detail-card">
+        <div class="detail-card__header">
+          <h4 class="cds--productive-heading-03">Localisation</h4>
+        </div>
+        <div class="detail-card__body">
+          <div class="location-tree">
+            <div
+              *ngFor="let node of locationTree"
+              class="location-tree__node"
+              [style.padding-left]="(node.level * 24) + 'px'">
+              <div class="location-tree__content">
+                <svg ibmIcon="chevron--right" size="16" class="location-tree__icon"></svg>
+                <div>
+                  <p class="cds--label">{{ node.type }}</p>
+                  <p class="cds--body-long-01">{{ node.name }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
 </div>
 
 <cds-placeholder></cds-placeholder>

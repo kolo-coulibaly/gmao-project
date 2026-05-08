@@ -2,12 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ButtonModule, GridModule, IconModule, ModalButtonType, ModalModule, ModalService, PaginationModule, PlaceholderModule, TableHeaderItem, TableItem, TableModel, TableModule, UIShellModule } from 'carbon-components-angular';
 import {BreadcrumbService} from '@shared/breadcrumb.service';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterModule } from '@angular/router';
 import { CreateLevelComponent } from '../create-level/create-level.component';
 
 @Component({
   selector: 'app-level-list',
-  imports: [CommonModule,RouterLink,PlaceholderModule, ModalModule, GridModule, TableModule, PaginationModule, IconModule, UIShellModule, ButtonModule],
+  imports: [CommonModule,RouterModule,PlaceholderModule, ModalModule, GridModule, TableModule, PaginationModule, IconModule, UIShellModule, ButtonModule],
   templateUrl: './level-list.component.html',
   styleUrl: './level-list.component.scss'
 })

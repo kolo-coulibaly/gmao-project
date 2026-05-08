@@ -39,6 +39,7 @@ export class HeaderComponent implements OnInit{
 
   ngOnInit(): void {
     this.hasHamburger = true;
+    this.navigationItems = navigationItems
   }
 
   expanded(event: Event): void {

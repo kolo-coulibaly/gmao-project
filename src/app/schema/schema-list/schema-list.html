@@ -7,12 +7,9 @@
         Usines
       </h3>
       <p class="cds--body-long-01 schema-list__subheading">
-        Consultez la liste des usines
+        Consultez, recherchez et créez des usines.
       </p>
     </div>
-  </div>
-
-  <div ibmRow>
     <div ibmCol [columnNumbers]="{ lg: 6, md: 2, sm: 4 }" class="schema-list__actions">
       <button ibmButton="primary" size="md" (click)="openCreateSchemaForm()">
         Créer un schéma
@@ -21,38 +18,20 @@
     </div>
   </div>
 
-  <div ibmRow class="schema-list__r2">
-    <div ibmCol [columnNumbers]="{ lg: 3, md: 3, sm: 8 }" class="schema-list__item">
-        <div class="card">
-            <div class="card-body">
-                <h5 class="cds-production-heading">
-                    Schema P&ID Mine Hire
-                </h5>
-
-                <div class="schema-list__item-footer">
-                    <span>Hire, Cote d'Ivore</span>
-                    <svg ibmIcon="arrow-right" size="16" class=""></svg>
-                </div>
-            </div>
-        </div>
-    </div>
-     <div ibmCol [columnNumbers]="{ lg: 3, md: 3, sm: 8 }" class=" schema-list__item">
-        <div class="card">
-            <div class="card-body ">
-                <h5 class="cds-production-heading">
-                    Schema P&ID Barrage Hydrolyque 
-                </h5>
-
-                <div class="schema-list__item-footer">
-                    <span>Man, Cote d'Ivore</span>
-                </div>
-            </div>
-        </div>
-    
-    </div>
-
   <!-- Cartes -->
-  
+  <div ibmRow class="schema-list__r2">
+    <div ibmCol [columnNumbers]="{ lg: 5, md: 4, sm: 8 }">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="cds--productive-heading-02">Usine de production de sucre</h4>
+          <div>
+            <span class="cds--body-short-01">Abidjan, Côte d'Ivoire</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
 </div>
+
 <cds-placeholder></cds-placeholder>

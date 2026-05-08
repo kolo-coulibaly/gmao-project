@@ -1,75 +1,20 @@
 @import 'carbon-components/scss/globals/scss/spacing';
-@import 'carbon-components/scss/globals/scss/typography';
 
+.create-site-form__r {
 
-.create-schema-form {
-    background-color: #fff;
-}
-.create-schema-form .cds--row {
-  padding-top: $spacing-05;
-  padding-bottom: $spacing-05;
-}
-
-.create-schema-form__header {
-  padding-top: $spacing-06;
-}
-
-.create-schema-form__heading {
-  margin-bottom: $spacing-03;
-}
-
-.create-schema-form__subheading {
-  color: var(--cds-text-secondary, #525252);
   margin-bottom: $spacing-06;
+  
 }
 
-.indicator-wrapper {
-    // background-color: #f4f4f4;
-}
-
-.indicator {
-    margin-top: 1rem;
-}
-
-
-.dropdown {
+.full-width-textarea {
     width: 100%;
 }
 
-.form-item {
-    margin-top: 1.5rem;
+
+::ng-deep .cds--modal-container {
+  background-color: #fff
 }
 
-
-.multi-step-container {
-  padding: 1rem;
-}
-
-.progress-row {
-  margin-bottom: 2rem;
-}
-
-.page-header {
-  margin-bottom: 2rem;
-}
-
-.form-row {
-  margin-bottom: 1.5rem;
-}
-
-.button-row {
-  margin-top: 2rem;
-}
-
-.button-group {
-  display: flex;
-  gap: 1rem;
-  justify-content: flex-end;
-}
-
-.full-width {
-  width: 100%;
-}
 
 ::ng-deep .cds--text-input,
 ::ng-deep .cds--text-area,
@@ -78,21 +23,4 @@
   max-width: 100%;
 }
 
-::ng-deep .cds--progress {
-  width: 100%;
-}
 
-
-.section-title {
-  margin-top: var(--cds-spacing-05);
-  margin-bottom: var(--cds-spacing-04);
-  color: var(--cds-text-secondary);
-}
-
-.cds--modal-content {
-  padding-bottom: var(--cds-spacing-06);
-
-  .cds--row--condensed {
-    margin-bottom: var(--cds-spacing-04);
-  }
-}

@@ -1,16 +1,37 @@
 import { CommonModule } from '@angular/common';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { BaseModal, ButtonModule, DropdownModule, GridModule, IconModule, InputModule, ListItem, ModalModule, ModalService, ProgressIndicatorModule, Step, UIShellModule } from 'carbon-components-angular';
+import { Component, Inject, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import {
+  ButtonModule,
+  UIShellModule,
+  InputModule,
+  ModalModule,
+  ModalService,
+  BaseModal
+} from 'carbon-components-angular';
+import { GridModule } from 'carbon-components-angular/grid';
 
 @Component({
   selector: 'app-create-schema-form',
-  imports: [CommonModule, ModalModule, FormsModule, ReactiveFormsModule, GridModule, ButtonModule, ProgressIndicatorModule, InputModule, DropdownModule, UIShellModule, IconModule],
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    ModalModule,
+    UIShellModule,
+    GridModule,
+    InputModule,
+    ButtonModule
+  ],
   templateUrl: './create-schema-form.html',
-  styleUrl: './create-schema-form.scss',
+  styleUrl: './create-schema-form.scss'
 })
-export class CreateSchemaForm extends BaseModal  implements OnInit{
+export class CreateSchemaForm extends BaseModal implements OnInit {
+
   form = {
+    code:'',
     name: '',
     country: '',
     city: '',
@@ -36,8 +57,4 @@ export class CreateSchemaForm extends BaseModal  implements OnInit{
       this.closeModal();
     }
   }
-
- 
 }
-
-

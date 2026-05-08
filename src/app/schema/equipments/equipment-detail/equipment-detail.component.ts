@@ -1,13 +1,17 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {
   ButtonModule,
+  ModalModule,
+  ModalService,
   UIShellModule,
   TagModule,
-  TilesModule
+  BaseModal
 } from 'carbon-components-angular';
 import { GridModule } from 'carbon-components-angular/grid';
+import { Equipment } from '../equipment.model';
+import { EquipmentService } from '../equipment.service';
 
 @Component({
   selector: 'app-equipment-detail',
@@ -15,29 +19,28 @@ import { GridModule } from 'carbon-components-angular/grid';
   imports: [
     CommonModule,
     RouterModule,
+    ModalModule,
     UIShellModule,
     GridModule,
     ButtonModule,
-    TagModule,
-    TilesModule
+    TagModule
   ],
   templateUrl: './equipment-detail.component.html',
   styleUrl: './equipment-detail.component.scss'
 })
-export class EquipmentDetailComponent implements OnInit {
+export class EquipmentDetailComponent extends BaseModal implements OnInit {
 
-  equipment = {
-    code: 'EQ-001',
-    reference: 'REF-2024-001',
-    serialNumber: 'SN-123456',
-    barcode: 'BC-789012',
-    name: 'Pompe centrifuge',
-    category: 'Mécanique',
-    location: 'Bâtiment A - Salle 12',
-    status: 'En service',
-    acquisitionDate: '2024-01-15',
-    description: 'Pompe principale du circuit eau de refroidissement.'
-  };
+  @Input() equipmentId!: string;
+  equipment: Equipment | undefined;
 
-  ngOnInit(): void {}
+  constructor(
+    @Inject(ModalService) protected modalService: ModalService,
+    private equipmentService: EquipmentService
+  ) {
+    super();
+  }
+
+  ngOnInit(): void {
+    this.equipment = this.equipmentService.getById(this.equipmentId);
+  }
 }

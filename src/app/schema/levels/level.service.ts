@@ -5,7 +5,7 @@ import { Injectable } from "@angular/core";
 
 @Injectable({providedIn:'root'})
 export class LevelService {
-
+    readonly baseApiUrl = 'http;//localhost:8080/api';
     constructor(private httpClient:HttpClient){}
 
     allLevels():Observable<Level[]> {
@@ -21,8 +21,13 @@ export class LevelService {
     }
 
     createLevel(data:any):Observable<any>{
-        const url = '';
-        return this.httpClient.post<any>(url, null);
+        const resourcePath = '/levels';
+        const url = this.baseApiUrl  + resourcePath;
+        
+        console.log("(Create level): Make http request to server")
+        return this.httpClient.post<any>(url, JSON.stringify(data), {
+            headers: {'Content-Type':'application/json'}
+        });
     }
 
 }
