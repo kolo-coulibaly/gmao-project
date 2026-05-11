@@ -1,0 +1,13 @@
+<div class="card usine-item-card" [routerLink]="['/schemas', item.id, 'details']">
+    <div class="card-body">
+        <div>
+            <h4 class="cds--productive-heading-04">
+                <strong>#{{item.code}} / {{item.name}}</strong>
+            </h4>
+        </div>
+        <div>
+            <span class="cds--body-short-01">{{item.geographicalAddress.city}}, {{item.geographicalAddress.country}}</span>
+            <!-- <svg ibmIcon="" size="16" class="action-icon"></svg> -->
+        </div>
+    </div>
+</div>

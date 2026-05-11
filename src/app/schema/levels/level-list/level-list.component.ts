@@ -24,27 +24,27 @@ export class LevelListComponent implements OnInit{
   ngOnInit() {
     this.model.data = [
       [
-        new TableItem({ data: '0', expandedData: 'Lorem upsumdbhbdhfduddhgfdufye'}),
+        new TableItem({ data: '0'}),
         new TableItem({ data: 'High Level equipment' }),
         new TableItem({ data: '' })
       ],
       [
-        new TableItem({ data: '1', expandedData: 'Lorem upsumdbhbdhfduddhgfdufye'}),
+        new TableItem({ data: '1'}),
         new TableItem({ data: 'Sub equipment' }),
         new TableItem({ data: '0' })
       ],
       [
-        new TableItem({ data: '2', expandedData: 'Lorem upsumdbhbdhfduddhgfdufye'}),
+        new TableItem({ data: '2'}),
         new TableItem({ data: 'Sub equipment' }),
         new TableItem({ data: '1' })
       ],
       [
-        new TableItem({ data: '3', expandedData: 'Lorem upsumdbhbdhfduddhgfdufye'}),
+        new TableItem({ data: '3'}),
         new TableItem({ data: 'Function position level' }),
         new TableItem({ data: '2' })
       ],
       [
-        new TableItem({ data: '4', expandedData: 'Lorem upsumdbhbdhfduddhgfdufye'}),
+        new TableItem({ data: '4'}),
         new TableItem({ data: 'Equipment position' }),
         new TableItem({ data: '3' })
       ]

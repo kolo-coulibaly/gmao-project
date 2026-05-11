@@ -1,0 +1,25 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
+.usine-item-card {
+    border-radius: 0;
+    min-height: 200px;
+    cursor: pointer;
+    background-color: #fff;
+
+    &:hover {
+        background-color: #f4f4f4;
+    }
+
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        
+        div:nth-child(1) {
+            // background-color: #000;
+        }
+    }
+
+    
+}

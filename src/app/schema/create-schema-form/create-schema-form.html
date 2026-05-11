@@ -1,49 +1,39 @@
-<ibm-modal [open]="open" (overlaySelected)="closeModal()">
-  <ibm-modal-header (closeSelect)="closeModal()">
-    <p class="cds--modal-header__label cds--type-delta">Schémas</p>
-    <p class="cds--modal-header__heading cds--type-beta">Créer un schéma</p>
-  </ibm-modal-header>
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter create-site-form">
 
-  <div class="cds--modal-content">
-    <div ibmGrid>
-
-
-        <!-- code de l'usine -->
+    <form [formGroup]="createUsineForm">
+             <!-- code de l'usine -->
       <div ibmRow class="create-site-form__r">
-        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
           <ibm-label>
             Code de l'usine *
             <input
               ibmText
               name="name"
-              [(ngModel)]="form.name"
+              formControlName="code"
               placeholder="Ex: Usine de conception" />
           </ibm-label>
         </div>
-      </div>
-
-      <!-- Nom du schéma -->
-      <div ibmRow class="create-site-form__r">
-        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+         <!-- Nom du schéma -->
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
           <ibm-label>
             Nom du schéma *
             <input
               ibmText
               name="name"
-              [(ngModel)]="form.name"
+              formControlName="name"
               placeholder="Ex: Schema P&ID 1" />
           </ibm-label>
         </div>
       </div>
 
       <!-- Localisation géographique -->
-      <div ibmRow class="create-site-form__r">
+      <!-- <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
           <h5 class="cds--productive-heading-01 section-title">
             Localisation géographique
           </h5>
         </div>
-      </div>
+      </div> -->
 
       <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
@@ -52,7 +42,7 @@
             <input
               ibmText
               name="country"
-              [(ngModel)]="form.country"
+              formControlName="country"
               placeholder="Ex: Côte d'Ivoire" />
           </ibm-label>
         </div>
@@ -62,7 +52,7 @@
             <input
               ibmText
               name="city"
-              [(ngModel)]="form.city"
+              formControlName="city"
               placeholder="Ex: Abidjan" />
           </ibm-label>
         </div>
@@ -75,20 +65,20 @@
             <input
               ibmText
               name="street"
-              [(ngModel)]="form.street"
+              formControlName="street"
               placeholder="Ex: Boulevard de la Paix" />
           </ibm-label>
         </div>
       </div>
 
       <!-- Géolocalisation -->
-      <div ibmRow class="create-site-form__r">
+      <!-- <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
           <h5 class="cds--productive-heading-01 section-title">
             Géolocalisation
           </h5>
         </div>
-      </div>
+      </div> -->
 
       <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
@@ -98,7 +88,6 @@
               ibmText
               type="number"
               name="latitude"
-              [(ngModel)]="form.latitude"
               placeholder="Ex: 5.3599" />
           </ibm-label>
         </div>
@@ -109,21 +98,75 @@
               ibmText
               type="number"
               name="longitude"
-              [(ngModel)]="form.longitude"
               placeholder="Ex: -4.0082" />
           </ibm-label>
         </div>
       </div>
 
-    </div>
-  </div>
+       <!-- Localisation géographique -->
+      <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <h5 class="cds--productive-heading-01 section-title">
+            Informations de contact
+          </h5>
+        </div>
+      </div>
 
-  <ibm-modal-footer>
-    <button class="cds--btn cds--btn--secondary" (click)="onCancel()">
-      Annuler
-    </button>
-    <button class="cds--btn cds--btn--primary" (click)="onCreate()">
-      Créer le schéma
-    </button>
-  </ibm-modal-footer>
-</ibm-modal>
+      <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Nom du Responsable
+            <input
+              ibmText
+              name="country"
+              formControlName="managerFirstName"
+              placeholder="Ex: Côte d'Ivoire" />
+          </ibm-label>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Prenoms du responsable
+            <input
+              ibmText
+              name="city"
+              formControlName="managerLastName"
+              placeholder="Ex: Abidjan" />
+          </ibm-label>
+        </div>
+      </div>
+      <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Numero téléphone
+            <input
+              ibmText
+              name="telephone"
+              formControlName="telephone"
+              placeholder="Ex: 2250000000" />
+          </ibm-label>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Adresse e-mail
+            <input
+              ibmText
+              name="email"
+              formControlName="email"
+              placeholder="Ex: didier@cloudpulse-ci.com" />
+          </ibm-label>
+        </div>
+      </div>
+    </form>
+
+      <div ibmRow >
+        <div ibmCol>
+            <button class="cds--btn cds--btn--secondary" (click)="onCancel()">
+            Annuler
+            </button>
+            <button class="cds--btn cds--btn--primary" (click)="createUsine()">
+            Créer le schéma
+            </button>
+        </div>
+      </div>
+
+</div>

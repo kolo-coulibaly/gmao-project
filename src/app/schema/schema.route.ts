@@ -12,7 +12,11 @@ export const routes:Routes = [
             },
             {
                 path: 'create',
-                loadComponent:() => import('./create-schema-form/create-schema-form').then(c =>c.CreateSchemaForm)
+                loadComponent:() => import('./schema-create-page/schema-create-page').then(c =>c.SchemaCreatePage)
+            },
+            {
+                path: ':id/details',
+                loadComponent:() => import('./usine-details-page/usine-details-page.component').then(c =>c.UsineDetailsPageComponent)
             },
              {
                 path: 'levels',
