@@ -160,11 +160,11 @@
 
       <div ibmRow >
         <div ibmCol>
-            <button class="cds--btn cds--btn--secondary" (click)="onCancel()">
+            <button class="cds--btn cds--btn--secondary" [routerLink]="['/schemas']">
             Annuler
             </button>
-            <button class="cds--btn cds--btn--primary" (click)="createUsine()">
-            Créer le schéma
+            <button ibmButton="primary" class="ms-4" (click)="createUsine()">
+            Créer 
             </button>
         </div>
       </div>
