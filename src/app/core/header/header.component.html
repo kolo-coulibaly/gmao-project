@@ -22,13 +22,20 @@
 
     </div> 
     <app-sidebar [isToggle]="active"></app-sidebar>
-    <ibm-panel [expanded]="firstAction"></ibm-panel>
+    <ibm-panel [expanded]="firstAction">
+        <ibm-switcher-list>
+            <ibm-switcher-list-item>Mon profile</ibm-switcher-list-item>
+            <ibm-switcher-list-item>Mes interventions</ibm-switcher-list-item>
+            <ibm-switcher-list-item>Mes taches</ibm-switcher-list-item>
+            <ibm-switcher-list-item>Deconnexion</ibm-switcher-list-item>
+        </ibm-switcher-list>
+    </ibm-panel>
     <ibm-panel [expanded]="secondAction">
         <ibm-switcher-list>
-            <ibm-switcher-list-item>Switcher item one</ibm-switcher-list-item>
-            <ibm-switcher-list-item>Switcher item two</ibm-switcher-list-item>
-            <ibm-switcher-list-item>Switcher item three</ibm-switcher-list-item>
-            <ibm-switcher-list-item>Switcher item four</ibm-switcher-list-item>
+            <ibm-switcher-list-item>#Veolia / VEOLIA BOUAKE</ibm-switcher-list-item>
+            <ibm-switcher-list-item>#Veolia / VEOLIA MAN</ibm-switcher-list-item>
+            <ibm-switcher-list-item>#Veolia / VEOLIA SAN PEDRO</ibm-switcher-list-item>
+           
         </ibm-switcher-list>
     </ibm-panel>
     
