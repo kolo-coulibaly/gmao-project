@@ -14,7 +14,7 @@
 
   <div ibmRow>
     <div ibmCol [columnNumbers]="{ lg: 6, md: 2, sm: 4 }" class="schema-list__actions">
-      <button ibmButton="primary" size="md" (click)="openCreateSchemaForm()">
+      <button ibmButton="primary" size="md" [routerLink]="['/schemas/create']">
         Créer un schéma
         <svg ibmIcon="add" size="20" class="cds--btn__icon"></svg>
       </button>

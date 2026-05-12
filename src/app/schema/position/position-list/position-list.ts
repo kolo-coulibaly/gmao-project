@@ -9,7 +9,7 @@ import { RouterLink, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-position-list',
-  imports: [CommonModule,RouterModule,PlaceholderModule, ModalModule, GridModule, TableModule, PaginationModule, IconModule, UIShellModule, ButtonModule],
+  imports: [CommonModule, RouterModule,PlaceholderModule, ModalModule, GridModule, TableModule, PaginationModule, IconModule, UIShellModule, ButtonModule],
   templateUrl: './position-list.html',
   styleUrl: './position-list.scss',
 })
@@ -20,7 +20,7 @@ export class PositionList implements OnInit{
   skeleton = false;
   batchText = {
      SINGLE: '1 élément sélectionné',
-    MULTIPLE: '{{count}} éléments sélectionnés'
+      MULTIPLE: '{{count}} éléments sélectionnés'
   };
 
   constructor(
