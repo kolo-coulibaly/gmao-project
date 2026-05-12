@@ -49,6 +49,12 @@ export const routes:Routes = [
             data: { statusFilter: 'En service' }
             },
 
+
+            {
+                path: 'equipments/hierarchy',
+                loadComponent: () => import('./equipments/equipment-hierarchy/equipment-hierarchy.component').then(c => c.EquipmentHierarchyComponent)
+            },
+
             
             {
                 path: 'equipments/:id',

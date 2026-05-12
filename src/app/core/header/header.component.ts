@@ -1,59 +1,90 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, HostBinding } from '@angular/core';
+import { Component, OnInit, HostBinding } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import Notification20 from '@carbon/icons/es/notification/20';
 import UserAvatar20 from '@carbon/icons/es/user--avatar/20';
 import Apps20 from '@carbon/icons/es/apps/20';
-import {HeaderAction, HeaderModule, I18nModule, IconModule, IconService, NavigationItem, ThemeModule, ThemeType, ToggleModule, UIShellModule} from 'carbon-components-angular'
+import Building20 from '@carbon/icons/es/building/20';
+import Logout20 from '@carbon/icons/es/logout/20';
+import UserProfile20 from '@carbon/icons/es/user--profile/20';
+
+import {
+  HeaderModule,
+  I18nModule,
+  IconModule,
+  IconService,
+  NavigationItem,
+  ThemeModule,
+  ThemeType,
+  UIShellModule
+} from 'carbon-components-angular';
 import { SidebarComponent } from '../sidebar/sidebar.component';
-import {navigationItems} from './../nav';
-import { UsineService } from '../../schema/usine.service';
+import { navigationItems } from './../nav';
 
 @Component({
   selector: 'app-header',
-  imports: [CommonModule, ThemeModule, SidebarComponent, RouterModule,I18nModule, HeaderModule, UIShellModule, IconModule],
+  imports: [CommonModule, ThemeModule, SidebarComponent, RouterModule, I18nModule, HeaderModule, UIShellModule, IconModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
-export class HeaderComponent implements OnInit{
+export class HeaderComponent implements OnInit {
 
   @HostBinding('class.cds--header') headerClass = true;
-  @HostBinding("class.cds--switcher") switcher = true;
-
-
-  
+  @HostBinding('class.cds--switcher') switcher = true;
 
   navigationItems: NavigationItem[] = navigationItems;
 
-  hasHamburger: boolean = true;
-  active: boolean = false;
-  firstAction: boolean = false;
-  secondAction: boolean = false;
-  hasActiveChild: boolean = true;
-  theme:ThemeType = 'g100';
-  expand = true;
-  constructor(protected iconService:IconService) {
-     this.iconService.registerAll([Notification20, UserAvatar20, Apps20])
+  hasHamburger = true;
+  active = false;
+  theme: ThemeType = 'g100';
+
+  usinesPanelOpen = false;
+  userPanelOpen = false;
+
+  usines = [
+    { id: '1', name: 'Usine Abidjan' },
+    { id: '2', name: 'Usine Bouaké' },
+    { id: '3', name: 'Usine San Pedro' },
+  ];
+
+  currentUser = {
+    profile: 'Mon profil',
+    task: 'Mes tâches',
+    intervention: 'Mes interventions',
+  };
+
+  constructor(protected iconService: IconService) {
+    this.iconService.registerAll([
+      Notification20,
+      UserAvatar20,
+      Apps20,
+      Building20,
+      Logout20,
+      UserProfile20
+    ]);
   }
-
-
 
   ngOnInit(): void {
-    this.hasHamburger = true;
-
-    this.navigationItems = navigationItems
+    this.navigationItems = navigationItems;
   }
 
-  expanded(event: Event): void {
-    this.hasHamburger = !this.hasHamburger;
+  toggleUsinesPanel(): void {
+    this.usinesPanelOpen = !this.usinesPanelOpen;
+    if (this.usinesPanelOpen) this.userPanelOpen = false;
   }
 
-  toggleSwitcher(event:Event) {
-    event.stopPropagation();
-    console.log("expanded")
+  toggleUserPanel(): void {
+    this.userPanelOpen = !this.userPanelOpen;
+    if (this.userPanelOpen) this.usinesPanelOpen = false;
   }
 
+  selectUsine(usine: { id: string; name: string }): void {
+    //this.currentUser.usine = usine.name;
+    this.usinesPanelOpen = false;
+  }
 
-
+  logout(): void {
+    console.log('Déconnexion...');
+  }
 }

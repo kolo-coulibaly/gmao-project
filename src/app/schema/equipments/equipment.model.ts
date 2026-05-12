@@ -15,6 +15,7 @@ export interface Equipment {
     comment: string;
     cost?:number;
     installationCost?:number;
+    positionId?: string;
     characterics?:Characteristic; // Objet de valeur
     criticiy?:Criticty;
    

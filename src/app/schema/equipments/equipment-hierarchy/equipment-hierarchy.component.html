@@ -1,0 +1,105 @@
+<div class="eq-hierarchy">
+
+  <!-- Header -->
+  <div class="eq-hierarchy__header">
+    <h4 class="cds--productive-heading-03">Hiérarchie des équipements</h4>
+    <p class="cds--body-short-01 eq-hierarchy__subtitle">
+      Naviguez dans la structure du site et consultez les équipements par position
+    </p>
+  </div>
+
+  <!-- Corps -->
+  <div class="eq-hierarchy__body">
+
+    <!-- Arbre gauche -->
+    <div class="eq-hierarchy__tree">
+      <!--  Titre dans la partie blanche -->
+      <div class="eq-hierarchy__tree-title">
+        <span class="cds--productive-heading-01">  Structure du site</span>
+      </div>
+      <div class="eq-hierarchy__tree-body">
+        <ng-container *ngTemplateOutlet="treeNode; context: { nodes: tree, depth: 0 }"></ng-container>
+      </div>
+    </div>
+
+    <!-- Contenu droit -->
+    <div class="eq-hierarchy__content">
+      <!-- Titre dans la partie blanche -->
+      <div class="eq-hierarchy__content-title">
+        <span class="cds--productive-heading-01">
+          {{ hasSelection ? 'Équipements — ' + selectedNodeLabel : 'Sélectionnez une position' }}
+        </span>
+      </div>
+
+      <!-- Message vide -->
+      <div *ngIf="!hasSelection" class="eq-hierarchy__empty">
+        <p class="cds--body-long-01">
+          Cliquez sur une position dans l'arbre pour voir les équipements associés.
+        </p>
+      </div>
+
+      <!-- Table équipements -->
+      <div *ngIf="hasSelection">
+        <div *ngIf="model.data.length === 0" class="eq-hierarchy__empty">
+          <p class="cds--body-long-01">Aucun équipement dans cette position.</p>
+        </div>
+        <ibm-table
+          *ngIf="model.data.length > 0"
+          [model]="model"
+          [showSelectionColumn]="false"
+          [striped]="false"
+          size="md">
+        </ibm-table>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Template récursif — niveau skippé, position et équipement affichés -->
+<ng-template #treeNode let-nodes="nodes" let-depth="depth">
+  <ul class="tree-list">
+    <li *ngFor="let node of nodes" class="tree-list__item">
+
+      <div
+        class="tree-node"
+        [class.tree-node--selected]="selectedNodeId === node.id"
+        [class.tree-node--position]="node.type === 'position'"
+        [style.paddingLeft.px]="16 + depth * 20"
+        (click)="selectNode(node)">
+
+        <!-- Chevron -->
+        <span
+          *ngIf="getVisibleChildren(node).length > 0"
+          class="tree-node__chevron"
+          [class.tree-node__chevron--open]="isExpanded(node)"
+          (click)="$event.stopPropagation(); toggleNode(node)">
+          ▶
+        </span>
+        <span
+          *ngIf="getVisibleChildren(node).length === 0"
+          class="tree-node__chevron tree-node__chevron--leaf">
+          &nbsp;
+        </span>
+
+        <!-- Icône -->
+        <span class="tree-node__icon">
+          <ng-container [ngSwitch]="node.type">
+            <span *ngSwitchCase="'usine'"></span>
+            <span *ngSwitchCase="'position'">🗀</span>
+            <span *ngSwitchCase="'equipement'">🗋</span>
+          </ng-container>
+        </span>
+
+        <span class="tree-node__label">{{ node.label }}</span>
+      </div>
+
+      <!-- Enfants récursifs — on passe les enfants visibles (sans niveau) -->
+      <ng-container *ngIf="getVisibleChildren(node).length > 0 && isExpanded(node)">
+        <ng-container *ngTemplateOutlet="treeNode; context: { nodes: getVisibleChildren(node), depth: depth + 1 }"></ng-container>
+      </ng-container>
+
+    </li>
+  </ul>
+</ng-template>

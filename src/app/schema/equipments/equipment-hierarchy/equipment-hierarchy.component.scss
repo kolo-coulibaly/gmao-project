@@ -1,0 +1,140 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+
+.eq-hierarchy {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+}
+
+.eq-hierarchy__header {
+  padding: $spacing-07 $spacing-06 $spacing-05;
+  border-bottom: 1px solid #e0e0e0;
+
+  h4 {
+    margin-bottom: $spacing-02;
+  }
+}
+
+.eq-hierarchy__subtitle {
+  color: #525252;
+}
+
+.eq-hierarchy__body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Arbre gauche ── */
+.eq-hierarchy__tree {
+  width: 300px;
+  min-width: 260px;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.eq-hierarchy__tree-header {
+  padding: $spacing-04 $spacing-05;
+  background-color: #f4f4f4;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.eq-hierarchy__tree-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-03 0;
+}
+
+/* ── Contenu droit ── */
+.eq-hierarchy__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.eq-hierarchy__content-header {
+  padding: $spacing-04 $spacing-05;
+  background-color: #f4f4f4;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.eq-hierarchy__empty {
+  padding: $spacing-07 $spacing-06;
+  color: #525252;
+}
+
+/* ── Noeuds de l'arbre ── */
+.tree-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree-list__item {
+  margin: 0;
+  padding: 0;
+}
+
+.tree-node {
+  display: flex;
+  align-items: center;
+  gap: $spacing-02;
+  padding-top: $spacing-02;
+  padding-bottom: $spacing-02;
+  padding-right: $spacing-04;
+  cursor: pointer;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background-color: #e8e8e8;
+  }
+
+  &--selected {
+    background-color: #d0e2ff;
+    font-weight: 600;
+
+    &:hover {
+      background-color: #d0e2ff;
+    }
+  }
+
+  &--position {
+    .tree-node__label {
+      color: #0d0d0e;
+    }
+  }
+}
+
+.tree-node__chevron {
+  font-size: 10px;
+  width: 14px;
+  display: inline-block;
+  transition: transform 0.2s;
+  color: #dd1f1f;
+
+  &--open {
+    transform: rotate(90deg);
+  }
+
+  &--leaf {
+    cursor: default;
+  }
+}
+
+.tree-node__icon {
+  font-size: 14px;
+  width: 20px;
+  text-align: center;
+}
+
+.tree-node__label {
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

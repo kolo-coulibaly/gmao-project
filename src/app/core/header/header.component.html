@@ -1,59 +1,76 @@
 <div>
-    <div [cdsTheme]="theme">
-        <ibm-header name="CloudPulse GMAO v0.0.1">
-            <ibm-hamburger *ngIf="hasHamburger" [active]="active" (click)="active = !active"></ibm-hamburger>
-            <ibm-header-navigation ariaLabel="CloudPulse GMAO" [navigationItems]="navigationItems"></ibm-header-navigation>
-            <ibm-header-global>
-                <ibm-header-action title="action">
-                    <svg ibmIcon="notification" size="20"></svg>
-                </ibm-header-action>
-                <ibm-header-action title="action">
-                    <svg ibmIcon="user--avatar" size="20"></svg>
-                </ibm-header-action>
-                <ibm-header-action title="action">
-                    <svg ibmIcon="user--avatar" size="20"></svg>
-                </ibm-header-action>
-                <ibm-header-action (click)="toggleSwitcher($event)" title="action">
-                    <svg ibmIcon="apps" size="20"></svg>
-                </ibm-header-action>
-            </ibm-header-global>
-        </ibm-header>
-       
+  <div [cdsTheme]="theme">
+    <ibm-header name="CloudPulse GMAO v0.0.1">
+      <ibm-hamburger *ngIf="hasHamburger" [active]="active" (click)="active = !active"></ibm-hamburger>
+      <ibm-header-navigation ariaLabel="CloudPulse GMAO" [navigationItems]="navigationItems"></ibm-header-navigation>
 
-    </div> 
-    <app-sidebar [isToggle]="active"></app-sidebar>
-    <ibm-panel [expanded]="firstAction"></ibm-panel>
-    <ibm-panel [expanded]="secondAction">
+      <ibm-header-global>
+
+        <!-- Notification -->
+        <ibm-header-action title="Notifications">
+          <svg ibmIcon="notification" size="20"></svg>
+        </ibm-header-action>
+
+        <!-- Usines -->
+        <ibm-header-action title="Mes usines" [active]="usinesPanelOpen">
+          <button class="header-icon-btn" title="Mes usines" (click)="toggleUsinesPanel()">
+            <svg ibmIcon="building" size="20"></svg>
+          </button>
+        </ibm-header-action>
+
+        <!-- Utilisateur -->
+        <ibm-header-action title="Mon compte" [active]="userPanelOpen">
+          <button class="header-icon-btn" title="Mon compte" (click)="toggleUserPanel()">
+            <svg ibmIcon="user--avatar" size="20"></svg>
+          </button>
+        </ibm-header-action>
+
+        <!-- Apps -->
+        <ibm-header-action title="Applications">
+          <svg ibmIcon="apps" size="20"></svg>
+        </ibm-header-action>
+
+      </ibm-header-global>
+
+      <!-- Panel Usines -->
+      <ibm-panel [expanded]="usinesPanelOpen">
+        <div class="panel-header">
+          <p class="cds--productive-heading-02">Mes usines</p>
+          <!--<p class="panel-subtitle">Sélectionnez une usine active</p>-->
+        </div>
         <ibm-switcher-list>
-            <ibm-switcher-list-item>Switcher item one</ibm-switcher-list-item>
-            <ibm-switcher-list-item>Switcher item two</ibm-switcher-list-item>
-            <ibm-switcher-list-item>Switcher item three</ibm-switcher-list-item>
-            <ibm-switcher-list-item>Switcher item four</ibm-switcher-list-item>
+          <ibm-switcher-list-item
+            *ngFor="let usine of usines"
+            [active]="usine.name === currentUser.intervention"
+            (click)="selectUsine(usine)">
+            🏭 {{ usine.name }}
+          </ibm-switcher-list-item>
         </ibm-switcher-list>
-    </ibm-panel>
-    
+      </ibm-panel>
+
+      <!-- Panel Utilisateur -->
+      <ibm-panel [expanded]="userPanelOpen">
+        <div class="user-panel">
+          <div class="user-panel__avatar">
+            <svg ibmIcon="user--avatar" size="32"></svg>
+          </div>
+          <div class="user-panel__info">
+            <p class="cds--productive-heading-02">{{ currentUser.profile }}</p>
+            <p class="user-panel__role">{{ currentUser.task }}</p>
+            <p class="user-panel__usine">{{ currentUser.intervention }}</p>
+          </div>
+        </div>
+
+        <ibm-switcher-list>
+          <ibm-switcher-list-item (click)="logout()">
+            Déconnexion
+          </ibm-switcher-list-item>
+        </ibm-switcher-list>
+      </ibm-panel>
+
+    </ibm-header>
+  </div>
+
+  <app-sidebar [isToggle]="active"></app-sidebar>
+
 </div>
-
-
-<!-- <div cdsTheme="g100">
-	<cds-header name="[Platform]" [route]="['/']">
-		<cds-header-navigation>
-			<cds-header-item routerLink="catalog">Catalog</cds-header-item>
-			<cds-header-item routerLink="docs">Docs</cds-header-item>
-			<cds-header-item routerLink="support">Support</cds-header-item>
-			<cds-header-menu title="Manage">
-				<cds-header-item routerLink="link1">Link 1</cds-header-item>
-				<cds-header-item>Link 2</cds-header-item>
-				<cds-header-item>Link 3</cds-header-item>
-			</cds-header-menu>
-		</cds-header-navigation>
-		<cds-header-global>
-			<cds-header-action title="action">
-				<svg cdsIcon="notification" size="20"></svg>
-			</cds-header-action>
-			<cds-header-action title="action">
-				<svg cdsIcon="user--avatar" size="20"></svg>
-			</cds-header-action>
-		</cds-header-global>
-	</cds-header>
-</div> -->

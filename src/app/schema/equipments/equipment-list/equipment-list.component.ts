@@ -51,7 +51,6 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
   statusFilter: Equipment['state'] | undefined;
 
   selectedEquipment: Equipment | null = null;
-  locationTree: { level: number; name: string; type: string }[] = [];
 
   batchText = {
     SINGLE: '1 élément sélectionné',
@@ -72,24 +71,14 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
       new TableHeaderItem({ data: 'Référence' }),
       new TableHeaderItem({ data: 'Nom' }),
       new TableHeaderItem({ data: 'Catégorie' }),
-      new TableHeaderItem({ data: 'Localisation' }),
       new TableHeaderItem({ data: 'État' }),
       new TableHeaderItem({ data: 'Actions' }),
-
-      new TableHeaderItem({ data: 'Actions' }),
-      new TableHeaderItem({ data: 'Date d\'acquisition' })
-
     ];
   }
 
   ngAfterViewInit(): void {
-    
     this.refreshTable();
-
-   
-    effect(() => {
-      this.refreshTable();
-    });
+    effect(() => { this.refreshTable(); });
   }
 
   refreshTable(): void {
@@ -102,7 +91,6 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
       new TableItem({ data: e.reference }),
       new TableItem({ data: e.name }),
       new TableItem({ data: e.category }),
-      new TableItem({ data: 'e.localisation' }),
       new TableItem({ data: e.state }),
       new TableItem({ data: e, template: this.actionsTemplate }),
     ]);
@@ -112,40 +100,10 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
 
   selectEquipment(equipment: Equipment): void {
     this.selectedEquipment = equipment;
-    this.locationTree = [
-      { level: 0, name: 'Site principal', type: 'Site' },
-      { level: 1, name: 'equipment.localisation', type: 'Bâtiment' },
-      { level: 2, name: equipment.name, type: 'Équipement' }
-    ]
-    this.model.data = [
-      [
-        new TableItem({ data: 'EQ-001' }),
-        new TableItem({ data: 'REF-2024-001 JVCRTOGFU' }),
-        new TableItem({ data: 'SN-123456 JGFD6SYUIOHG' }),
-        new TableItem({ data: 'BC-789012' }),
-        new TableItem({ data: 'Pompe centrifuge' }),
-        new TableItem({ data: 'Mécanique' }),
-        new TableItem({ data: 'Bâtiment A' }),
-        new TableItem({ data: 'En service' }),
-        new TableItem({ data: '2026-01-15' })
-      ],
-      [
-        new TableItem({ data: 'EQ-002' }),
-        new TableItem({ data: 'REF-2024-002' }),
-        new TableItem({ data: 'SN-789012' }),
-        new TableItem({ data: 'BC-345678' }),
-        new TableItem({ data: 'Compresseur' }),
-        new TableItem({ data: 'Électrique' }),
-        new TableItem({ data: 'Bâtiment B' }),
-        new TableItem({ data: 'En maintenance' }),
-        new TableItem({ data: '2026-03-10' })
-      ]
-    ];
   }
 
   clearSelection(): void {
     this.selectedEquipment = null;
-    this.locationTree = [];
   }
 
   selectPage(page: number): void {
@@ -153,18 +111,16 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
   }
 
   openCreateEquipmentForm(): void {
-    this.modalService.create({
-      component: CreateEquipmentComponent
-    });
+    this.modalService.create({ component: CreateEquipmentComponent });
   }
 
   getTagType(etat: Equipment['state']): TagType {
     switch (etat) {
-      case 'En-service': return 'green';
+      case 'En-service':     return 'green';
       case 'En-maintenance': return 'cyan';
-      case 'En-panne': return 'red';
-      case 'Hors-service': return 'gray';
-      default: return 'gray';
+      case 'En-panne':       return 'red';
+      case 'Hors-service':   return 'gray';
+      default:               return 'gray';
     }
   }
 }

@@ -65,6 +65,13 @@ export const navigationItems: NavigationItem[] = [
       },
 
       {
+        route: ['schemas/equipments/hierarchy'], 
+        href: '',
+        routeExtras: [''],
+        content: "Hiérarchie des équipements",
+      },
+
+      {
         route: [''],
         href: '',
         routeExtras: [''],
