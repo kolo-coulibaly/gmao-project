@@ -1,55 +1,90 @@
-<ibm-modal [open]="open" (overlaySelected)="closeModal()">
-  <ibm-modal-header (closeSelect)="closeModal()">
-    <p class="cds--modal-header__label cds--type-delta">Équipements</p>
-    <p class="cds--modal-header__heading cds--type-beta">
+<div class="equipment-location">
+
+  <!-- Header -->
+  <div class="equipment-location__header">
+    <button class="cds--btn cds--btn--ghost cds--btn--sm" (click)="goBack()">
+      ← Retour à la liste
+    </button>
+    <h4 class="cds--productive-heading-03">
       Localisation — {{ equipment?.name }}
+    </h4>
+    <p class="cds--body-short-01 equipment-location__subtitle">
+      Visualisez la position de l'équipement dans la hiérarchie du site
     </p>
-  </ibm-modal-header>
-
-  <div class="cds--modal-content" *ngIf="equipment">
-    <div ibmGrid>
-
-      <div ibmRow>
-        <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
-          <p class="cds--label">Code</p>
-          <p class="cds--body-long-01">{{ equipment.code }}</p>
-        </div>
-        <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 4 }">
-          <p class="cds--label">État</p>
-          <ibm-tag [type]="equipment.state === 'En-service' ? 'green' : 'red'">
-            {{ equipment.state }}
-          </ibm-tag>
-        </div>
-      </div>
-
-      <div ibmRow style="margin-top: var(--cds-spacing-06);">
-        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-          <h4 class="cds--productive-heading-02">Position dans l'arborescence</h4>
-        </div>
-        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-          <div class="location-tree">
-            <div
-              *ngFor="let node of locationTree"
-              class="location-tree__node"
-              [style.padding-left]="(node.level * 32) + 'px'">
-              <div class="location-tree__content">
-                <svg ibmIcon="chevron--right" size="16" class="location-tree__icon"></svg>
-                <div>
-                  <p class="cds--label">{{ node.type }}</p>
-                  <p class="cds--body-long-01">{{ node.name }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
   </div>
 
-  <ibm-modal-footer>
-    <button class="cds--btn cds--btn--secondary" (click)="closeModal()">
-      Fermer
-    </button>
-  </ibm-modal-footer>
-</ibm-modal>
+  <!-- Corps : arbre + table -->
+  <div class="equipment-location__body">
+
+    <!-- Arbre gauche -->
+    <div class="equipment-location__tree">
+      <div class="equipment-location__tree-header">
+        <span class="cds--productive-heading-01">Arbre hiérarchique</span>
+      </div>
+      <div class="equipment-location__tree-body">
+        <ng-container *ngTemplateOutlet="treeNode; context: { nodes: tree, depth: 0 }"></ng-container>
+      </div>
+    </div>
+
+    <!-- Table droite -->
+    <div class="equipment-location__content">
+      <div class="equipment-location__content-header">
+        <span class="cds--productive-heading-01">Détails de l'équipement</span>
+      </div>
+      <ibm-table
+        [model]="model"
+        [showSelectionColumn]="false"
+        [striped]="false"
+        size="md">
+      </ibm-table>
+    </div>
+
+  </div>
+</div>
+
+<!-- Template récursif pour l'arbre -->
+<ng-template #treeNode let-nodes="nodes" let-depth="depth">
+  <ul class="tree-list">
+    <li *ngFor="let node of nodes" class="tree-list__item">
+
+      <div
+        class="tree-node"
+        [class.tree-node--selected]="selectedNodeId === node.id"
+        [class.tree-node--equipement]="node.type === 'equipement'"
+        [style.paddingLeft.px]="16 + depth * 20"
+        (click)="selectNode(node)">
+
+        <!-- Chevron si enfants -->
+        <span
+          *ngIf="node.children && node.children.length > 0"
+          class="tree-node__chevron"
+          [class.tree-node__chevron--open]="isExpanded(node)"
+          (click)="$event.stopPropagation(); toggleNode(node)">
+          ▶
+        </span>
+        <span *ngIf="!node.children || node.children.length === 0"
+          class="tree-node__chevron tree-node__chevron--leaf">
+          &nbsp;
+        </span>
+
+        <!-- Icône selon type -->
+        <span class="tree-node__icon">
+          <ng-container [ngSwitch]="node.type">
+            <span *ngSwitchCase="'usine'">🏭</span>
+            <span *ngSwitchCase="'niveau'">📐</span>
+            <span *ngSwitchCase="'position'">📍</span>
+            <span *ngSwitchCase="'equipement'">⚙️</span>
+          </ng-container>
+        </span>
+
+        <span class="tree-node__label">{{ node.label }}</span>
+      </div>
+
+      <!-- Enfants récursifs -->
+      <ng-container *ngIf="node.children && node.children.length > 0 && isExpanded(node)">
+        <ng-container *ngTemplateOutlet="treeNode; context: { nodes: node.children, depth: depth + 1 }"></ng-container>
+      </ng-container>
+
+    </li>
+  </ul>
+</ng-template>

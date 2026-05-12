@@ -15,22 +15,12 @@ import {
 } from 'carbon-components-angular';
 import { GridModule } from 'carbon-components-angular/grid';
 import { CreateSchemaForm } from '../create-schema-form/create-schema-form';
+import { UsineService } from '../usine.service';
+import { UsineItemCardComponent } from '../usine-item-card/usine-item-card.component';
 
 @Component({
   selector: 'app-schema-list',
-  standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    UIShellModule,
-    TilesModule,
-    GridModule,
-    TableModule,
-    IconModule,
-    ButtonModule,
-    ModalModule,
-    PlaceholderModule
-  ],
+  imports: [CommonModule,ModalModule, IconModule, RouterModule, UIShellModule, GridModule, TableModule, IconModule, ButtonModule, UsineItemCardComponent],
   templateUrl: './schema-list.html',
   styleUrl: './schema-list.scss',
 })
@@ -45,13 +35,34 @@ export class SchemaList implements OnInit {
     MULTIPLE: '{{count}} éléments sélectionnés'
   };
 
-  constructor(@Inject(ModalService) protected modalService: ModalService) {}
+  usinesList:any[] = []
+
+
+  constructor(private modalService: ModalService, private usineSvc:UsineService) {
+    
+  }
 
   ngOnInit(): void {
-    this.model.header = [
-      new TableHeaderItem({ data: 'Code' }),
-      new TableHeaderItem({ data: 'Nom' })
-    ];
+    this.loadUsines()
+    // this.model.header = [
+    //   new TableHeaderItem({ data: 'Code' }),
+    //   new TableHeaderItem({ data: 'Nom' })
+    // ];
+  }
+
+
+  loadUsines() {
+    this.usineSvc.getUsines().subscribe(
+      (data) => {
+        console.log(data)
+         this.usinesList = data
+          // this.prepareData(data)
+      }
+    )
+  }
+
+  prepareData(usine:any[]) {
+
   }
 
   openCreateSchemaForm(): void {

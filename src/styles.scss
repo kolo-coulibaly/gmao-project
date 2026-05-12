@@ -14,6 +14,8 @@ body {
         // background-color: #f4f4f4;
 }
 @import './../node_modules/carbon-components/scss/globals/scss/styles.scss';
+@import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
 @import './assets/scss/carbon-override';
 
 @import './../node_modules/bootstrap/scss/bootstrap.scss';

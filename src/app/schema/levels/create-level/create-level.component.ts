@@ -60,7 +60,10 @@ export class CreateLevelComponent extends BaseModal implements OnInit{
     }
   }
 
-  saveLevel() {
+  createLevel() {
+    console.log("(Create level): Start....")
+    // Validate form input value.
+    console.log("(Create level): Validate input")
     if (!this.createLevelForm.valid) {
         Object.values(this.controls).forEach(c => {
           if (c.invalid) {
@@ -71,8 +74,18 @@ export class CreateLevelComponent extends BaseModal implements OnInit{
         return;
     }
 
-    console.log(this.createLevelForm.value);
-
-    // this.levelSvc.createLevel(this.createLevelForm.value);
+    // Call Level Service to create a new level
+    console.log("(Create level): call service")
+    this.levelSvc.createLevel(this.createLevelForm.value).subscribe(
+      (next)=> {
+        // Traitement de cas de success
+        console.log("(Create level): Sucessfull....")
+      }, 
+      (err) => {
+        // Traitement de cas d'erreur.
+        console.log("(Create level): Error creating level....")
+        console.error(err)
+      }
+    )
   }
 }

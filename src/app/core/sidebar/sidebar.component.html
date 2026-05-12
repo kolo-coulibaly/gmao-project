@@ -1,6 +1,10 @@
-<ibm-sidenav [expanded]="isToggle" style="margin-top: 3rem">
+<ibm-sidenav theme="g90" [expanded]="isToggle" style="margin-top: 3rem">
+    <ibm-sidenav-item *ngFor="let item of usinesList">
+		<svg icon ibmIcon="user--avatar"  size="20"></svg>
+		{{item.code}} / {{item.name}}
+	</ibm-sidenav-item>
 	<ibm-sidenav-item>
-		<svg icon ibmIconDashboard size="20"></svg>
+		<svg icon ibmIcon="dashboard"  size="20"></svg>
 		Tableau de bord
 	</ibm-sidenav-item>
     <ibm-sidenav-menu title="Equipements">

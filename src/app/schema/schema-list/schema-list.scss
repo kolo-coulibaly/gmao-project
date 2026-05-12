@@ -2,48 +2,45 @@
 @import 'carbon-components/scss/globals/scss/typography';
 
 
-.schema-list {
-    background-color: #fff;
+.usine-list {
+    // background-color: #fff;
 }
-.schema-list .cds--row {
+.usine-list .cds--row {
   padding-top: $spacing-05;
   padding-bottom: $spacing-05;
 }
 
-.schema-list__header {
+.usine-list__header {
   padding-top: $spacing-06;
 }
 
-.schema-list__heading {
+.usine-list__heading {
   margin-bottom: $spacing-03;
 }
 
-.schema-list__subheading {
+.usine-list__subheading {
   color: var(--cds-text-secondary, #525252);
   margin-bottom: $spacing-06;
 }
 
-.schema-list__r2 .schema-list__item  {
-    margin-bottom: 20px;
-    .card {
-        border-radius: 0px;
-        height: 100%;
-    } 
-    .card-body {
+.usine-list__r2 .card {
+    border-radius: 0;
+    min-height: 200px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #f4f4f4;
+    }
+
+    &-body {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        min-height: 200px;
-        height: 100%;
-        cursor: pointer;
-
-        &:hover{
-            background-color: #f4f4f4;
+        
+        div:nth-child(1) {
+            // background-color: #000;
         }
     }
 
-    &-footer {
-        margin-top: 20px;
-    }
     
 }

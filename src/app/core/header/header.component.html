@@ -1,56 +1,75 @@
 <div>
-    <div [cdsTheme]="theme">
-        <ibm-header name="CloudPulse GMAO v0.0.1">
-            <ibm-hamburger *ngIf="hasHamburger" [active]="active" (click)="active = !active"></ibm-hamburger>
-            <ibm-header-navigation ariaLabel="CloudPulse GMAO" [navigationItems]="navigationItems"></ibm-header-navigation>
-            <ibm-header-global>
-                <ibm-header-action title="action">
-                    <svg ibmIcon="notification" size="20"></svg>
-                </ibm-header-action>
-                <ibm-header-action title="action">
-                    <svg ibmIcon="user--avatar" size="20"></svg>
-                </ibm-header-action>
-                <!-- <ibm-header-action title="action">
-                    <svg ibmIcon="apps" size="20"></svg>
-                </ibm-header-action> -->
-            </ibm-header-global>
-        </ibm-header>
+  <div [cdsTheme]="theme">
+    <ibm-header name="CloudPulse GMAO v0.0.1">
+      <ibm-hamburger *ngIf="hasHamburger" [active]="active" (click)="active = !active"></ibm-hamburger>
+      <ibm-header-navigation ariaLabel="CloudPulse GMAO" [navigationItems]="navigationItems"></ibm-header-navigation>
+
+      <ibm-header-global>
+
+        <!-- Notification -->
+        <ibm-header-action title="Notifications">
+          <svg ibmIcon="notification" size="20"></svg>
+        </ibm-header-action>
+
+        
+
+        <!-- Utilisateur -->
+        <ibm-header-action title="Mon compte" >
+          <button class="header-icon-btn">
+             <svg ibmIcon="user--avatar" size="20"></svg>
+          </button>
+        </ibm-header-action>
+
+        <!-- Apps -->
+        <ibm-header-action title="Mes usines" [active]="userPanelOpen">
+          <button class="header-icon-btn" title="Mes usines" (click)="toggleUserPanel()">
+             <svg ibmIcon="apps" size="20"></svg>
+          </button>
+        </ibm-header-action>
+
        
 
-    </div> 
-    <!-- <app-sidebar [isToggle]="active"></app-sidebar> -->
+      </ibm-header-global>
 
-    <!-- <ibm-panel [expanded]="secondAction">
+      <!-- Panel Utilisateur -->
+      <ibm-panel theme="g100" [expanded]="userPanelOpen">
+        
         <ibm-switcher-list>
-            <ibm-switcher-list-item>Switcher item one</ibm-switcher-list-item>
-            <ibm-switcher-list-item>Switcher item two</ibm-switcher-list-item>
-            <ibm-switcher-list-item>Switcher item three</ibm-switcher-list-item>
-            <ibm-switcher-list-item>Switcher item four</ibm-switcher-list-item>
+             <div class="switcher-group-title">
+                Mes usines
+             </div>
+             <hr class="bx--switcher__divider">
+             <ibm-switcher-list-item
+                    *ngFor="let usine of usines"
+                    [active]="usine.name === currentUser.intervention"
+                    (click)="selectUsine(usine)">
+                    {{ usine.name }}
+            </ibm-switcher-list-item>
+
+            <div class="switcher-group-title">
+                Actions
+             </div>
+             <hr class="bx--switcher__divider">
+            
+          <ibm-switcher-list-item>
+            Mes interventions
+          </ibm-switcher-list-item>
+          <ibm-switcher-list-item>
+            Mes taches
+          </ibm-switcher-list-item>
+          <ibm-switcher-list-item>
+            Usines
+          </ibm-switcher-list-item>
+          <ibm-switcher-list-item (click)="logout()">
+            Déconnexion
+          </ibm-switcher-list-item>
         </ibm-switcher-list>
-    </ibm-panel> -->
-    
+
+        </ibm-panel>
+
+    </ibm-header>
+  </div>
+
+  <app-sidebar [isToggle]="active"></app-sidebar>
+
 </div>
-
-
-<!-- <div cdsTheme="g100">
-	<cds-header name="[Platform]" [route]="['/']">
-		<cds-header-navigation>
-			<cds-header-item routerLink="catalog">Catalog</cds-header-item>
-			<cds-header-item routerLink="docs">Docs</cds-header-item>
-			<cds-header-item routerLink="support">Support</cds-header-item>
-			<cds-header-menu title="Manage">
-				<cds-header-item routerLink="link1">Link 1</cds-header-item>
-				<cds-header-item>Link 2</cds-header-item>
-				<cds-header-item>Link 3</cds-header-item>
-			</cds-header-menu>
-		</cds-header-navigation>
-		<cds-header-global>
-			<cds-header-action title="action">
-				<svg cdsIcon="notification" size="20"></svg>
-			</cds-header-action>
-			<cds-header-action title="action">
-				<svg cdsIcon="user--avatar" size="20"></svg>
-			</cds-header-action>
-		</cds-header-global>
-	</cds-header>
-</div> -->

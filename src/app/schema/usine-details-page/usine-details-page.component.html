@@ -1,0 +1,36 @@
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter usine-list">
+
+  <!-- En-tête -->
+  <div ibmRow class="usine-list__header">
+    <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
+      <h3 class="cds--productive-heading-04 usine-list__heading">
+        Usines
+      </h3>
+      <p class="cds--body-long-01 usine-list__subheading">
+        Consultez, recherchez et créez des usines.
+      </p>
+    </div>
+    
+  </div>
+
+  <div ibmRow>
+        <cds-tabs
+            type="line"
+            [followFocus]='true'
+            [isNavigation]=false
+            [cacheActive]=true>
+            <cds-tab heading="Informations génerales">Informations génerales</cds-tab>
+            <cds-tab heading="Niveaux" [tabContent]="levels"></cds-tab>
+            <cds-tab heading="Positions" [tabContent]="positions"></cds-tab>
+        </cds-tabs>
+
+        <!-- Use templates if you would like to have lifecycle hooks called when cacheActive is false -->
+        <ng-template #levels>
+            Tab Content 3
+        </ng-template>
+
+        <ng-template #positions>
+            Tab Content 4
+        </ng-template>
+  </div>
+</div>

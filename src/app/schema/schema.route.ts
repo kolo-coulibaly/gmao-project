@@ -12,7 +12,11 @@ export const routes:Routes = [
             },
             {
                 path: 'create',
-                loadComponent:() => import('./create-schema-form/create-schema-form').then(c =>c.CreateSchemaForm)
+                loadComponent:() => import('./schema-create-page/schema-create-page').then(c =>c.SchemaCreatePage)
+            },
+            {
+                path: ':id/details',
+                loadComponent:() => import('./usine-details-page/usine-details-page.component').then(c =>c.UsineDetailsPageComponent)
             },
              {
                 path: 'levels',
@@ -43,6 +47,12 @@ export const routes:Routes = [
             path: 'equipments/en-service',
             loadComponent: () => import('./equipments/equipment-list/equipment-list.component').then(c => c.EquipmentListComponent),
             data: { statusFilter: 'En service' }
+            },
+
+
+            {
+                path: 'equipments/hierarchy',
+                loadComponent: () => import('./equipments/equipment-hierarchy/equipment-hierarchy.component').then(c => c.EquipmentHierarchyComponent)
             },
 
             

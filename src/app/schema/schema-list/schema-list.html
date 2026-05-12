@@ -1,13 +1,13 @@
-<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter schema-list">
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter usine-list">
 
   <!-- En-tête -->
-  <div ibmRow class="schema-list__header">
+  <div ibmRow class="usine-list__header">
     <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
-      <h3 class="cds--productive-heading-04 schema-list__heading">
-        Schémas des équipements
+      <h3 class="cds--productive-heading-04 usine-list__heading">
+        Usines
       </h3>
-      <p class="cds--body-long-01 schema-list__subheading">
-        Consultez, recherchez et créez des schémas.
+      <p class="cds--body-long-01 usine-list__subheading">
+        Consultez, recherchez et créez des usines.
       </p>
     </div>
   </div>
@@ -21,41 +21,23 @@
     </div>
   </div>
 
-  <div ibmRow class="schema-list__r2">
-    <div ibmCol [columnNumbers]="{ lg: 3, md: 3, sm: 8 }" class="schema-list__item">
-        <div class="card">
-            <div class="card-body">
-                <h5 class="cds-production-heading">
-                    Schema P&ID Mine Hire
-                </h5>
-
-                <div class="schema-list__item-footer">
-                    <span>Hire, Cote d'Ivore</span>
-                    <svg ibmIcon="arrow-right" size="16" class=""></svg>
-                </div>
-            </div>
-        </div>
-    </div>
-     <div ibmCol [columnNumbers]="{ lg: 3, md: 3, sm: 8 }" class=" schema-list__item">
-        <div class="card">
-            <div class="card-body ">
-                <h5 class="cds-production-heading">
-                    Schema P&ID Barrage Hydrolyque 
-                </h5>
-
-                <div class="schema-list__item-footer">
-                    <span>Man, Cote d'Ivore</span>
-                </div>
-            </div>
-        </div>
-    
-    </div>
-
   <!-- Cartes -->
-  
+  <div ibmRow class="usine-list__r2">
+    <div ibmCol [columnNumbers]="{ lg: 5, md: 4, sm: 8 }">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="cds--productive-heading-02">Usine de production de sucre</h4>
+          <div>
+            <span class="cds--body-short-01">Abidjan, Côte d'Ivoire</span>
+          </div>
+        </div>
+    </div>
+    <div *ngFor="let item of usinesList" ibmCol [columnNumbers]="{ lg: 5, md: 4, sm: 8 }">
+      
+      <app-usine-item-card [item]="item"></app-usine-item-card>
+    </div>
+  </div>
 
 </div>
 
-
-
-<cds-placeholder></cds-placeholder>
+<!-- <cds-placeholder></cds-placeholder> -->
