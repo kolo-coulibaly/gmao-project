@@ -1,0 +1,41 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
+.create-equipment {
+    background-color: #fff;
+    // padding: $spacing-05;
+}
+
+.create-equipment .cds--row {
+  padding-top: $spacing-01;
+  padding-bottom: $spacing-05;
+}
+
+.create-equipment__header {
+  padding-top: $spacing-06;
+}
+
+.create-equipment__heading {
+  margin-bottom: $spacing-03;
+}
+
+.create-equipment__subheading {
+  color: var(--cds-text-secondary, #525252);
+  margin-bottom: $spacing-06;
+}
+
+
+.full-width-textarea {
+    width: 100%;
+}
+
+
+
+::ng-deep .cds--text-input,
+::ng-deep .cds--text-area,
+::ng-deep .cds--list-box {
+  width: 100%;
+  max-width: 100%;
+}
+
+

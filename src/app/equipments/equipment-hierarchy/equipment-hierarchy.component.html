@@ -1,38 +1,47 @@
-<div class="eq-hierarchy">
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter equipment-hierarchy">
 
   <!-- Header -->
-  <div class="eq-hierarchy__header">
-    <h4 class="cds--productive-heading-03">Hiérarchie des équipements</h4>
-    <p class="cds--body-short-01 eq-hierarchy__subtitle">
-      Naviguez dans la structure du site et consultez les équipements par position
-    </p>
+  <div ibmRow class="equipment-hierarchy__header">
+      <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
+         <h4 class="cds--productive-heading-03">Hiérarchie des équipements</h4>
+      <p class="cds--body-short-01 equipment-hierarchy__subtitle">
+        Naviguez dans la structure du site et consultez les équipements par position
+      </p>
+      </div>
+   
   </div>
 
   <!-- Corps -->
-  <div class="eq-hierarchy__body">
+  <div ibmRow  class="equipment-hierarchy__body p-2">
 
     <!-- Arbre gauche -->
-    <div class="eq-hierarchy__tree">
+    <div ibmCol [columnNumbers]="{ lg: 4, md: 6, sm: 4 }" class="equipment-hierarchy__tree p-2">
       <!--  Titre dans la partie blanche -->
-      <div class="eq-hierarchy__tree-title">
-        <span class="cds--productive-heading-01">  Structure du site</span>
-      </div>
-      <div class="eq-hierarchy__tree-body">
+      <!-- <div class="equipment-hierarchy__tree-title border-bottom">
+        <h5 class="cds--productive-heading-04">  Structure</h5>
+      </div> -->
+      <!-- <div class="equipment-hierarchy__tree-body">
         <ng-container *ngTemplateOutlet="treeNode; context: { nodes: tree, depth: 0 }"></ng-container>
-      </div>
+      </div> -->
+
+      <cds-tree-view
+          label="Structure"
+          style="width: 18rem; display: block;"
+          [tree]="tree2">
+        </cds-tree-view>
     </div>
 
     <!-- Contenu droit -->
-    <div class="eq-hierarchy__content">
+    <div class="equipment-hierarchy__content p-2">
       <!-- Titre dans la partie blanche -->
-      <div class="eq-hierarchy__content-title">
+      <!-- <div class="equipment-hierarchy__content-title">
         <span class="cds--productive-heading-01">
           {{ hasSelection ? 'Équipements — ' + selectedNodeLabel : 'Sélectionnez une position' }}
         </span>
-      </div>
+      </div> -->
 
       <!-- Message vide -->
-      <div *ngIf="!hasSelection" class="eq-hierarchy__empty">
+      <div *ngIf="!hasSelection" class="equipment-hierarchy__empty">
         <p class="cds--body-long-01">
           Cliquez sur une position dans l'arbre pour voir les équipements associés.
         </p>
@@ -40,22 +49,51 @@
 
       <!-- Table équipements -->
       <div *ngIf="hasSelection">
-        <div *ngIf="model.data.length === 0" class="eq-hierarchy__empty">
+        <div *ngIf="model.data.length === 0" class="equipment-hierarchy__empty">
           <p class="cds--body-long-01">Aucun équipement dans cette position.</p>
         </div>
-        <ibm-table
-          *ngIf="model.data.length > 0"
-          [model]="model"
-          [showSelectionColumn]="false"
-          [striped]="false"
-          size="md">
-        </ibm-table>
+        <ibm-table-container>
+          
+        <ibm-table-toolbar [model]="model" [batchText]="batchText" #toolbar>
+          <ibm-table-toolbar-content *ngIf="!toolbar.selected">
+            <ibm-table-toolbar-search [expandable]="true"></ibm-table-toolbar-search>
+            <button  ibmButton="primary" size="md">
+              Créer un équipement
+              <svg ibmIcon="add" size="20" class="cds--btn__icon"></svg>
+            </button>
+          </ibm-table-toolbar-content>
+        </ibm-table-toolbar>
+          <ibm-table
+            *ngIf="model.data.length > 0"
+            [model]="model"
+            [showSelectionColumn]="false"
+            [striped]="false"
+            size="md">
+          </ibm-table>
+        </ibm-table-container>
+        
       </div>
 
     </div>
 
   </div>
+
+  <!-- <div ibmRow>
+    <div ibmCol>
+      	<cds-tree-view
+          label="Structure"
+          style="width: 18rem; display: block;"
+          [tree]="tree2">
+        </cds-tree-view>
+    </div>
+  </div> -->
 </div>
+
+<ng-template #document>
+			<svg cdsIcon="document" class="cds--tree-node__icon" size="16"></svg>
+		</ng-template>
+
+
 
 <!-- Template récursif — niveau skippé, position et équipement affichés -->
 <ng-template #treeNode let-nodes="nodes" let-depth="depth">
@@ -88,7 +126,7 @@
           <ng-container [ngSwitch]="node.type">
             <span *ngSwitchCase="'usine'"></span>
             <span *ngSwitchCase="'position'">🗀</span>
-            <span *ngSwitchCase="'equipement'">🗋</span>
+            <span *ngSwitchCase="'equipmentuipement'">🗋</span>
           </ng-container>
         </span>
 

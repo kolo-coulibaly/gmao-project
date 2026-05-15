@@ -14,11 +14,13 @@ import {
 import { GridModule } from 'carbon-components-angular/grid';
 import { EquipmentService } from '../equipment.service';
 import { Equipment } from '../equipment.model';
+import { CreateEquipmentFormComponent } from '../create-equipment-form/create-equipment-form.component';
 
 @Component({
   selector: 'app-create-equipment',
   standalone: true,
   imports: [
+    CreateEquipmentFormComponent,
     CommonModule,
     FormsModule,
     RouterModule,

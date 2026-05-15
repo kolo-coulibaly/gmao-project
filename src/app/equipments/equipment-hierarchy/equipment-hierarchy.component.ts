@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import {
   ButtonModule,
   UIShellModule,
@@ -9,11 +9,22 @@ import {
   TableHeaderItem,
   TagModule,
   TagType,
-  IconModule
+  IconModule,
+  TreeviewModule
 } from 'carbon-components-angular';
 import { GridModule } from 'carbon-components-angular/grid';
 import { EquipmentService, LocationNode } from '../equipment.service';
 import { Equipment } from '../equipment.model';
+
+export interface Node2 {
+  id: string;
+  value: string,
+  label: string,
+  icon?: any;
+  expanded?: boolean;
+  disabled?: boolean;
+  children?:Node2[]
+}
 
 @Component({
   selector: 'app-equipment-hierarchy',
@@ -25,20 +36,30 @@ import { Equipment } from '../equipment.model';
     ButtonModule,
     TableModule,
     TagModule,
-    IconModule
+    IconModule,
+    TreeviewModule
   ],
   templateUrl: './equipment-hierarchy.component.html',
   styleUrl: './equipment-hierarchy.component.scss'
 })
-export class EquipmentHierarchyComponent implements OnInit {
+
+export class EquipmentHierarchyComponent implements OnInit, AfterViewInit {
 
   tree: LocationNode[] = [];
   expandedNodes = new Set<string>();
   selectedNodeId: string | null = null;
   selectedNodeLabel: string = '';
 
+  tree2: Node2[] = [];
+
+
   model = new TableModel();
   hasSelection = false;
+
+   batchText = {
+    SINGLE: '1 élément sélectionné',
+    MULTIPLE: '{{count}} éléments sélectionnés'
+  };
 
   constructor(private equipmentService: EquipmentService) {}
 
@@ -151,5 +172,175 @@ export class EquipmentHierarchyComponent implements OnInit {
       case 'Hors-service':   return 'gray';
       default:               return 'gray';
     }
+  }
+
+
+  @ViewChild('document') documentIcon!:TemplateRef<any>
+  ngAfterViewInit(): void {
+    this.tree2 = [
+			
+			{
+        id:'1',
+        value:'MAN-03 / Usine MAN',
+        label:"MAN-03 / Usine MAN",
+        icon: 'folder',
+        expanded:true,
+        children:[
+          {
+				id: "3",
+				value: "Business automation",
+				label: "Business automation",
+				children: [
+					{
+						id: "3-1",
+						value: "Business process automation",
+						label: "Business process automation",
+						icon: this.documentIcon
+					},
+					{
+						id: "3-2",
+						value: "Business process mapping",
+						label: "Business process mapping",
+						icon: this.documentIcon
+					},
+          {
+				id: "1",
+				value: "Artificial intelligence",
+				label: "Artificial intelligence",
+				icon: this.documentIcon
+			},
+			{
+				id: "2",
+				value: "Blockchain",
+				label: "Blockchain",
+				icon: this.documentIcon
+			}
+				],
+				icon: "folder"
+			},
+			
+			{
+				id: "5",
+				value: "Cloud computing",
+				label: "Cloud computing",
+				expanded: false,
+				children: [
+					{
+						id: "5-1",
+						value: "Containers",
+						label: "Containers",
+						icon: this.documentIcon
+					},
+					{
+						id: "5-2",
+						value: "Databases",
+						label: "Databases",
+						icon: this.documentIcon
+					},
+					{
+						id: "5-3",
+						value: "DevOps",
+						label: "DevOps",
+						expanded: false,
+						children: [
+							{
+								id: "5-4",
+								value: "Solutions",
+								label: "Solutions",
+								icon: this.documentIcon
+							},
+							{
+								id: "5-5",
+								value: "Case studies",
+								label: "Case studies",
+								expanded: false,
+								children: [
+									{
+										id: "5-6",
+										value: "Resources",
+										label: "Resources",
+										icon: this.documentIcon
+									},
+                  {
+                    id: "4",
+                    value: "Business operations",
+                    label: "Business operations",
+                    icon: this.documentIcon
+                  }
+								],
+								icon: "folder"
+							}
+						],
+						icon: "folder"
+					}
+				],
+				icon: "folder"
+			},
+			{
+				id: "6",
+				value: "Data & Analytics",
+				label: "Data & Analytics",
+				children: [
+					{
+						id: "6-1",
+						value: "Big data",
+						label: "Big data",
+						icon: this.documentIcon
+					},
+					{
+						id: "6-2",
+						value: "Business intelligence",
+						label: "Business intelligence",
+						icon: this.documentIcon
+					}
+				],
+				icon: "folder"
+			},
+			{
+				id: "7",
+				value: "IT infrastructure",
+				label: "IT infrastructure",
+				expanded: false,
+				disabled: false,
+				children: [
+					{
+						id: "7-1",
+						value: "Data storage",
+						label: "Data storage",
+						icon: this.documentIcon
+					},
+					{
+						id: "7-2",
+						value: "Enterprise servers",
+						label: "Enterprise servers",
+						icon: this.documentIcon
+					},
+					{
+						id: "8",
+						value: "Hybrid cloud infrastructure",
+						label: "Hybrid cloud infrastructure",
+						expanded: true,
+						children: [
+							{
+								id: "8-1",
+								value: "Insights",
+								label: "Insights",
+								icon: this.documentIcon
+							},
+							{
+								id: "8-2",
+								value: "Benefits",
+								label: "Benefits",
+								icon: this.documentIcon
+							}
+						],
+						icon: "folder"
+					}
+				],
+				icon: "folder"
+			}
+        ]
+      }
+		];
   }
 }

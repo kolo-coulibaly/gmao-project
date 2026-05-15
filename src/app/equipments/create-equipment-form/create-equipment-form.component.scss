@@ -1,0 +1,31 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
+.create-equipment-form {
+    background-color: #fff;
+    padding-bottom: $spacing-05;
+    padding-top: $spacing-05;
+
+}
+.create-equipment-form__r {
+
+
+  
+}
+
+.full-width-textarea {
+    width: 100%;
+}
+
+
+
+::ng-deep .cds--text-input,
+::ng-deep .cds--text-area,
+::ng-deep .cds--list-box, 
+::ng-deep .cds--date-picker  {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: $spacing-05;
+}
+
+

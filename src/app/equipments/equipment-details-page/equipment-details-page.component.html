@@ -1,0 +1,59 @@
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter equipment-details">
+
+    <!-- En-tête -->
+    <div ibmRow class="equipment-details__header">
+        <div ibmCol >
+            <h3 class="cds--productive-heading-04 equipment-details__heading">
+                #MAN-01-02-0233 / Pompe a canon
+            </h3>
+            <p class="cds--body-long-01 equipment-details__subheading">
+                Consultez, recherchez et créez des usines.
+            </p>
+        </div>
+
+    </div>
+
+    <div ibmRow class="equipment-details__content">
+        <div ibmCol>
+            <cds-tabs type="contained" [followFocus]='true' [isNavigation]=false [cacheActive]=true>
+                <cds-tab heading="Informations génerales" [tabContent]="informations"></cds-tab>
+                <cds-tab heading="Localisation" [tabContent]="location"></cds-tab>
+                <cds-tab heading="Plans de maintenances" [tabContent]="maintenancePlan"></cds-tab>
+                <cds-tab heading="Interventions" [tabContent]="interventions"></cds-tab>
+                <cds-tab heading="Risk & évaluations" [tabContent]="risks"></cds-tab>
+                <cds-tab heading="Historiques">Historiques</cds-tab>
+            </cds-tabs>
+        </div>
+
+
+    </div>
+</div>
+
+
+<ng-template #informations>
+    <div ibmCol [columnNumbers]="{lg: 12, md:12, sm: 16}">
+        <app-create-equipment-form></app-create-equipment-form>
+    </div>
+    <div ibmCol [columnNumbers]="{lg: 4, md:4, sm: 16}" >
+            
+    </div>
+    
+</ng-template>
+<!-- Use templates if you would like to have lifecycle hooks called when cacheActive is false -->
+<ng-template #maintenancePlan>
+    Plan de maintenances
+</ng-template>
+<ng-template #location>
+    Localisation
+</ng-template>
+
+<ng-template #interventions>
+    Interventions
+</ng-template>
+<ng-template #risks>
+    Risques et evaluations
+</ng-template>
+
+<ng-template>
+
+</ng-template>

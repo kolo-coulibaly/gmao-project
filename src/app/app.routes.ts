@@ -9,5 +9,9 @@ export const routes: Routes = [
     {
         path: 'schemas',
         loadChildren: () => import('./schema/schema.route').then(m => m.routes)
+    },
+    {
+        path: 'equipments',
+        loadChildren: () => import('./equipments/equiment.route').then(m => m.routes)
     }
 ];

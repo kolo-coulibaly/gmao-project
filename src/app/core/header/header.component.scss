@@ -14,6 +14,10 @@
   padding: 0;
 }
 
+::ng-deep .cds--header__name--prefix {
+    display: none;
+}
+
 ::ng-deep .cds--header-panel {
     // background-color: $background;
 }
@@ -35,3 +39,5 @@
 .bx--switcher__divider {
     margin: 0px 0.75rem
 }
+
+

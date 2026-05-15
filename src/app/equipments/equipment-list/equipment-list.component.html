@@ -11,7 +11,7 @@
   <!-- En-tête -->
   <div ibmRow class="equipment-list__header">
     <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
-      <h3 class="cds--productive-heading-04 equipment-list__heading">Équipements</h3>
+      <h3 class="cds--productive-heading-04 equipment-list__heading">Gestion des Équipements</h3>
       <p class="cds--body-long-01 equipment-list__subheading">
         Consultez, recherchez et créez des équipements.
       </p>
@@ -31,7 +31,7 @@
           </ibm-table-toolbar-actions>
           <ibm-table-toolbar-content *ngIf="!toolbar.selected">
             <ibm-table-toolbar-search [expandable]="true"></ibm-table-toolbar-search>
-            <button (click)="openCreateEquipmentForm()" ibmButton="primary" size="md">
+            <button [routerLink]="['/equipments/create']" ibmButton="primary" size="md">
               Créer un équipement
               <svg ibmIcon="add" size="20" class="cds--btn__icon"></svg>
             </button>
@@ -53,9 +53,10 @@
     </div>
   </div>
 
-  <!-- Détails (visible seulement si un équipement est sélectionné) -->
+  <!-- Détails + Localisation (visibles seulement si un équipement est sélectionné) -->
   <div ibmRow *ngIf="selectedEquipment" class="equipment-list__bottom">
 
+    <!-- Détails -->
     <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }" class="equipment-list__detail">
       <div class="detail-card">
         <div class="detail-card__header">
@@ -108,6 +109,31 @@
         </div>
       </div>
     </div>
+
+    <!-- Localisation -->
+    <!-- <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }" class="equipment-list__location">
+      <div class="detail-card">
+        <div class="detail-card__header">
+          <h4 class="cds--productive-heading-03">Localisation</h4>
+        </div>
+        <div class="detail-card__body">
+          <div class="location-tree">
+            <div
+              *ngFor="let node of locationTree"
+              class="location-tree__node"
+              [style.padding-left]="(node.level * 24) + 'px'">
+              <div class="location-tree__content">
+                <svg ibmIcon="chevron--right" size="16" class="location-tree__icon"></svg>
+                <div>
+                  <p class="cds--label">{{ node.type }}</p>
+                  <p class="cds--body-long-01">{{ node.name }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> -->
 
   </div>
 

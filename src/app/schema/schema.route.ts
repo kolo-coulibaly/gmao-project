@@ -33,37 +33,8 @@ export const routes:Routes = [
             {
                 path:'positions',
                 loadComponent: () => import('./position/position-list/position-list').then(c => c.PositionList)
-            },
-            {
-                path: 'equipments',
-                loadComponent: () => import('./equipments/equipment-list/equipment-list.component').then(c => c.EquipmentListComponent)
-            },
-            {
-                path: 'equipments/create',
-                loadComponent: () => import('./equipments/create-equipment/create-equipment.component').then(c => c.CreateEquipmentComponent)
-            },
-
-            {
-            path: 'equipments/en-service',
-            loadComponent: () => import('./equipments/equipment-list/equipment-list.component').then(c => c.EquipmentListComponent),
-            data: { statusFilter: 'En service' }
-            },
-
-
-            {
-                path: 'equipments/hierarchy',
-                loadComponent: () => import('./equipments/equipment-hierarchy/equipment-hierarchy.component').then(c => c.EquipmentHierarchyComponent)
-            },
-
+            }
             
-            {
-                path: 'equipments/:id',
-                loadComponent: () => import('./equipments/equipment-detail/equipment-detail.component').then(c => c.EquipmentDetailComponent)
-            },
-            {
-                path: 'equipments/:id/location',
-                loadComponent: () => import('./equipments/equipment-location/equipment-location.component').then(c => c.EquipmentLocationComponent)
-            },
 
         ]
     }

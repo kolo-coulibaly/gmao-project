@@ -42,14 +42,21 @@ export const navigationItems: NavigationItem[] = [
         route: [''],
         href: '',
         routeExtras: [''],
+        content: "Toutes les interventions",
+      },
+      {
+        route: [''],
+        href: '',
+        routeExtras: [''],
         content: "Demande de OT",
       },
       {
         route: [''],
         href: '',
         routeExtras: [''],
-        content: "Toutes les interventions",
+        content: "Demandes d'interventions",
       }
+      
 
     ]
   },
@@ -58,14 +65,14 @@ export const navigationItems: NavigationItem[] = [
     title: "Equipements",
     menuItems: [
       {
-        route: ['schemas/equipments'],
+        route: ['equipments'],
         href: '',
         routeExtras: [''],
         content: "Liste des équipements",
       },
 
       {
-        route: ['schemas/equipments/hierarchy'], 
+        route: ['equipments/hierarchy'], 
         href: '',
         routeExtras: [''],
         content: "Hiérarchie des équipements",

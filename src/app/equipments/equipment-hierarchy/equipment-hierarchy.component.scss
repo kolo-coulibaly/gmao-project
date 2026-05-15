@@ -1,33 +1,34 @@
 @import 'carbon-components/scss/globals/scss/spacing';
 
-.eq-hierarchy {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background-color: #fff;
+.equipment-hierarchy {
+ 
+  // padding: $spacing-05;
 }
 
-.eq-hierarchy__header {
-  padding: $spacing-07 $spacing-06 $spacing-05;
-  border-bottom: 1px solid #e0e0e0;
+.equipment-hierarchy__header {
+  padding-top: $spacing-05 ;
+  padding-bottom: $spacing-05; 
+  // border-bottom: 1px solid #e0e0e0;
+  background-color: #fff;
 
   h4 {
     margin-bottom: $spacing-02;
   }
 }
 
-.eq-hierarchy__subtitle {
+.equipment-hierarchy__subtitle {
   color: #525252;
 }
 
-.eq-hierarchy__body {
+.equipment-hierarchy__body {
   display: flex;
   flex: 1;
   overflow: hidden;
 }
 
 /* ── Arbre gauche ── */
-.eq-hierarchy__tree {
+.equipment-hierarchy__tree {
+  background-color: #fff;
   width: 300px;
   min-width: 260px;
   border-right: 1px solid #e0e0e0;
@@ -36,33 +37,34 @@
   overflow: hidden;
 }
 
-.eq-hierarchy__tree-header {
+.equipment-hierarchy__tree-header {
   padding: $spacing-04 $spacing-05;
   background-color: #f4f4f4;
   border-bottom: 1px solid #e0e0e0;
 }
 
-.eq-hierarchy__tree-body {
+.equipment-hierarchy__tree-body {
   flex: 1;
   overflow-y: auto;
   padding: $spacing-03 0;
 }
 
 /* ── Contenu droit ── */
-.eq-hierarchy__content {
+.equipment-hierarchy__content {
   flex: 1;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background-color: #fff;
 }
 
-.eq-hierarchy__content-header {
+.equipment-hierarchy__content-header {
   padding: $spacing-04 $spacing-05;
   background-color: #f4f4f4;
   border-bottom: 1px solid #e0e0e0;
 }
 
-.eq-hierarchy__empty {
+.equipment-hierarchy__empty {
   padding: $spacing-07 $spacing-06;
   color: #525252;
 }
