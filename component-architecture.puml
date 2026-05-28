@@ -1,0 +1,52 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+!define osaPuml https://raw.githubusercontent.com/Crashedmind/PlantUML-opensecurityarchitecture2-icons/master
+!define FONTAWESOME https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/font-awesome-5
+!include osaPuml/Common.puml
+!include osaPuml/User/all.puml
+!define DEVICONS https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/master/devicons
+
+!include <office/Servers/database_server>
+!include <office/Servers/file_server>
+!include <office/Servers/application_server>
+!include <office/Concepts/service_application>
+!include <office/Concepts/firewall>
+!include DEVICONS/angular.puml
+!include DEVICONS/java.puml
+!include DEVICONS/postgresql.puml
+!include DEVICONS/android.puml
+!include FONTAWESOME/mobile.puml
+
+AddPersonTag("admin", $sprite="osa_user_audit", $legendSprite="osa_user_audit,scale=0.25", $legendText="Administrateur")
+AddPersonTag("mobile", $sprite="android", $legendText="Utilisateur mobile" )
+
+AddContainerTag("webApp", $sprite="angular", $legendText="UI Admin")
+AddContainerTag("db", $sprite="postgresql", $legendText="Base de données")
+AddContainerTag("svc", $sprite="java", $legendText="Service Backend")
+
+Person(administration_user, "Administrateur", "Personnes chargées de gérer les equipements, maintenances etc... ", $tags="admin")
+Person(mobile_user, "Application mobile", "Permet d'accéder aux fonctionnalités d'intervention", $tags="mobile")
+
+System_Boundary(gmao_s, "Gestion de la Maintenance Assitée par Ordinateur (GMAO)"){
+    Container(web_app, "Application Web Admin", "Javascript, scss, Angular, Nodejs", "Fournint les interfaces pour acceder aux fonctionnalité de gestion", $tags="webApp")
+    Container(business_svc, "Service Backend API", "Java 21, Spring Boot", "Fournit les fonctionnalités de gestion de maintenance, actifs, statistiques ... ", $tags="svc")
+    Container(security, "Keycloak", "Java, Quarkus", "Gestion des utlisteurs, roles et permissions et authentification", $tags="svc")
+    ContainerDb(rel_db, "Base de données", "PostgreSQL", "Permet de stocker les informations ", $tags="db")
+
+}
+
+
+
+Rel(administration_user, web_app, "Internet", "HTTPS")
+Rel(mobile_user, business_svc, "Internet", "HTTPS")
+Rel(web_app, business_svc, "REST API", "HTTP/SSL")
+Rel_R(web_app, security, "Authentification", "HTTP/SSL")
+Rel(mobile_user, security, "Authentification", "HTTP/SSL")
+Rel(business_svc, rel_db, "Lire et ecrire", "SQL/JDBC, port 5432")
+Rel_U(business_svc, security, "Verification", "Oauth2/OIDC")
+
+
+
+SHOW_LEGEND()
+@enduml
