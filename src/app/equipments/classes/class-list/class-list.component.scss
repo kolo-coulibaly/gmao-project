@@ -1,0 +1,44 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
+
+.eq--class-list {
+    // background-color: #fff;
+}
+
+.eq--class-list__r2 {
+    background-color: #fff;
+    margin-top: $spacing-02;
+    padding-top: $spacing-05;
+    padding-bottom: $spacing-05;
+}
+
+.eq--class-list__header {
+background-color: #fff;
+  padding-top: $spacing-06;
+}
+
+.eq--class-list__heading {
+  margin-bottom: $spacing-03;
+}
+
+.eq--class-list__subheading {
+  color: var(--cds-text-secondary, #525252);
+  margin-bottom: $spacing-06;
+}
+
+.eq--class-list__table {
+    overflow-x: auto;
+    width: 100%;
+}
+
+::ng-deep .cds--data-table {
+  min-width: 1200px;
+  table-layout: auto;
+}
+
+::ng-deep .cds--data-table th,
+::ng-deep .cds--data-table td {
+  white-space: nowrap;
+}
+

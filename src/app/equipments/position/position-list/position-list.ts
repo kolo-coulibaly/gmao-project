@@ -40,19 +40,7 @@ export class PositionList implements OnInit{
       new TableHeaderItem({ data: 'Nom niveau parent' })
      
     ];
-   
-    // this.model.data = [
-    //     [
-    //       new TableItem({ data:  'position.level.number'}),
-    //       new TableItem({ data: 'position.level.name' }),
-    //       new TableItem({ data: 'position.name' }), 
-    //       new TableItem({ data: 'position.code' }), 
-    //       new TableItem({ data: 'position.parent?.name' }), 
-    //       new TableItem({ data: 'position.parent?.code' }), 
-    //       new TableItem({ data: 'position.parent' }), 
-    //       new TableItem({ data: 'position.parent?.levelName' })
-    //     ]
-    // ]
+
      this.prepareDataTable(stubPositions);
     
   }

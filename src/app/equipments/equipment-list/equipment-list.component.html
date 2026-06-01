@@ -20,7 +20,7 @@
 
   <!-- Tableau -->
   <div ibmRow class="equipment-list__r2">
-    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+    <div ibmCol [columnNumbers]="{ lg: 16, md: 16, sm: 16 }">
       <ibm-table-container>
         <ibm-table-toolbar [model]="model" [batchText]="batchText" #toolbar>
           <ibm-table-toolbar-actions>
@@ -38,15 +38,13 @@
           </ibm-table-toolbar-content>
         </ibm-table-toolbar>
 
-        <div class="equipment-list__table">
-          <ibm-table
+        <ibm-table
             [model]="model"
             [showSelectionColumn]="showSelectionColumn"
             [striped]="false"
             [stickyHeader]="stickyHeader"
             [skeleton]="skeleton">
           </ibm-table>
-        </div>
 
         <ibm-pagination [model]="model" (selectPage)="selectPage($event)"></ibm-pagination>
       </ibm-table-container>

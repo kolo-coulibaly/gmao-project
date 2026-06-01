@@ -1,0 +1,62 @@
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter category-list">
+  <div ibmRow class="category-list__header">
+    <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
+      <h3 class="cds--productive-heading-04 category-list__heading">Catégories d'équipements</h3>
+      <p class="cds--body-long-01 category-list__subheading">
+        Consultez, recherchez et creez des catégories.
+      </p>
+    </div>
+  </div>
+
+  <div ibmRow class="category-list__r2">
+    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+      <ibm-table-container>
+
+        <ibm-table-toolbar [model]="model" [batchText]="batchText" #toolbar>
+          <ibm-table-toolbar-actions>
+            <button ibmButton="danger--ghost">
+              Supprimer
+              <svg ibmIcon="trash-can" size="16" class="cds--btn__icon"></svg>
+            </button>
+            <button ibmButton="primary">
+              Exporter
+              <svg ibmIcon="download" size="16" class="cds--btn__icon"></svg>
+            </button>
+          </ibm-table-toolbar-actions>
+
+          <ibm-table-toolbar-content *ngIf="!toolbar.selected">
+            <ibm-table-toolbar-search [expandable]="true"></ibm-table-toolbar-search>
+            <button cdsButton="ghost" class="toolbar-action" aria-label="Parametres">
+              <svg cdsIcon="settings" size="16" class="cds--toolbar-action__icon"></svg>
+            </button>
+            <button (click)="openCreateLevelForm()" ibmButton="primary" size="md">
+              Creer une position
+              <svg ibmIcon="add" size="20" class="cds--btn__icon"></svg>
+            </button>
+          </ibm-table-toolbar-content>
+        </ibm-table-toolbar>
+
+        <div class="category-list__table">
+            <ibm-table 
+                [model]="model"
+                [showSelectionColumn]="showSelectionColumn"
+                [striped]="false"
+                [stickyHeader]="stickyHeader"
+                [skeleton]="skeleton">
+            </ibm-table>
+        </div>
+
+        <ibm-pagination [model]="model" (selectPage)="selectPage($event)"></ibm-pagination>
+      </ibm-table-container>
+    </div>
+  </div>
+</div>
+<cds-placeholder></cds-placeholder>
+
+<ng-template #actionsTemplate let-data="data">
+    <button ibmButton="ghost" size="md">
+        Voir les détails
+        <svg ibmIcon="view" size="16" class="cds--btn__icon"></svg>
+    </button>
+</ng-template>
+

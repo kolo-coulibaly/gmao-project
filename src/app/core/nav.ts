@@ -23,21 +23,8 @@ export const navigationItems: NavigationItem[] = [
         route: [''],
         href: '',
         routeExtras: [''],
-        content: "Predictives systematiques",
+        content: "Preventives ",
       },
-      {
-        route: [''],
-        href: '',
-        routeExtras: [''],
-        content: "Prédictive conditionnelles",
-      }
-
-    ]
-  },
-  {
-    type: "menu",
-    title: "Interventions",
-    menuItems: [
       {
         route: [''],
         href: '',
@@ -48,15 +35,8 @@ export const navigationItems: NavigationItem[] = [
         route: [''],
         href: '',
         routeExtras: [''],
-        content: "Demande de OT",
-      },
-      {
-        route: [''],
-        href: '',
-        routeExtras: [''],
-        content: "Demandes d'interventions",
+        content: "Toutes les demande d'OT",
       }
-      
 
     ]
   },
@@ -75,22 +55,32 @@ export const navigationItems: NavigationItem[] = [
         route: ['equipments/hierarchy'], 
         href: '',
         routeExtras: [''],
-        content: "Hiérarchie des équipements",
+        content: "Structure des équipements",
       },
-
       {
-        route: [''],
+        route: ['equipments/classes-list'],
         href: '',
         routeExtras: [''],
-        content: "En service",
+        content: "Classe",
       },
-
       {
-        route: [''],
+        route: ['equipments/category-list'],
         href: '',
         routeExtras: [''],
-        content: "Stock",
+        content: "Categories",
       },
+      {
+        route: ['equipments/levels'],
+        href: '',
+        routeExtras: [''],
+        content: "Niveaux",
+      },
+      {
+        route: ['equipments/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Positions",
+      }
 
 
     ]
@@ -106,17 +96,57 @@ export const navigationItems: NavigationItem[] = [
         content: "Usines",
       },
       {
-        route: ['schemas/levels'],
+        route: ['schemas/positions'],
         href: '',
         routeExtras: [''],
-        content: "Niveaux",
+        content: "Fournsseurs",
       },
       {
         route: ['schemas/positions'],
         href: '',
         routeExtras: [''],
-        content: "Positions",
+        content: "Fabriquants",
+      },
+     
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Organisations",
       }
+
+    ]
+  },
+  {
+    type: "menu",
+    title: "Gestion des utlisateurs",
+    menuItems: [
+     
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Agents",
+      },
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Utilisateurs",
+      },
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Roles",
+      },
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Groupes",
+      }
+
 
     ]
   }

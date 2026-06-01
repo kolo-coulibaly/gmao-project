@@ -1,0 +1,8 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+::ng-deep .cds--modal-container {
+  background-color: #fff
+}
+
+.category-create-form__row {
+    margin-top: $spacing-05;
+}

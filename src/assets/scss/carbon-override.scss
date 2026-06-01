@@ -1,3 +1,10 @@
+.cds--content {
+	padding-top: 0rem;
+	padding-bottom:2rem;
+	padding-left: 1rem;
+	padding-right: 1rem;
+}
+
 // makes the grid fit the entire width of the page
 .cds--grid--full-width {
     padding-left: 1rem;
@@ -23,12 +30,12 @@
 }
 
 // Table data 
-::ng-deep .cds--data-table {
-  min-width: 1200px;
-  table-layout: auto;
-}
+// ::ng-deep .cds--data-table {
+//   min-width: 1200px;
+//   table-layout: auto;
+// }
 
-::ng-deep .cds--data-table th,
-::ng-deep .cds--data-table td {
-  white-space: nowrap;
-}
+// ::ng-deep .cds--data-table th,
+// ::ng-deep .cds--data-table td {
+//   white-space: nowrap;
+// }

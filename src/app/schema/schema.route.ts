@@ -20,19 +20,19 @@ export const routes:Routes = [
             },
              {
                 path: 'levels',
-                loadComponent: () => import('./levels/level-list/level-list.component').then(c =>c.LevelListComponent)
+                loadComponent: () => import('../equipments/levels/level-list/level-list.component').then(c =>c.LevelListComponent)
             },
             {
                 path: 'levels/create',
-                loadComponent: () => import('./levels/create-level/create-level.component').then(c => c.CreateLevelComponent)
+                loadComponent: () => import('../equipments/levels/create-level/create-level.component').then(c => c.CreateLevelComponent)
             },
             {
                 path: 'positions/create',
-                loadComponent: () => import('./position/create-position-form/create-position-form').then(c => c.CreatePositionForm)
+                loadComponent: () => import('../equipments/position/create-position-form/create-position-form').then(c => c.CreatePositionForm)
             },
             {
                 path:'positions',
-                loadComponent: () => import('./position/position-list/position-list').then(c => c.PositionList)
+                loadComponent: () => import('../equipments/position/position-list/position-list').then(c => c.PositionList)
             }
             
 

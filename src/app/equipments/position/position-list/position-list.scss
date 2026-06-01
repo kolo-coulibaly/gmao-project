@@ -23,19 +23,15 @@
   margin-bottom: $spacing-06;
 }
 
-.position-list__r2 {
-    // background-color: #fff;
-}
 
-.position-list .cds--data-table-container {
-  border-radius: 0;
-}
+// .position-list .cds--data-table-container {
+//   border-radius: 0;
+// }
 
 .position-list__table {
     overflow-x: auto;
     width: 100%;
 }
-
 
 
 ::ng-deep .cds--data-table {
@@ -48,27 +44,3 @@
   white-space: nowrap;
 }
 
-// ::ng-deep .cds--table-header-label {
-
-// }
-
-
-// .position-list {
-//   background-color: #fff;
-//   &__header {
-//     padding-top: var(--cds-spacing-07);
-//     padding-bottom: var(--cds-spacing-05);
-//   }
-
-//   &__heading {
-//     margin-bottom: var(--cds-spacing-03);
-//   }
-
-//   &__subheading {
-//     color: var(--cds-text-secondary);
-//   }
-
-//   &__r2 {
-//     padding-bottom: var(--cds-spacing-07);
-//   }
-// }

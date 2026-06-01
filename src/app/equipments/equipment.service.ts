@@ -1,5 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 import { Equipment } from './equipment.model';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+import { catchError, Observable, of } from 'rxjs';
 
 export interface LocationNode {
   id: string;
@@ -12,6 +15,8 @@ export interface LocationNode {
   providedIn: 'root'
 })
 export class EquipmentService {
+
+  constructor(private httpClient:HttpClient) {}
 
   private equipments = signal<Equipment[]>([
     {
@@ -109,5 +114,40 @@ export class EquipmentService {
       id: Date.now().toString()
     };
     this.equipments.update(list => [...list, newEquipment]);
+  }
+
+  // Equipment classes REST API call
+  createClass(code:string, name:string, description:string):Observable<any> {
+    let params = new HttpParams()
+        .append("code", code)
+        .append("name", name)
+        .append("description", description)
+    const url = environment.resourcesSvrBaseUrl + "/assets/classes"
+    return this.httpClient.post(url,null, {params: params})
+  }
+
+  getEquipmentClasses():Observable<any[]> {
+     const url = environment.resourcesSvrBaseUrl + "/assets/classes"
+    return this.httpClient.get<any[]>(url);
+  }
+
+   // Categories classes REST API call
+  createCategory(data:any):Observable<any> {
+    const url = environment.resourcesSvrBaseUrl + "/assets/categories";
+    return this.httpClient.post(url, JSON.stringify(data), {
+      headers:{'Content-Type':'application/json'}
+    });
+  }
+
+  getCategories():Observable<any[]> {
+     const url = environment.resourcesSvrBaseUrl + "/assets/categories"
+    return this.httpClient.get<any[]>(url).pipe(
+      catchError(err => {
+        if (err instanceof HttpErrorResponse && err.status === 404) {
+          return of([])
+        }
+        throw(err);
+      })
+    );
   }
 }
