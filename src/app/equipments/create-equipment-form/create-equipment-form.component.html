@@ -1,173 +1,172 @@
 <div ibmGrid class="cds--grid--full-width cds--grid--no-gutter create-equipment-form">
-    <form action="">
-        <div ibmRow class="create-equipment-form__r">
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    usine
-                    <input ibmText name="code" placeholder="EQ-001" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Position parent
-                    <input ibmText name="reference" placeholder="REF-2024-001" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Code équipement *
-                    <input ibmText name="code" placeholder="EQ-001" />
-                </ibm-label>
-            </div>
-        </div>
-        <div ibmRow class="create-equipment-form__r">
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    catégorie
-                    <input ibmText name="code" placeholder="EQ-001" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 12 }">
-                <ibm-label>
-                    Nom de l'équipement *
-                    <input ibmText name="reference" placeholder="REF-2024-001" />
-                </ibm-label>
-            </div>
-            
-        </div>
 
-        <div ibmRow class="create-equipment-form__r">
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Fabriquant
-                    <input ibmText name="serialNumber" placeholder="SN-123456" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Modèle
-                    <input ibmText name="serialNumber" placeholder="SN-123456" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Numéro de série
-                    <input ibmText name="serialNumber" placeholder="SN-123456" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Référence
-                    <input ibmText name="serialNumber" placeholder="SN-123456" />
-                </ibm-label>
-            </div>
-        </div>
+  <form [formGroup]="createEquipmentForm">
 
+    <!-- Ligne 1 -->
+    <div ibmRow class="create-equipment-form__r">
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Usine
+          <input ibmText formControlName="plant" placeholder="Ex: Usine Abidjan" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Position parent
+          <input ibmText formControlName="parentPosition" placeholder="Ex: Position A — Circuit eau" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Code équipement *
+          <input ibmText formControlName="code" placeholder="EQ-001" />
+        </ibm-label>
+      </div>
+    </div>
 
-        <!-- Date d'acquisition -->
-        <div ibmRow class="create-equipment-form__r">
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-date-picker label="Date d'acquisition" placeholder="jj/mm/aaaa">
-                </ibm-date-picker>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Coût
-                    <input ibmText name="serialNumber" placeholder="SN-123456" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-date-picker label="Date de mise en service" placeholder="jj/mm/aaaa">
-                </ibm-date-picker>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Coût d'installation
-                    <input ibmText name="serialNumber" placeholder="SN-123456" />
-                </ibm-label>
-            </div>
-            
-        </div>
+    <!-- Ligne 2 -->
+    <div ibmRow class="create-equipment-form__r">
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Catégorie
+          <input ibmText formControlName="category" placeholder="Ex: Mécanique" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 12 }">
+        <ibm-label>
+          Nom de l'équipement *
+          <input ibmText formControlName="name" placeholder="Pompe centrifuge" />
+        </ibm-label>
+      </div>
+    </div>
 
-        <!-- Numéro de série & Code barre -->
-        <div ibmRow class="create-equipment-form__r">
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Hauteur
-                    <input ibmText name="serialNumber" placeholder="SN-123456" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Longueur
-                    <input ibmText name="serialNumber" placeholder="SN-123456" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Poids
-                    <input ibmText name="serialNumber" placeholder="SN-123456" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Largeur
-                    <input ibmText name="serialNumber" placeholder="SN-123456" />
-                </ibm-label>
-            </div>
-            
-        </div>
+    <!-- Ligne 3 -->
+    <div ibmRow class="create-equipment-form__r">
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Fabricant
+          <input ibmText formControlName="manufacturer" placeholder="Ex: Grundfos" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Modèle
+          <input ibmText formControlName="model" placeholder="Ex: CR 45-2" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Numéro de série
+          <input ibmText formControlName="serialNumber" placeholder="SN-123456" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Référence
+          <input ibmText formControlName="reference" placeholder="REF-2024-001" />
+        </ibm-label>
+      </div>
+    </div>
 
-        <div ibmRow class="create-equipment-form__r">
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Puissance
-                    <input ibmText name="name" placeholder="Ex: Pompe centrifuge" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Volume
-                    <input ibmText name="name" placeholder="Ex: Pompe centrifuge" />
-                </ibm-label>
-            </div>
-            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
-                <ibm-label>
-                    Tension électrique
-                    <input ibmText name="name" placeholder="Ex: Pompe centrifuge" />
-                </ibm-label>
-            </div>
-        </div>
+    <!-- Ligne 4 : Dates + Coûts -->
+    <div ibmRow class="create-equipment-form__r create-equipment-form__r--spaced">
 
-        <!-- Catégorie & État -->
-        <!-- <div ibmRow class="create-equipment-form__r">
-            <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
-                <ibm-label>
-                    Catégorie *
-                    <select class="cds--select-input">
-                        <option value="" disabled selected>Sélectionner une catégorie</option>
-                        <option value="mecanique">Mécanique</option>
-                        <option value="electrique">Électrique</option>
-                        <option value="hydraulique">Hydraulique</option>
-                        <option value="pneumatique">Pneumatique</option>
-                        <option value="instrumentation">Instrumentation</option>
-                    </select>
-                </ibm-label>
-            </div>
-            
-        </div> -->
+    <div ibmCol [columnNumbers]="{ lg: 4, md: 6, sm: 12 }">
+        <ibm-date-picker label="Date d'acquisition" formControlName="dateOfAcquisition"></ibm-date-picker>
+    </div>
+
+    <div ibmCol [columnNumbers]="{ lg: 4, md: 6, sm: 12 }">
+        <ibm-label>
+        Coût
+        <input ibmText formControlName="cost" placeholder="250 000" />
+        </ibm-label>
+    </div>
+
+    <div ibmCol [columnNumbers]="{ lg: 4, md: 6, sm: 12 }">
+        <ibm-date-picker label="Date de mise en service" formControlName="dateOfComminsioning"></ibm-date-picker>
+    </div>
+
+    <div ibmCol [columnNumbers]="{ lg: 4, md: 6, sm: 12 }">
+        <ibm-label>
+        Coût d'installation
+        <input ibmText formControlName="installationCost" placeholder="450 000" />
+        </ibm-label>
+    </div>
 
 
+    </div>
+    <!-- Ligne 5 : Dimensions -->
+    <div ibmRow class="create-equipment-form__r">
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Hauteur
+          <input ibmText formControlName="height" placeholder="1.85m" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Longueur
+          <input ibmText formControlName="length" placeholder="0.95m" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Poids
+          <input ibmText formControlName="weight" placeholder="245kg" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Largeur
+          <input ibmText formControlName="width" placeholder="0.65m" />
+        </ibm-label>
+      </div>
+    </div>
 
-        <!-- Description -->
-        <div ibmRow class="create-equipment-form__r">
-            <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
-                <ibm-label>
-                    Commentaires
-                    <textarea class="cds--text-area" rows="4" name="description" placeholder="Description de l'équipement...">
-            </textarea>
-                </ibm-label>
-            </div>
-        </div>
-    </form>
+    <!-- Ligne 6 : Caractéristiques -->
+    <div ibmRow class="create-equipment-form__r">
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Puissance
+          <input ibmText formControlName="power" placeholder="Ex: 15 kW" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Volume
+          <input ibmText formControlName="volume" placeholder="Ex: 450 L/min" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Tension électrique
+          <input ibmText formControlName="voltage" placeholder="Ex: 380V" />
+        </ibm-label>
+      </div>
+    </div>
+
+    <!-- Commentaires -->
+    <div ibmRow class="create-equipment-form__r">
+      <div ibmCol [columnNumbers]="{ lg: 16, md: 16, sm: 4 }">
+        <ibm-label>
+          Commentaires
+          <textarea ibmTextArea formControlName="comment" rows="4" placeholder="Description de l'équipement..."></textarea>
+        </ibm-label>
+      </div>
+    </div>
+
+  </form>
+
+  <!-- Boutons -->
+  <div ibmRow class="create-equipment-form__actions">
+    <div ibmCol>
+      <button type="button" class="cds--btn cds--btn--secondary" (click)="cancel()">
+        Annuler
+      </button>
+      <button type="button" ibmButton="primary" class="ms-4" (click)="createEquipment()">
+        Créer 
+      </button>
+    </div>
+  </div>
+
 </div>

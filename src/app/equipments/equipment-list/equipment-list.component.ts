@@ -63,6 +63,17 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
     private route: ActivatedRoute
   ) {}
 
+  viewMode: 'list' | 'split' | 'detail' = 'list';
+
+setViewMode(mode: 'list' | 'split' | 'detail') {
+  this.viewMode = mode;
+  
+  // Désélectionner si on passe en mode liste
+  if (mode === 'list') {
+    this.clearSelection();
+  }
+}
+
   ngOnInit(): void {
     this.statusFilter = this.route.snapshot.data['statusFilter'];
 
@@ -72,13 +83,17 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
       new TableHeaderItem({ data: 'Nom' }),
       new TableHeaderItem({ data: 'Catégorie' }),
       new TableHeaderItem({ data: 'État' }),
-      new TableHeaderItem({ data: 'Actions' }),
+      new TableHeaderItem({ data: 'Fabricant' }),
+      new TableHeaderItem({ data: 'Modèle' }),
+      new TableHeaderItem({ data: 'N° Série' }),
+      new TableHeaderItem({ data: 'Usine' }),
+      new TableHeaderItem({ data: 'Position Parent' }),
     ];
   }
 
   ngAfterViewInit(): void {
     this.refreshTable();
-    effect(() => { this.refreshTable(); });
+    //effect(() => { this.refreshTable(); });
   }
 
   refreshTable(): void {
@@ -92,7 +107,11 @@ export class EquipmentListComponent implements OnInit, AfterViewInit {
       new TableItem({ data: e.name }),
       new TableItem({ data: e.category }),
       new TableItem({ data: e.state }),
-      new TableItem({ data: e, template: this.actionsTemplate }),
+      new TableItem({ data: e.manufacturer || '-' }),
+      new TableItem({ data: e.model || '-' }),
+      new TableItem({ data: e.serialNumber || '-' }),
+      new TableItem({ data: e.plant || '-' }),
+      new TableItem({ data: e.parentPosition || '-' }),
     ]);
 
     this.model.totalDataLength = equipments.length;

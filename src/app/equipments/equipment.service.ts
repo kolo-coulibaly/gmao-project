@@ -19,31 +19,43 @@ export class EquipmentService {
   constructor(private httpClient:HttpClient) {}
 
   private equipments = signal<Equipment[]>([
-    {
-      id: '1',
-      code: 'EQ-001',
-      reference: 'REF-2024-001',
-      serialNumber: 'SN-123456',
-      name: 'Pompe centrifuge',
-      category: 'Mécanique',
-      state: 'En-service',
-      dateOfComminsioning: '2024-01-15',
-      comment: 'Pompe principale circuit eau.',
-      positionId: 'POS-001'
-    },
-    {
-      id: '2',
-      code: 'EQ-002',
-      reference: 'REF-2024-002',
-      serialNumber: 'SN-789012',
-      name: 'Compresseur',
-      category: 'Électrique',
-      state: 'En-maintenance',
-      dateOfComminsioning: '2024-03-10',
-      comment: 'Compresseur principal.',
-      positionId: 'POS-002'
-    }
-  ]);
+  {
+    id: '1',
+    code: 'EQ-001',
+    reference: 'REF-2024-001',
+    serialNumber: 'SN-123456',
+    name: 'Pompe centrifuge',
+    category: 'Mécanique',
+    state: 'En-service',
+    dateOfComminsioning: '2024-01-15',
+    comment: 'Pompe principale circuit eau.',
+    positionId: 'POS-001',
+    manufacturer: 'Grundfos',
+    model: 'CR 45-2',
+    plant: 'Usine Abidjan',
+    cost: 1250000,
+    installationCost: 450000,
+    parentPosition: 'Position A — Circuit eau'
+  },
+  {
+    id: '2',
+    code: 'EQ-002',
+    reference: 'REF-2024-002',
+    serialNumber: 'SN-789012',
+    name: 'Compresseur',
+    category: 'Électrique',
+    state: 'En-maintenance',
+    dateOfComminsioning: '2024-03-10',
+    comment: 'Compresseur principal.',
+    positionId: 'POS-002',
+    manufacturer: 'Atlas Copco',
+    model: 'GA 37',
+    plant: 'Usine Abidjan',
+    cost: 8900000,
+    installationCost: 1200000,
+    parentPosition: 'Position B — Compression'
+  }
+]);
 
   // Données mockées de la hiérarchie
   private locationTree: LocationNode[] = [

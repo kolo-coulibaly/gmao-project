@@ -1,25 +1,41 @@
-<!-- Template actions -->
-<ng-template #actionsTemplate let-data="data">
-  <button ibmButton="ghost" size="sm" (click)="selectEquipment(data)">
-    Voir
-    <svg ibmIcon="view" size="16" class="cds--btn__icon"></svg>
-  </button>
-</ng-template>
-
-<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter equipment-list">
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter eq--equipment-list">
 
   <!-- En-tête -->
-  <div ibmRow class="equipment-list__header">
+  <div ibmRow class="eq--equipment-list__header">
     <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
-      <h3 class="cds--productive-heading-04 equipment-list__heading">Gestion des équipements</h3>
-      <p class="cds--body-long-01 equipment-list__subheading">
+      <h3 class="cds--productive-heading-04 eq--equipment-list__heading">Gestion des équipements</h3>
+      <p class="cds--body-long-01 eq--equipment-list__subheading">
         Consultez, recherchez et créez des équipements.
       </p>
     </div>
+
+    <!-- Icones de vue -->
+    <div class="view-toggle">
+      <svg
+        ibmIcon="user--avatar"
+        size="20"
+        (click)="setViewMode('list')">
+      </svg>
+
+      <svg
+        ibmIcon="Split"
+        size="20"
+        [class.active]="viewMode === 'split'"
+        (click)="setViewMode('split')">
+      </svg>
+
+      <svg
+        ibmIcon="Grid"
+        size="20"
+        [class.active]="viewMode === 'detail'"
+        (click)="setViewMode('detail')">
+      </svg>
+    </div>
+
   </div>
 
   <!-- Tableau -->
-  <div ibmRow class="equipment-list__r2">
+  <div ibmRow class="eq--equipment-list__r2">
     <div ibmCol [columnNumbers]="{ lg: 16, md: 16, sm: 16 }">
       <ibm-table-container>
         <ibm-table-toolbar [model]="model" [batchText]="batchText" #toolbar>
@@ -44,18 +60,18 @@
             [striped]="false"
             [stickyHeader]="stickyHeader"
             [skeleton]="skeleton">
-          </ibm-table>
+        </ibm-table>
 
         <ibm-pagination [model]="model" (selectPage)="selectPage($event)"></ibm-pagination>
       </ibm-table-container>
     </div>
   </div>
 
-  <!-- Détails + Localisation (visibles seulement si un équipement est sélectionné) -->
-  <div ibmRow *ngIf="selectedEquipment" class="equipment-list__bottom">
+  <!-- Détails (visible seulement si un équipement est sélectionné) -->
+  <div ibmRow *ngIf="selectedEquipment" class="eq--equipment-list__bottom">
 
     <!-- Détails -->
-    <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }" class="equipment-list__detail">
+    <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
       <div class="detail-card">
         <div class="detail-card__header">
           <h4 class="cds--productive-heading-03">Détails</h4>
@@ -104,22 +120,46 @@
             <p class="cds--label">Description</p>
             <p class="cds--body-long-01">{{ selectedEquipment.comment }}</p>
           </div>
+          <div class="detail-row">
+
+            <p class="cds--label">Fabricant</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.manufacturer }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Modèle</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.model }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Usine</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.plant }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Position Parent</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.parentPosition }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Coût</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.cost | number }} FCFA</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Coût d'installation</p>
+            <p class="cds--body-long-01">{{ selectedEquipment.installationCost | number }} FCFA</p>
+            
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Localisation -->
-    <!-- <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }" class="equipment-list__location">
+    <!-- Localisation (décommenté si besoin) -->
+    <!-- 
+    <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
       <div class="detail-card">
         <div class="detail-card__header">
           <h4 class="cds--productive-heading-03">Localisation</h4>
         </div>
         <div class="detail-card__body">
           <div class="location-tree">
-            <div
-              *ngFor="let node of locationTree"
-              class="location-tree__node"
-              [style.padding-left]="(node.level * 24) + 'px'">
+            <div *ngFor="let node of locationTree" class="location-tree__node">
               <div class="location-tree__content">
                 <svg ibmIcon="chevron--right" size="16" class="location-tree__icon"></svg>
                 <div>
@@ -131,10 +171,9 @@
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
+    -->
 
   </div>
 
 </div>
-
-<cds-placeholder></cds-placeholder>

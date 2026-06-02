@@ -14,7 +14,9 @@ export interface Equipment {
     dateOfComminsioning: string;
     comment: string;
     cost?:number;
+    plant?: string;
     installationCost?:number;
+    parentPosition?: string;
     positionId?: string;
     characterics?:Characteristic; // Objet de valeur
     criticiy?:Criticty;
