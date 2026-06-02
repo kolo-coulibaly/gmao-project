@@ -1,8 +1,9 @@
-export interface Schema {
+export interface Site {
     id:string;
+    code:string;
     name:string;
     geographicalLocation:GeographicalLocation;
-    geolocationPostion:GeolocationPosition;
+    gpsCordinate:GpsCordinate;
 }
 
 
@@ -25,7 +26,7 @@ export interface Position {
     schema:string;
 }
 
-export interface GeolocationPosition {
+export interface GpsCordinate {
     latitude:number;
     longitue:number;
 }

@@ -25,41 +25,35 @@ export class ClassListComponent implements OnInit {
 
   ngOnInit(): void {
     this.model.header = [
-      new TableHeaderItem({ data: 'Niveau' }),
-      new TableHeaderItem({ data: 'Nom du niveau' }),
-      new TableHeaderItem({ data: 'Position' }),
       new TableHeaderItem({ data: 'Code' }),
-      new TableHeaderItem({ data: 'Parent' }),
-      new TableHeaderItem({ data: 'Code Parent' }),
-      new TableHeaderItem({ data: 'Niveau parent' }),
-      new TableHeaderItem({ data: 'Nom niveau parent' })
+      new TableHeaderItem({ data: 'nom' }),
+      new TableHeaderItem({ data: 'Description' }),
+      new TableHeaderItem({ data: 'Action' }),
+  
      
     ];
-    this.prepareDataTable(stubPositions);
-    // this.eqpmtSvc.getEquipmentClasses().subscribe(
-    //   (data: any[]) => {
-    //     this.prepareData(data)
-    //   }
-    // )
+    // this.prepareDataTable(stubPositions);
+    this.eqpmtSvc.getEquipmentClasses().subscribe(
+      (data: any[]) => {
+        this.prepareData(data)
+      }
+    )
 
     
 
   }
 
 
-    prepareDataTable(positions:Position[]){
+    prepareDataTable(classes:any[]){
       let items:TableItem[][] = []
-      for(let position of positions) {
+      for(let item of classes) {
         
         items.push([
-          new TableItem({ data:  'Niveau ' + position.level.number}),
-          new TableItem({ data: position.level.name }),
-          new TableItem({ data: position.name }), 
-          new TableItem({ data: position.code }), 
-          new TableItem({ data: position.parent?.name }), 
-          new TableItem({ data: position.parent?.code }), 
-          new TableItem({ data: position.parent? 'niveau ' + position.parent?.levelNumber : '' }), 
-          new TableItem({ data: position.parent?.levelName })
+          new TableItem({ data:  item.code}),
+          new TableItem({ data: item.name }),
+          new TableItem({ data: item.description }), 
+          new TableItem({ data: item.id, teemplate: this.actionsTemplate }), 
+          
         ]);
         
       }

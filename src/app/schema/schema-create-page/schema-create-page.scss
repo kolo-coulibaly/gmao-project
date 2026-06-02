@@ -2,28 +2,31 @@
 @import 'carbon-components/scss/globals/scss/typography';
 
 
-.schema-create-page {
-    background-color: #fff;
-    padding: $spacing-05;
+.site-create-page {
+    padding: $spacing-03;
 }
-.schema-create-page .cds--row {
-  padding-top: $spacing-01;
-  padding-bottom: $spacing-05;
-}
+// .site-create-page .cds--row {
+//   padding-top: $spacing-01;
+//   padding-bottom: $spacing-05;
+// }
 
-.schema-create-page__header {
+.site-create-page__header {
   padding-top: $spacing-06;
+  background-color: #fff;
 }
 
-.schema-create-page__heading {
+.site-create-page__heading {
   margin-bottom: $spacing-03;
 }
 
-.schema-create-page__subheading {
+.site-create-page__subheading {
   color: var(--cds-text-secondary, #525252);
   margin-bottom: $spacing-06;
 }
 
-.schema-create-page__content {
-    background-color: #fff;
+.site-create-page__content {
+  padding-top: $spacing-05;
+  padding-bottom: $spacing-05;
+  margin-top: $spacing-02;
+  background-color: #fff;
 }

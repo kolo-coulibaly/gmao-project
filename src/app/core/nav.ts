@@ -17,7 +17,7 @@ export const navigationItems: NavigationItem[] = [
         route: [''],
         href: '',
         routeExtras: [''],
-        content: "Correctives",
+        content: "Correctives"
       },
       {
         route: [''],
@@ -85,39 +85,7 @@ export const navigationItems: NavigationItem[] = [
 
     ]
   },
-  {
-    type: "menu",
-    title: "Parametrages",
-    menuItems: [
-      {
-        route: ['/schemas'],
-        href: '',
-        routeExtras: [''],
-        content: "Usines",
-      },
-      {
-        route: ['schemas/positions'],
-        href: '',
-        routeExtras: [''],
-        content: "Fournsseurs",
-      },
-      {
-        route: ['schemas/positions'],
-        href: '',
-        routeExtras: [''],
-        content: "Fabriquants",
-      },
-     
-      {
-        route: ['schemas/positions'],
-        href: '',
-        routeExtras: [''],
-        content: "Organisations",
-      }
-
-    ]
-  },
-  {
+   {
     type: "menu",
     title: "Gestion des utlisateurs",
     menuItems: [
@@ -149,5 +117,38 @@ export const navigationItems: NavigationItem[] = [
 
 
     ]
+  },
+  {
+    type: "menu",
+    title: "Parametres",
+    menuItems: [
+      {
+        route: ['/schemas'],
+        href: '',
+        routeExtras: [''],
+        content: "Usines",
+      },
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Fournsseurs",
+      },
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Fabriquants",
+      },
+     
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Organisations",
+      }
+
+    ]
   }
+ 
 ]

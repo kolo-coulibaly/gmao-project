@@ -3,9 +3,13 @@ import { provideRouter, withInMemoryScrolling, withRouterConfig, withViewTransit
 import { routes } from './app.routes';
 import { keycloakProviders } from './keycloak.config';
 import { provideHttpClient, withFetch } from '@angular/common/http';
+import { GlobalIconService } from './core/global-icon.service';
+import { IconService } from 'carbon-components-angular';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    IconService,
+    GlobalIconService,
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes,
       withRouterConfig({onSameUrlNavigation:'reload'}), 
@@ -13,5 +17,6 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions()),
     ...keycloakProviders,
     provideHttpClient(withFetch())
+    
   ]
 };

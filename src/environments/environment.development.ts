@@ -1,5 +1,8 @@
 export const environment = {
-    resourcesSvrBaseUrl: 'http://localhost:8030',
+    resourcesSvrBaseUrl: {
+        'assetsMgtSvc':'http://localhost:8030',
+        'identityAccessSvc':'http://localhost:8031'
+    } ,
     authSvr:{
         // url: 'https://sso.cloudpulse-ci.com/',
         url: 'http://localhost:8080',

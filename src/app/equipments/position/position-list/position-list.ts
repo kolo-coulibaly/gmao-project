@@ -37,6 +37,10 @@ export class PositionList implements OnInit{
       new TableHeaderItem({ data: 'Parent' }),
       new TableHeaderItem({ data: 'Code Parent' }),
       new TableHeaderItem({ data: 'Niveau parent' }),
+      new TableHeaderItem({ data: 'Nom niveau parent' }),
+      new TableHeaderItem({ data: 'Nom niveau parent' }),
+      new TableHeaderItem({ data: 'Nom niveau parent' }),
+      new TableHeaderItem({ data: 'Nom niveau parent' }),
       new TableHeaderItem({ data: 'Nom niveau parent' })
      
     ];
@@ -57,6 +61,10 @@ export class PositionList implements OnInit{
         new TableItem({ data: position.parent?.name }), 
         new TableItem({ data: position.parent?.code }), 
         new TableItem({ data: position.parent? 'niveau ' + position.parent?.levelNumber : '' }), 
+        new TableItem({ data: position.parent?.levelName }),
+        new TableItem({ data: position.parent?.levelName }),
+        new TableItem({ data: position.parent?.levelName }),
+        new TableItem({ data: position.parent?.levelName }),
         new TableItem({ data: position.parent?.levelName })
       ]);
       

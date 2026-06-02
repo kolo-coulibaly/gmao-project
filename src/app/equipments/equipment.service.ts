@@ -15,6 +15,7 @@ export interface LocationNode {
   providedIn: 'root'
 })
 export class EquipmentService {
+  readonly resourcesSvrBaseUrl = environment.resourcesSvrBaseUrl.assetsMgtSvc;
 
   constructor(private httpClient:HttpClient) {}
 
@@ -122,25 +123,25 @@ export class EquipmentService {
         .append("code", code)
         .append("name", name)
         .append("description", description)
-    const url = environment.resourcesSvrBaseUrl + "/assets/classes"
+    const url = this.resourcesSvrBaseUrl + "/assets/classes"
     return this.httpClient.post(url,null, {params: params})
   }
 
   getEquipmentClasses():Observable<any[]> {
-     const url = environment.resourcesSvrBaseUrl + "/assets/classes"
+     const url = this.resourcesSvrBaseUrl + "/assets/classes"
     return this.httpClient.get<any[]>(url);
   }
 
    // Categories classes REST API call
   createCategory(data:any):Observable<any> {
-    const url = environment.resourcesSvrBaseUrl + "/assets/categories";
+    const url = this.resourcesSvrBaseUrl + "/assets/categories";
     return this.httpClient.post(url, JSON.stringify(data), {
       headers:{'Content-Type':'application/json'}
     });
   }
 
   getCategories():Observable<any[]> {
-     const url = environment.resourcesSvrBaseUrl + "/assets/categories"
+     const url = this.resourcesSvrBaseUrl + "/assets/categories"
     return this.httpClient.get<any[]>(url).pipe(
       catchError(err => {
         if (err instanceof HttpErrorResponse && err.status === 404) {

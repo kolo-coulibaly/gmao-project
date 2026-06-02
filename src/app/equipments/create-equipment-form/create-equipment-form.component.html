@@ -9,8 +9,8 @@
             </div>
             <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
                 <ibm-label>
-                    Position parent
-                    <input ibmText name="reference" placeholder="REF-2024-001" />
+                    Equipement parent
+                    <input (click)="showLevelsList()" ibmText name="reference" placeholder="REF-2024-001" />
                 </ibm-label>
             </div>
             <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
@@ -171,3 +171,5 @@
         </div>
     </form>
 </div>
+
+<cds-placeholder></cds-placeholder>
