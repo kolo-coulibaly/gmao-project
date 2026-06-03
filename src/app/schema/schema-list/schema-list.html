@@ -22,8 +22,8 @@
   </div>
 
   <!-- Cartes -->
-  <div ibmRow class="usine-list__r2">
-    <div ibmCol [columnNumbers]="{ lg: 5, md: 4, sm: 8 }">
+  <div  class=" usine-list__r2" ibmRow>
+    <!-- <div *ngFor="let item of usinesList" ibmCol class="col-md-4">
       <div class="card">
         <div class="card-body">
           <h4 class="cds--productive-heading-02">Usine de production de sucre</h4>
@@ -31,12 +31,11 @@
             <span class="cds--body-short-01">Abidjan, Côte d'Ivoire</span>
           </div>
         </div>
-    </div>
-    <div *ngFor="let item of usinesList" ibmCol [columnNumbers]="{ lg: 5, md: 4, sm: 8 }">
+    </div> -->
+    <div *ngFor="let item of usinesList" ibmCol [columnNumbers]="{ lg: 3, md: 3, sm: 4 }" >
       <app-usine-item-card [item]="item"></app-usine-item-card>
     </div>
   </div>
 
 </div>
 
-<!-- <cds-placeholder></cds-placeholder> -->

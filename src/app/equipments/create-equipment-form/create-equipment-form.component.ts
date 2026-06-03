@@ -1,30 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-
-import {
-  GridModule,
-  InputModule,        
-  DatePickerModule,
-  ButtonModule
-} from 'carbon-components-angular';
-
 import { Equipment } from '../equipment.model';
 import { EquipmentService } from '../equipment.service';
+import { CommonModule } from '@angular/common';
+import { DatePickerModule, DropdownModule, GridModule, InputModule, ModalModule, ModalService, PlaceholderModule, UIShellModule } from 'carbon-components-angular';
+import { CreateLevelComponent } from '../levels/create-level/create-level.component';
 
 @Component({
   selector: 'app-create-equipment-form',
-  standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    RouterModule,
-    GridModule,
-    InputModule,           
-    DatePickerModule,
-    ButtonModule
-  ],
+  imports: [CommonModule, ModalModule, PlaceholderModule, GridModule, UIShellModule, FormsModule, ReactiveFormsModule, InputModule, DropdownModule, DatePickerModule],
   templateUrl: './create-equipment-form.component.html',
   styleUrl: './create-equipment-form.component.scss'
 })
@@ -34,8 +19,9 @@ export class CreateEquipmentFormComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private equipmentService: EquipmentService,
-    private router: Router
+    private router: Router,
+    private modalSvc: ModalService,
+    private equipmentService: EquipmentService
   ) {}
 
   ngOnInit(): void {
@@ -64,25 +50,28 @@ export class CreateEquipmentFormComponent implements OnInit {
     });
   }
 
+  showLevelsList(): void {
+    this.modalSvc.create({
+      component: CreateLevelComponent
+    });
+  }
+
   createEquipment(): void {
     if (this.createEquipmentForm.valid) {
       const equipmentData: Equipment = {
         ...this.createEquipmentForm.value,
         id: Date.now().toString(),
         state: 'En-service' as Equipment['state'],
-        dateOfComminsioning: this.createEquipmentForm.value.dateOfComminsioning || this.createEquipmentForm.value.dateOfAcquisition || ''
+        dateOfComminsioning: this.createEquipmentForm.value.dateOfComminsioning || 
+                             this.createEquipmentForm.value.dateOfAcquisition || ''
       };
-
       this.equipmentService.add(equipmentData);
-      console.log('Équipement créé :', equipmentData);
       this.router.navigate(['/equipments']);
-    } else {
-      this.createEquipmentForm.markAllAsTouched();
-      console.log('Veuillez remplir les champs obligatoires');
     }
   }
 
   cancel(): void {
     this.router.navigate(['/equipments']);
   }
+
 }

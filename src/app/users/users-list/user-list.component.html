@@ -1,0 +1,93 @@
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter usr--users-list">
+
+  <!-- En-tête -->
+  <div ibmRow class="usr--users-list__header">
+    <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
+      <h3 class="cds--productive-heading-04 usr--users-list__heading">Gestion des utilisateurs</h3>
+      <p class="cds--body-long-01 usr--users-list__subheading">
+        Consultez, recherchez et gérez les utilisateurs.
+      </p>
+    </div>
+  </div>
+
+  <!-- Tableau -->
+  <div ibmRow class="usr--users-list__r2">
+    <div ibmCol [columnNumbers]="{ lg: 16, md: 16, sm: 16 }">
+      <ibm-table-container>
+        <ibm-table-toolbar [model]="model" [batchText]="batchText" #toolbar>
+          <ibm-table-toolbar-actions>
+            <button ibmButton="danger--ghost">
+              Supprimer
+              <svg ibmIcon="trash-can" size="16" class="cds--btn__icon"></svg>
+            </button>
+          </ibm-table-toolbar-actions>
+          <ibm-table-toolbar-content *ngIf="!toolbar.selected">
+            <ibm-table-toolbar-search [expandable]="true"></ibm-table-toolbar-search>
+            <button [routerLink]="['/users/create']" ibmButton="primary" size="md">
+              Créer un utilisateur
+              <svg ibmIcon="add" size="20" class="cds--btn__icon"></svg>
+            </button>
+          </ibm-table-toolbar-content>
+        </ibm-table-toolbar>
+
+        <ibm-table
+            [model]="model"
+            [showSelectionColumn]="showSelectionColumn"
+            [striped]="false"
+            [stickyHeader]="stickyHeader"
+            [skeleton]="skeleton">
+        </ibm-table>
+
+        <ibm-pagination [model]="model" (selectPage)="selectPage($event)"></ibm-pagination>
+      </ibm-table-container>
+    </div>
+  </div>
+
+  <!-- Détails -->
+  <div ibmRow *ngIf="selectedUser" class="usr--users-list__bottom">
+    <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
+      <div class="detail-card">
+        <div class="detail-card__header">
+          <h4 class="cds--productive-heading-03">Détails</h4>
+          <button ibmButton="ghost" size="sm" (click)="clearSelection()">
+            Fermer
+            <svg ibmIcon="close" size="16" class="cds--btn__icon"></svg>
+          </button>
+        </div>
+        <div class="detail-card__body">
+          <div class="detail-row">
+            <p class="cds--label">Nom</p>
+            <p class="cds--body-long-01">{{ selectedUser.nom }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Prénom</p>
+            <p class="cds--body-long-01">{{ selectedUser.prenom }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Email</p>
+            <p class="cds--body-long-01">{{ selectedUser.email }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Département</p>
+            <p class="cds--body-long-01">{{ selectedUser.departement }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Rôle</p>
+            <p class="cds--body-long-01">{{ selectedUser.role }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Statut</p>
+            <ibm-tag [type]="getTagType(selectedUser.actif)">
+              {{ selectedUser.actif ? 'Actif' : 'Inactif' }}
+            </ibm-tag>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Date de création</p>
+            <p class="cds--body-long-01">{{ selectedUser.dateCreation }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

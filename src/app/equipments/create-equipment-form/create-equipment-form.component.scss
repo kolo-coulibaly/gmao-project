@@ -1,28 +1,13 @@
-.create-equipment-form {
-  background-color: transparent;   
-  padding: var(--cds-spacing-07);
+@import 'carbon-components/scss/globals/scss/spacing';
 
-  &__r {
-    margin-bottom: var(--cds-spacing-07);
-  }
-
-  &__r--spaced {
-    gap: var(--cds-spacing-06) !important;
-  }
-
-  &__actions {
-    margin-top: var(--cds-spacing-09);
-    padding-top: var(--cds-spacing-05);
-  }
+.create-equipment-form__r {
+  margin-bottom: $spacing-04;
 }
 
-/* Styles globaux des champs */
-::ng-deep .cds--text-input,
-::ng-deep .cds--text-area,
-::ng-deep .cds--date-picker__input {
+.create-equipment-form__actions {
+  margin-top: $spacing-07;
+}
+
+.full-width-textarea {
   width: 100%;
-}
-
-::ng-deep .cds--label {
-  margin-bottom: var(--cds-spacing-03);
 }

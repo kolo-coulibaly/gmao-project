@@ -8,6 +8,7 @@ import Apps20 from '@carbon/icons/es/apps/20';
 import Building20 from '@carbon/icons/es/building/20';
 import Logout20 from '@carbon/icons/es/logout/20';
 import UserProfile20 from '@carbon/icons/es/user--profile/20';
+import List20 from '@carbon/icons/es/list/20';
 
 import {
   HeaderModule,
@@ -22,10 +23,11 @@ import {
 } from 'carbon-components-angular';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { navigationItems } from './../nav';
+import { GlobalIconService } from '../global-icon.service';
 
 @Component({
   selector: 'app-header',
-  imports: [CommonModule, ThemeModule, SidebarComponent, RouterModule, I18nModule, HeaderModule, UIShellModule, IconModule, PanelModule],
+  imports: [CommonModule, ThemeModule,  RouterModule, I18nModule, HeaderModule, UIShellModule, IconModule, PanelModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
@@ -55,15 +57,7 @@ export class HeaderComponent implements OnInit {
     intervention: 'Mes interventions',
   };
 
-  constructor(protected iconService: IconService) {
-    this.iconService.registerAll([
-      Notification20,
-      UserAvatar20,
-      Apps20,
-      Building20,
-      Logout20,
-      UserProfile20
-    ]);
+  constructor(private globalIconSvc:GlobalIconService) {
   }
 
   ngOnInit(): void {

@@ -1,0 +1,86 @@
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter create-user-form">
+
+  <form [formGroup]="createUserForm">
+
+    <!-- Ligne 1 : Identité -->
+    <div ibmRow class="create-user-form__r">
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Nom *
+          <input ibmText formControlName="nom" placeholder="Ex: KOUASSI" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Prénom *
+          <input ibmText formControlName="prenom" placeholder="Ex: Jean" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 12 }">
+        <ibm-label>
+          Email *
+          <input ibmText formControlName="email" placeholder="Ex: jean.kouassi@gmao.ci" />
+        </ibm-label>
+      </div>
+    </div>
+
+    <!-- Ligne 2 : Mot de passe -->
+    <div ibmRow class="create-user-form__r">
+      <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 12 }">
+        <ibm-label>
+          Mot de passe *
+          <input ibmText type="password" formControlName="motDePasse" placeholder="Minimum 8 caractères" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 12 }">
+        <ibm-label>
+          Confirmer le mot de passe *
+          <input ibmText type="password" formControlName="confirmerMotDePasse" placeholder="Répéter le mot de passe" />
+        </ibm-label>
+      </div>
+    </div>
+
+    <!-- Ligne 3 : Rôle et département -->
+    <div ibmRow class="create-user-form__r">
+      <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 12 }">
+        <ibm-label>
+          Département
+          <input ibmText formControlName="departement" placeholder="Ex: Maintenance" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Téléphone
+          <input ibmText formControlName="telephone" placeholder="Ex: +225 07 00 00 00" />
+        </ibm-label>
+      </div>
+      <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 12 }">
+        <ibm-label>
+          Rôle *
+          <ibm-combo-box
+            formControlName="role"
+            placeholder="Sélectionner un rôle"
+            [items]="roles">
+            <ibm-dropdown-list></ibm-dropdown-list>
+          </ibm-combo-box>
+        </ibm-label>
+      </div>
+    </div>
+
+  </form>
+
+  <!-- Boutons -->
+  <div ibmRow class="create-user-form__actions">
+    <div ibmCol>
+      <button type="button" class="cds--btn cds--btn--secondary" (click)="cancel()">
+        Annuler
+      </button>
+      <button class="cds--btn cds--btn--primary" style="margin-left: 1rem" (click)="createUser()">
+        Créer
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<cds-placeholder></cds-placeholder>

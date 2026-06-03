@@ -13,5 +13,10 @@ export const routes: Routes = [
     {
         path: 'equipments',
         loadChildren: () => import('./equipments/equiment.route').then(m => m.routes)
+    },
+    {
+        path: 'users',
+        loadChildren: () => import('./users/users.route').then(r => r.routes)
     }
+
 ];

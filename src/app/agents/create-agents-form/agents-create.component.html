@@ -1,0 +1,174 @@
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter create-site-form">
+
+    <form [formGroup]="createUsineForm">
+             <!-- code de l'usine -->
+      <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 5, md: 5, sm: 16 }">
+          <ibm-label>
+            Code de l'usine *
+            <input
+              ibmText
+              name="name"
+              formControlName="code"
+              placeholder="Ex: US-002" />
+          </ibm-label>
+        </div>
+         <!-- Nom du schéma -->
+        <div ibmCol [columnNumbers]="{ lg: 11, md: 11, sm: 16 }">
+          <ibm-label>
+            Nom de l'usine *
+            <input
+              ibmText
+              name="name"
+              formControlName="name"
+              placeholder="Ex: Usine de conception" />
+          </ibm-label>
+        </div>
+      </div>
+
+      <!-- Localisation géographique -->
+      <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <label class="cds--productive-heading-01 ">
+            Localisation géographique
+          </label>
+        </div>
+      </div>
+
+      <div formGroupName="geographicalLocation" ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Pays
+            <input
+              ibmText
+              name="country"
+              formControlName="country"
+              placeholder="Ex: Côte d'Ivoire" />
+          </ibm-label>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Ville
+            <input
+              ibmText
+              name="city"
+              formControlName="city"
+              placeholder="Ex: Abidjan" />
+          </ibm-label>
+        </div>
+      </div>
+
+      <div formGroupName="geographicalLocation" ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <ibm-label>
+            Rue / Adresse
+            <input
+              ibmText
+              name="street"
+              formControlName="street"
+              placeholder="Ex: Boulevard de la Paix" />
+          </ibm-label>
+        </div>
+      </div>
+
+      <!-- Géolocalisation -->
+      <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <label class="cds--productive-heading-01 section-title">
+            Géolocalisation
+          </label>
+        </div>
+      </div>
+
+      <div formGroupName="gpsCoordinate" ibmRow class="create-site-form__r">
+        <div  ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Latitude
+            <input
+              formControlName="latitude"
+              ibmText
+              type="number"
+              name="latitude"
+              placeholder="Ex: 5.3599" />
+          </ibm-label>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Longitude
+            <input
+            formControlName="longitude"
+              ibmText
+              type="number"
+              name="longitude"
+              placeholder="Ex: -4.0082" />
+          </ibm-label>
+        </div>
+      </div>
+
+      
+      <!-- <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <h5 class="cds--productive-heading-01 section-title">
+            Informations de contact
+          </h5>
+        </div>
+      </div> -->
+
+      <!-- <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Nom du Responsable
+            <input
+              ibmText
+              name="country"
+              formControlName="managerFirstName"
+              placeholder="Ex: Côte d'Ivoire" />
+          </ibm-label>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Prenoms du responsable
+            <input
+              ibmText
+              name="city"
+              formControlName="managerLastName"
+              placeholder="Ex: Abidjan" />
+          </ibm-label>
+        </div>
+      </div>
+      <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Numero téléphone
+            <input
+              ibmText
+              name="telephone"
+              formControlName="telephone"
+              placeholder="Ex: 2250000000" />
+          </ibm-label>
+        </div>
+        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+          <ibm-label>
+            Adresse e-mail
+            <input
+              ibmText
+              name="email"
+              formControlName="email"
+              placeholder="Ex: didier@cloudpulse-ci.com" />
+          </ibm-label>
+        </div>
+      </div> -->
+    </form>
+
+      <div ibmRow >
+        <div ibmCol>
+            <button class="cds--btn cds--btn--secondary" [routerLink]="['/schemas']">
+            Annuler
+            </button>
+            <button ibmButton="primary" class="ms-4" (click)="createUsine()">
+            Créer 
+            </button>
+        </div>
+      </div>
+
+</div>

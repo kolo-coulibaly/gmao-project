@@ -44,10 +44,6 @@ export class SchemaList implements OnInit {
 
   ngOnInit(): void {
     this.loadUsines()
-    // this.model.header = [
-    //   new TableHeaderItem({ data: 'Code' }),
-    //   new TableHeaderItem({ data: 'Nom' })
-    // ];
   }
 
 
@@ -56,18 +52,8 @@ export class SchemaList implements OnInit {
       (data) => {
         console.log(data)
          this.usinesList = data
-          // this.prepareData(data)
       }
     )
   }
 
-  prepareData(usine:any[]) {
-
-  }
-
-  openCreateSchemaForm(): void {
-    this.modalService.create({
-      component: CreateSchemaForm
-    });
-  }
 }

@@ -1,13 +1,19 @@
 <div class="card usine-item-card" [routerLink]="['/schemas', item.id, 'details']">
     <div class="card-body">
-        <div>
-            <h4 class="cds--productive-heading-04">
-                <strong>#{{item.code}} / {{item.name}}</strong>
-            </h4>
-        </div>
-        <div>
-            <span class="cds--body-short-01">{{item.geographicalAddress.city}}, {{item.geographicalAddress.country}}</span>
-            <!-- <svg ibmIcon="" size="16" class="action-icon"></svg> -->
+        <div class="card-body">
+            <div>
+                <h4 class="cds--productive-heading-02">{{item.name}}</h4>
+                <small class="cds--body-short-01" for="">#{{item.code}}</small>
+            </div>
+            <div>
+                <ibm-tag type="blue" [skeleton]="skeleton" size="md">
+                    <!-- <div ibmTagIcon>
+                        <svg ibmIcon="settings" size="16"></svg>
+                    </div> -->
+                    {{item.geographicalLocation.city}}, {{item.geographicalLocation.country}}
+                </ibm-tag>
+                <!-- <span class="cds--body-short-01">{{item.geographicalLocation.city}}, {{item.geographicalLocation.country}}</span> -->
+            </div>
         </div>
     </div>
 </div>

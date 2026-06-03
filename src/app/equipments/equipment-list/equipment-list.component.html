@@ -8,30 +8,26 @@
         Consultez, recherchez et créez des équipements.
       </p>
     </div>
+  </div>
 
-    <!-- Icones de vue -->
-    <div class="view-toggle">
-      <svg
-        ibmIcon="user--avatar"
-        size="20"
-        (click)="setViewMode('list')">
-      </svg>
-
-      <svg
-        ibmIcon="Split"
-        size="20"
-        [class.active]="viewMode === 'split'"
-        (click)="setViewMode('split')">
-      </svg>
-
-      <svg
-        ibmIcon="Grid"
-        size="20"
-        [class.active]="viewMode === 'detail'"
-        (click)="setViewMode('detail')">
-      </svg>
+  <!-- Barre icônes de vue -->
+  <div ibmRow class="eq--equipment-list__view-bar">
+    <div ibmCol [columnNumbers]="{ lg: 16, md: 16, sm: 4 }" class="eq--equipment-list__view-bar__col">
+      <div class="view-toggle">
+        <svg ibmIcon="list" size="20"
+          [class.active]="viewMode === 'list'"
+          (click)="setViewMode('list')">
+        </svg>
+        <svg ibmIcon="split-screen" size="20"
+          [class.active]="viewMode === 'split'"
+          (click)="setViewMode('split')">
+        </svg>
+        <svg ibmIcon="grid" size="20"
+          [class.active]="viewMode === 'detail'"
+          (click)="setViewMode('detail')">
+        </svg>
+      </div>
     </div>
-
   </div>
 
   <!-- Tableau -->
@@ -67,10 +63,8 @@
     </div>
   </div>
 
-  <!-- Détails (visible seulement si un équipement est sélectionné) -->
+  <!-- Détails -->
   <div ibmRow *ngIf="selectedEquipment" class="eq--equipment-list__bottom">
-
-    <!-- Détails -->
     <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
       <div class="detail-card">
         <div class="detail-card__header">
@@ -80,7 +74,6 @@
             <svg ibmIcon="close" size="16" class="cds--btn__icon"></svg>
           </button>
         </div>
-
         <div class="detail-card__body">
           <div class="detail-row">
             <p class="cds--label">Code équipement</p>
@@ -121,7 +114,6 @@
             <p class="cds--body-long-01">{{ selectedEquipment.comment }}</p>
           </div>
           <div class="detail-row">
-
             <p class="cds--label">Fabricant</p>
             <p class="cds--body-long-01">{{ selectedEquipment.manufacturer }}</p>
           </div>
@@ -144,36 +136,10 @@
           <div class="detail-row">
             <p class="cds--label">Coût d'installation</p>
             <p class="cds--body-long-01">{{ selectedEquipment.installationCost | number }} FCFA</p>
-            
           </div>
         </div>
       </div>
     </div>
-
-    <!-- Localisation (décommenté si besoin) -->
-    <!-- 
-    <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
-      <div class="detail-card">
-        <div class="detail-card__header">
-          <h4 class="cds--productive-heading-03">Localisation</h4>
-        </div>
-        <div class="detail-card__body">
-          <div class="location-tree">
-            <div *ngFor="let node of locationTree" class="location-tree__node">
-              <div class="location-tree__content">
-                <svg ibmIcon="chevron--right" size="16" class="location-tree__icon"></svg>
-                <div>
-                  <p class="cds--label">{{ node.type }}</p>
-                  <p class="cds--body-long-01">{{ node.name }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    -->
-
   </div>
 
 </div>

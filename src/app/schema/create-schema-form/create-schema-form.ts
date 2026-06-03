@@ -33,15 +33,18 @@ import { UsineService } from '../usine.service';
 export class CreateSchemaForm implements OnInit {
   fb = inject(NonNullableFormBuilder);
   createUsineForm:FormGroup = this.fb.group({
-    code: new FormControl(),
-    name: new FormControl(),
-    telephone: new FormControl(),
-    email: new FormControl('', [Validators.email]),
-    managerFirstName: new FormControl(),
-    managerLastName: new FormControl(),
-    country: new FormControl(),
-    city: new FormControl(),
-    street: new FormControl(),
+    code: new FormControl('', Validators.required),
+    name: new FormControl('', [Validators.required]),
+    geographicalLocation: this.fb.group({
+        country: new FormControl(''),
+        city: new FormControl(),
+        street: new FormControl()
+      }),
+      gpsCoordinate: this.fb.group({
+        latitude: new FormControl(),
+        longitude: new FormControl()
+      })
+    
   })
 
   constructor(private router:Router, private usineSvc:UsineService) {
@@ -61,24 +64,7 @@ export class CreateSchemaForm implements OnInit {
 
   createUsine(): void {
     this.validateFormInput();
-    console.log(this.createUsineForm.value);
-
-    // Construct data
-    const data = {
-      code: this.createUsineForm.value.code,
-      name: this.createUsineForm.value.name,
-      telephone: this.createUsineForm.value.telephone,
-      email: this.createUsineForm.value.email,
-      managerFirstName: this.createUsineForm.value.managerFirstName,
-      managerLastName: this.createUsineForm.value.managerLastName,
-      geographicalAddress: {
-        country: this.createUsineForm.value.country,
-        city: this.createUsineForm.value.city,
-        street: this.createUsineForm.value.street
-      }
-    }
-    
-    this.usineSvc.createSite(data).subscribe(
+    this.usineSvc.createSite(this.createUsineForm.value).subscribe(
       (success) => {this.router.navigateByUrl('/schemas')},
       (error) => console.error(error)
     )

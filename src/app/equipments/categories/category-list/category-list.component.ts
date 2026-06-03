@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { EquipmentService } from '../../equipment.service';
 import { CategoryCreateFormComponent } from '../category-create-form/category-create-form.component';
+import { GlobalIconService } from '../../../core/global-icon.service';
 
 @Component({
   selector: 'app-category-list',
@@ -26,6 +27,7 @@ export class CategoryListComponent implements OnInit{
   @ViewChild('actionsTemplate') actionsTemplate!: TemplateRef<any>
 
   constructor(
+    private globalIconsvc:GlobalIconService,
     private breadcrumSvc:BreadcrumbService,
     private modalService:ModalService, 
     private equipmentSvc:EquipmentService) {}

@@ -1,20 +1,12 @@
 @import 'carbon-components/scss/globals/scss/spacing';
 @import 'carbon-components/scss/globals/scss/typography';
 
-
 .eq--equipment-list {
     // background-color: #fff;
 }
 
-.eq--equipment-list__r2 {
-    background-color: #fff;
-    margin-top: $spacing-02;
-    padding-top: $spacing-05;
-    padding-bottom: $spacing-05;
-}
-
 .eq--equipment-list__header {
-background-color: #fff;
+  background-color: #fff;
   padding-top: $spacing-06;
 }
 
@@ -27,9 +19,26 @@ background-color: #fff;
   margin-bottom: $spacing-06;
 }
 
+.eq--equipment-list__view-bar {
+  background-color: #e0e0e0;
+  padding: $spacing-03 $spacing-05;
+
+  &__col {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+}
+
+.eq--equipment-list__r2 {
+  background-color: #fff;
+  padding-top: $spacing-05;
+  padding-bottom: $spacing-05;
+}
+
 .eq--equipment-list__table {
-    overflow-x: auto;
-    width: 100%;
+  overflow-x: auto;
+  width: 100%;
 }
 
 ::ng-deep .cds--data-table {
@@ -52,7 +61,7 @@ background-color: #fff;
     }
 
     &.active {
-      color: #0f62fe; // bleu IBM
+      color: #0f62fe;
     }
   }
 }
@@ -61,4 +70,3 @@ background-color: #fff;
 ::ng-deep .cds--data-table td {
   white-space: nowrap;
 }
-

@@ -17,7 +17,7 @@ export const navigationItems: NavigationItem[] = [
         route: [''],
         href: '',
         routeExtras: [''],
-        content: "Correctives",
+        content: "Correctives"
       },
       {
         route: [''],
@@ -85,9 +85,42 @@ export const navigationItems: NavigationItem[] = [
 
     ]
   },
+   {
+    type: "menu",
+    title: "Gestion des utlisateurs",
+    menuItems: [
+     
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Agents",
+      },
+      {
+        route: ['users'],
+        href: '',
+        routeExtras: [''],
+        content: "Utilisateurs",
+      },
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Roles",
+      },
+      {
+        route: ['schemas/positions'],
+        href: '',
+        routeExtras: [''],
+        content: "Groupes",
+      }
+
+
+    ]
+  },
   {
     type: "menu",
-    title: "Parametrages",
+    title: "Parametres",
     menuItems: [
       {
         route: ['/schemas'],
@@ -116,38 +149,6 @@ export const navigationItems: NavigationItem[] = [
       }
 
     ]
-  },
-  {
-    type: "menu",
-    title: "Gestion des utlisateurs",
-    menuItems: [
-     
-      {
-        route: ['schemas/positions'],
-        href: '',
-        routeExtras: [''],
-        content: "Agents",
-      },
-      {
-        route: ['schemas/positions'],
-        href: '',
-        routeExtras: [''],
-        content: "Utilisateurs",
-      },
-      {
-        route: ['schemas/positions'],
-        href: '',
-        routeExtras: [''],
-        content: "Roles",
-      },
-      {
-        route: ['schemas/positions'],
-        href: '',
-        routeExtras: [''],
-        content: "Groupes",
-      }
-
-
-    ]
   }
+ 
 ]

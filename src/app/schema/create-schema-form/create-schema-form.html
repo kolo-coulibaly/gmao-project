@@ -3,39 +3,39 @@
     <form [formGroup]="createUsineForm">
              <!-- code de l'usine -->
       <div ibmRow class="create-site-form__r">
-        <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
+        <div ibmCol [columnNumbers]="{ lg: 5, md: 5, sm: 16 }">
           <ibm-label>
             Code de l'usine *
             <input
               ibmText
               name="name"
               formControlName="code"
-              placeholder="Ex: Usine de conception" />
+              placeholder="Ex: US-002" />
           </ibm-label>
         </div>
          <!-- Nom du schéma -->
-        <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
+        <div ibmCol [columnNumbers]="{ lg: 11, md: 11, sm: 16 }">
           <ibm-label>
             Nom de l'usine *
             <input
               ibmText
               name="name"
               formControlName="name"
-              placeholder="Ex: PLURIX Factory" />
+              placeholder="Ex: Usine de conception" />
           </ibm-label>
         </div>
       </div>
 
       <!-- Localisation géographique -->
-      <!-- <div ibmRow class="create-site-form__r">
-        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-          <h5 class="cds--productive-heading-01 section-title">
-            Localisation géographique
-          </h5>
-        </div>
-      </div> -->
-
       <div ibmRow class="create-site-form__r">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <label class="cds--productive-heading-01 ">
+            Localisation géographique
+          </label>
+        </div>
+      </div>
+
+      <div formGroupName="geographicalLocation" ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
           <ibm-label>
             Pays
@@ -58,7 +58,7 @@
         </div>
       </div>
 
-      <div ibmRow class="create-site-form__r">
+      <div formGroupName="geographicalLocation" ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
           <ibm-label>
             Rue / Adresse
@@ -72,19 +72,20 @@
       </div>
 
       <!-- Géolocalisation -->
-      <!-- <div ibmRow class="create-site-form__r">
-        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
-          <h5 class="cds--productive-heading-01 section-title">
-            Géolocalisation
-          </h5>
-        </div>
-      </div> -->
-
       <div ibmRow class="create-site-form__r">
-        <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
+        <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+          <label class="cds--productive-heading-01 section-title">
+            Géolocalisation
+          </label>
+        </div>
+      </div>
+
+      <div formGroupName="gpsCoordinate" ibmRow class="create-site-form__r">
+        <div  ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
           <ibm-label>
             Latitude
             <input
+              formControlName="latitude"
               ibmText
               type="number"
               name="latitude"
@@ -95,6 +96,7 @@
           <ibm-label>
             Longitude
             <input
+            formControlName="longitude"
               ibmText
               type="number"
               name="longitude"
@@ -103,16 +105,16 @@
         </div>
       </div>
 
-       <!-- Localisation géographique -->
-      <div ibmRow class="create-site-form__r">
+      
+      <!-- <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
           <h5 class="cds--productive-heading-01 section-title">
             Informations de contact
           </h5>
         </div>
-      </div>
+      </div> -->
 
-      <div ibmRow class="create-site-form__r">
+      <!-- <div ibmRow class="create-site-form__r">
         <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 4 }">
           <ibm-label>
             Nom du Responsable
@@ -155,7 +157,7 @@
               placeholder="Ex: didier@cloudpulse-ci.com" />
           </ibm-label>
         </div>
-      </div>
+      </div> -->
     </form>
 
       <div ibmRow >
