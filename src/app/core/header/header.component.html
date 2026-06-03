@@ -43,7 +43,7 @@
                     *ngFor="let usine of usines"
                     [active]="usine.name === currentUser.intervention"
                     (click)="selectUsine(usine)">
-                    {{ usine.name }}
+                    {{usine.code}} - {{ usine.name }}
             </ibm-switcher-list-item>
 
             <div class="switcher-group-title">

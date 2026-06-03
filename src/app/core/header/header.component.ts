@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, HostBinding } from '@angular/core';
+import { Component, OnInit, HostBinding, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import Notification20 from '@carbon/icons/es/notification/20';
@@ -24,6 +24,9 @@ import {
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { navigationItems } from './../nav';
 import { GlobalIconService } from '../global-icon.service';
+import { EquipmentService } from '../../equipments/equipment.service';
+import { UsineService } from '../../schema/usine.service';
+import { AppStateService } from '../app-state.service';
 
 @Component({
   selector: 'app-header',
@@ -32,7 +35,8 @@ import { GlobalIconService } from '../global-icon.service';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent implements OnInit {
-
+  appStateStore = inject(AppStateService);
+  currentSite = this.appStateStore.siteValue();
   @HostBinding('class.cds--header') headerClass = true;
   @HostBinding('class.cds--switcher') switcher = true;
 
@@ -45,11 +49,7 @@ export class HeaderComponent implements OnInit {
   usinesPanelOpen = false;
   userPanelOpen = false;
 
-  usines = [
-    { id: '1', name: 'Usine Abidjan' },
-    { id: '2', name: 'Usine Bouaké' },
-    { id: '3', name: 'Usine San Pedro' },
-  ];
+  usines:any[] = [];
 
   currentUser = {
     profile: 'Mon profil',
@@ -57,10 +57,17 @@ export class HeaderComponent implements OnInit {
     intervention: 'Mes interventions',
   };
 
-  constructor(private globalIconSvc:GlobalIconService) {
+  constructor(private globalIconSvc:GlobalIconService, private usineSvc:UsineService) {
   }
 
   ngOnInit(): void {
+    this.appStateStore.site$.subscribe((data) => this.currentSite =  data);
+    this.usineSvc.getUsines().subscribe(
+      (data ) => {
+        this.usines = data;
+        if (this.usines.length > 0) this.appStateStore.changeSiteValue(this.usines[0])
+      }
+    );
     this.navigationItems = navigationItems;
   }
 

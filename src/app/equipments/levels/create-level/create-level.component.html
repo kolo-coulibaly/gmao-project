@@ -1,34 +1,25 @@
 <ibm-modal
-    size="md"
+    size="sm"
     [open]=true
     (overlaySelected)="closeModal()">
     <ibm-modal-header (closeSelect)="closeModal()" [showCloseButton]=true>
         <h2 cdsModalHeaderLabel>Niveau </h2>
-        <h3 cdsModalHeaderHeading>Creer un niveau</h3>
+        <h3 cdsModalHeaderHeading>Ajouter un niveau : {{nextLevel}}</h3>
     </ibm-modal-header>
     <section ibmModalContent [hasForm]=true >
 				<p ibmModalContentText class="cds--modal-content__regular-content modal-text">
 					Definissez les informations de base du niveau de position.
                 </p>
 				<form [formGroup]="createLevelForm" class="">
-                    <div ibmGrid class="">
+                    <div ibmGrid class="p-0">
                         <div ibmRow class="create-level-page__row">
-                             <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 16 }">
-                                <cds-dropdown
-                                    label="Site"
-                                    placeholder="Selectionner le site"
-                                    [invalid]=false
-                                    invalidText="parentLevelInvalidText"
-                                    size="md"
-                                    [warn]=false
-                                    warnText="parentLevelWarnText"
-                                    selectionFeedback="top-after-reopen"
-                                    type="single"
-                                >
-                                <cds-dropdown-list [items]="parentLevelItems"></cds-dropdown-list>
-                                </cds-dropdown>
+                            <div ibmCol [columnNumbers]="{ lg: 16, md: 16, sm: 16 }">
+                                <ibm-text-label>
+                                    Site ou Usine
+                                    <input  ibmText [value]="appStateStore.siteValue().code + ' / ' + appStateStore.siteValue().name" name="level-name" placeholder="" />
+                                </ibm-text-label>
                             </div>
-                            <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 16 }">
+                            <!-- <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 16 }">
                                 <cds-dropdown
                                     label="Niveau parent"
                                     placeholder="Selectionner le niveau parent"
@@ -42,7 +33,7 @@
                                 >
                                 <cds-dropdown-list [items]="parentLevelItems"></cds-dropdown-list>
                                 </cds-dropdown>
-                            </div>
+                            </div> -->
                         </div>
 
                         <!-- <div ibmRow class="create-level-page__row">
@@ -55,13 +46,13 @@
                         </div> -->
                         
 					<div ibmRow class="create-level-page__row">
-                            <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 16 }">
+                            <div ibmCol [columnNumbers]="{ lg: 5, md: 4, sm: 16 }">
                                 <ibm-text-label >
-                                    Niveau
-                                    <input formControlName="number" ibmText  name="level-number" placeholder="Ex: 1" />
+                                    Code
+                                    <input formControlName="code" ibmText  name="level-number" placeholder="Ex: COV-xxxxX" />
                                 </ibm-text-label>
                             </div>
-                            <div ibmCol [columnNumbers]="{ lg: 12, md: 12, sm: 16 }">
+                            <div ibmCol [columnNumbers]="{ lg: 11, md: 12, sm: 16 }">
                                 <ibm-text-label helperText="">
                                     Nom
                                     <input formControlName="name" ibmText name="level-name" placeholder="Saisir le nom du niveau" />

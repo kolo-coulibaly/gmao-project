@@ -132,7 +132,7 @@ export class EquipmentService {
     return this.httpClient.get<any[]>(url);
   }
 
-   // Categories classes REST API call
+   // Create Categories  REST API call
   createCategory(data:any):Observable<any> {
     const url = this.resourcesSvrBaseUrl + "/assets/categories";
     return this.httpClient.post(url, JSON.stringify(data), {
@@ -140,6 +140,7 @@ export class EquipmentService {
     });
   }
 
+  // Get all Categories  REST API call
   getCategories():Observable<any[]> {
      const url = this.resourcesSvrBaseUrl + "/assets/categories"
     return this.httpClient.get<any[]>(url).pipe(
@@ -151,4 +152,34 @@ export class EquipmentService {
       })
     );
   }
+
+  // Get all Level Rest API services
+  getLevels(siteId:string):Observable<any[]> {
+    const url = this.resourcesSvrBaseUrl + `/assets/sites/${siteId}/levels`;
+
+    return this.httpClient.get<any[]>(url).pipe(
+        catchError(err => {
+          if (err instanceof HttpErrorResponse && err.status === 404) {
+            return of([])
+          }
+          throw(err);
+        })
+      )
+  }
+
+  // Add new Level Rest API services
+  addLevel(data:any):Observable<any> {
+    const url = this.resourcesSvrBaseUrl + "/assets/levels";
+    return this.httpClient.post(url, JSON.stringify(data), {
+      headers:{'Content-Type':'application/json'}
+    });
+  }
+
+  // Get next Level of site Rest API services
+  getNextLevelOfSite(siteId:string):Observable<any> {
+    const url = this.resourcesSvrBaseUrl + `/assets/sites/${siteId}/nextlevel`;
+    return this.httpClient.get(url);
+  }
+
+
 }
