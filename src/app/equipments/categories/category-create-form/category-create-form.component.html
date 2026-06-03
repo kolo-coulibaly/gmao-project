@@ -1,5 +1,5 @@
 <ibm-modal
-    size="md"
+    size="sm"
     [open]=true
     (overlaySelected)="closeModal()">
     <ibm-modal-header (closeSelect)="closeModal()" [showCloseButton]=true>
@@ -15,13 +15,13 @@
     
                         
                             <div ibmRow class="category-create-form__row">
-                                    <div ibmCol [columnNumbers]="{ lg: 4, md: 4, sm: 16 }">
+                                    <div ibmCol [columnNumbers]="{ lg: 5, md: 4, sm: 16 }">
                                         <ibm-text-label >
                                             Code
                                             <input formControlName="code"  ibmText  name="coder" placeholder="CXXXXX01" />
                                         </ibm-text-label>
                                     </div>
-                                    <div ibmCol [columnNumbers]="{ lg: 12, md: 12, sm: 16 }">
+                                    <div ibmCol [columnNumbers]="{ lg: 11, md: 12, sm: 16 }">
                                         <ibm-text-label helperText="">
                                             Nom
                                             <input formControlName="name"  ibmText name="level-name" placeholder="Saisir le nom du niveau" />
