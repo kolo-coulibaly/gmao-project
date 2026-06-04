@@ -181,5 +181,4 @@ export class EquipmentService {
     return this.httpClient.get(url);
   }
 
-
 }

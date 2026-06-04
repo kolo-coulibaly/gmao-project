@@ -2,7 +2,7 @@
 @import 'carbon-components/scss/globals/scss/typography';
 
 .create-equipment {
-    background-color: #fff;
+    // background-color: #fff;
     // padding: $spacing-05;
 }
 
@@ -12,7 +12,9 @@
 }
 
 .create-equipment__header {
-  padding-top: $spacing-06;
+  padding-top: $spacing-05;
+  padding-bottom: $spacing-05;
+  background-color: #fff;
 }
 
 .create-equipment__heading {
@@ -24,6 +26,12 @@
   margin-bottom: $spacing-06;
 }
 
+
+.create-equipment__content {
+  margin-top: $spacing-02;
+  // padding: $spacing-01;
+  background-color: #fff;
+}
 
 .full-width-textarea {
     width: 100%;

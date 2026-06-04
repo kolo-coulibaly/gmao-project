@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, Inject, OnInit } from '@angular/core';
-import { ButtonModule, GridModule, IconModule, ModalButtonType, ModalModule, ModalService, PaginationModule, PlaceholderModule, TableHeaderItem, TableItem, TableModel, TableModule, UIShellModule } from 'carbon-components-angular';
-import {BreadcrumbService} from '@shared/breadcrumb.service';
+import { ButtonModule, GridModule, IconModule, ModalModule, ModalService, PaginationModule, PlaceholderModule, TableHeaderItem, TableItem, TableModel, TableModule, UIShellModule } from 'carbon-components-angular';
 import { RouterLink, RouterModule } from '@angular/router';
 import { CreateLevelComponent } from '../create-level/create-level.component';
 import { EquipmentService } from '../../equipment.service';
@@ -30,7 +29,7 @@ export class LevelListComponent implements OnInit{
   ngOnInit() {
     this.appStateSvc.site$.pipe(
       filter(data => data != null),
-      switchMap(data =>this.equpmentSvc.getLevels(data.id))
+      switchMap(data =>this.loadLevelsAsObservable(data.id))
     ).subscribe(
       (levels:any[]) => this.prepareDataTable(levels)
     )
@@ -44,6 +43,11 @@ export class LevelListComponent implements OnInit{
     
   }
 
+  private loadLevelsAsObservable(siteId:string):Observable<any[]> {
+    this.skeleton = true
+    return this.equpmentSvc.getLevels(siteId);
+  }
+
   prepareDataTable(levels:any[]) {
     let items: TableItem[][] = [];
 
@@ -55,9 +59,11 @@ export class LevelListComponent implements OnInit{
         new TableItem({data: level.siteId.code}),
         new TableItem({data: level.siteId.id})
       ])
-
-      this.model.data = items;
     }
+    this.model.data = items;
+    
+    setInterval(() =>this.skeleton = false , 5000)
+    
   }
 
   getPage(page: number) {

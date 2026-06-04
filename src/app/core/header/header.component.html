@@ -41,7 +41,7 @@
              <hr class="bx--switcher__divider">
              <ibm-switcher-list-item
                     *ngFor="let usine of usines"
-                    [active]="usine.name === currentUser.intervention"
+                    [active]="usine.id === usineSelected?.id"
                     (click)="selectUsine(usine)">
                     {{usine.code}} - {{ usine.name }}
             </ibm-switcher-list-item>

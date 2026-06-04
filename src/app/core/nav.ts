@@ -129,7 +129,7 @@ export const navigationItems: NavigationItem[] = [
         content: "Usines",
       },
       {
-        route: ['schemas/positions'],
+        route: ['equipments/manufacturers'],
         href: '',
         routeExtras: [''],
         content: "Fournsseurs",
