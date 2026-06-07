@@ -68,20 +68,17 @@
             <p class="cds--body-long-01">{{ selectedUser.email }}</p>
           </div>
           <div class="detail-row">
-            <p class="cds--label">Département</p>
-            <p class="cds--body-long-01">{{ selectedUser.departement }}</p>
-          </div>
-          <div class="detail-row">
             <p class="cds--label">Rôle</p>
             <p class="cds--body-long-01">{{ selectedUser.role }}</p>
           </div>
+          
+
+          
           <div class="detail-row">
-            <p class="cds--label">Statut</p>
-            <ibm-tag [type]="getTagType(selectedUser.actif)">
-              {{ selectedUser.actif ? 'Actif' : 'Inactif' }}
-            </ibm-tag>
+            <p class="cds--label">Date d'embauche</p>
+            <p class="cds--body-long-01">{{ selectedUser.dateEmbauche }}</p>
           </div>
-          <div class="detail-row">
+
             <p class="cds--label">Date de création</p>
             <p class="cds--body-long-01">{{ selectedUser.dateCreation }}</p>
           </div>
@@ -89,5 +86,3 @@
       </div>
     </div>
   </div>
-
-</div>

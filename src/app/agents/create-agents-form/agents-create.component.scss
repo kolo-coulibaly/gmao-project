@@ -1,0 +1,31 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
+.agent-create-page {
+  padding: $spacing-03;
+}
+
+.agent-create-page__header {
+  padding-top: $spacing-06;
+  background-color: #fff;
+}
+
+.agent-create-page__heading {
+  margin-bottom: $spacing-03;
+}
+
+.agent-create-page__subheading {
+  color: var(--cds-text-secondary, #525252);
+  margin-bottom: $spacing-06;
+}
+
+.agent-create-page__content {
+  padding-top: $spacing-05;
+  padding-bottom: $spacing-05;
+  margin-top: $spacing-02;
+  background-color: #fff;
+}
+
+.create-agent-form__r {
+  margin-bottom: $spacing-04;
+}

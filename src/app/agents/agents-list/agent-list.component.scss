@@ -1,0 +1,63 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
+.agt--agents-list {
+  // background-color: #fff;
+}
+
+.agt--agents-list__header {
+  background-color: #fff;
+  padding-top: $spacing-06;
+}
+
+.agt--agents-list__heading {
+  margin-bottom: $spacing-03;
+}
+
+.agt--agents-list__subheading {
+  color: var(--cds-text-secondary, #525252);
+  margin-bottom: $spacing-06;
+}
+
+.agt--agents-list__r2 {
+  background-color: #fff;
+  margin-top: $spacing-02;
+  padding-top: $spacing-05;
+  padding-bottom: $spacing-05;
+}
+
+::ng-deep .cds--data-table {
+  min-width: 1000px;
+  table-layout: auto;
+}
+
+::ng-deep .cds--data-table th,
+::ng-deep .cds--data-table td {
+  white-space: nowrap;
+}
+
+.detail-card {
+  background-color: #fff;
+  padding: $spacing-05;
+  margin-top: $spacing-05;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-05;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: $spacing-03;
+  }
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: $spacing-03 0;
+  border-bottom: 1px solid #f4f4f4;
+
+  p {
+    margin: 0;
+  }
+}

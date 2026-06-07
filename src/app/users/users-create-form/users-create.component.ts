@@ -10,7 +10,8 @@ import {
   InputModule, 
   ModalModule, 
   PlaceholderModule, 
-  UIShellModule 
+  UIShellModule,
+  DatePickerModule
 } from 'carbon-components-angular';
 
 @Component({
@@ -28,7 +29,8 @@ import {
     InputModule, 
     DropdownModule,
     ComboBoxModule,
-    ButtonModule
+    ButtonModule,
+    DatePickerModule
   ],
   templateUrl: './users-create.component.html',
   styleUrl: './users-create.component.scss'
@@ -60,10 +62,10 @@ export class CreateUserFormComponent implements OnInit {
       email: ['', [Validators.required, Validators.email]],
       motDePasse: ['', [Validators.required, Validators.minLength(8)]],
       confirmerMotDePasse: ['', Validators.required],
-      departement: [''],
       role: ['', Validators.required],
+      fonction: ['', Validators.required],
+      dateEmbauche: ['', Validators.required],
       telephone: [''],
-      actif: [true],
     });
   }
 
@@ -86,6 +88,7 @@ export class CreateUserFormComponent implements OnInit {
       id: Date.now().toString(),
       dateCreation: new Date().toISOString().split('T')[0]
     };
+    
     console.log('Utilisateur créé :', userData);
     this.router.navigate(['/users']);
   }

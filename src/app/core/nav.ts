@@ -91,7 +91,7 @@ export const navigationItems: NavigationItem[] = [
     menuItems: [
      
       {
-        route: ['schemas/positions'],
+        route: ['agents'],
         href: '',
         routeExtras: [''],
         content: "Agents",

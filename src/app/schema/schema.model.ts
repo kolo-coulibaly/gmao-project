@@ -37,3 +37,4 @@ export interface GeographicalLocation {
     street:string;
 }
 
+

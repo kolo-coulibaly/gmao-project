@@ -37,3 +37,4 @@ export interface Characteristic {
     supplyVotage:number;
 }
 
+

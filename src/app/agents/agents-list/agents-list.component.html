@@ -1,0 +1,99 @@
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter agt--agents-list">
+
+  <!-- En-tête -->
+  <div ibmRow class="agt--agents-list__header">
+    <div ibmCol [columnNumbers]="{ lg: 10, md: 6, sm: 4 }">
+      <h3 class="cds--productive-heading-04 agt--agents-list__heading">Gestion des agents</h3>
+      <p class="cds--body-long-01 agt--agents-list__subheading">
+        Consultez, recherchez et gérez les agents.
+      </p>
+    </div>
+  </div>
+
+  <!-- Tableau -->
+  <div ibmRow class="agt--agents-list__r2">
+    <div ibmCol [columnNumbers]="{ lg: 16, md: 16, sm: 16 }">
+      <ibm-table-container>
+        <ibm-table-toolbar [model]="model" [batchText]="batchText" #toolbar>
+          <ibm-table-toolbar-actions>
+            <button ibmButton="danger--ghost">
+              Supprimer
+              <svg ibmIcon="trash-can" size="16" class="cds--btn__icon"></svg>
+            </button>
+          </ibm-table-toolbar-actions>
+          <ibm-table-toolbar-content *ngIf="!toolbar.selected">
+            <ibm-table-toolbar-search [expandable]="true"></ibm-table-toolbar-search>
+            <button [routerLink]="['/agents/create']" ibmButton="primary" size="md">
+              Créer un agent
+              <svg ibmIcon="add" size="20" class="cds--btn__icon"></svg>
+            </button>
+          </ibm-table-toolbar-content>
+        </ibm-table-toolbar>
+
+        <ibm-table
+            [model]="model"
+            [showSelectionColumn]="showSelectionColumn"
+            [striped]="false"
+            [stickyHeader]="stickyHeader"
+            [skeleton]="skeleton">
+        </ibm-table>
+
+        <ibm-pagination [model]="model" (selectPage)="selectPage($event)"></ibm-pagination>
+      </ibm-table-container>
+    </div>
+  </div>
+
+  <!-- Détails -->
+  <div ibmRow *ngIf="selectedAgent" class="agt--agents-list__bottom">
+    <div ibmCol [columnNumbers]="{ lg: 8, md: 8, sm: 4 }">
+      <div class="detail-card">
+        <div class="detail-card__header">
+          <h4 class="cds--productive-heading-03">Détails</h4>
+          <button ibmButton="ghost" size="sm" (click)="clearSelection()">
+            Fermer
+            <svg ibmIcon="close" size="16" class="cds--btn__icon"></svg>
+          </button>
+        </div>
+        <div class="detail-card__body">
+          <div class="detail-row">
+            <p class="cds--label">Code</p>
+            <p class="cds--body-long-01">{{ selectedAgent.code }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Nom et Prénoms</p>
+            <p class="cds--body-long-01">{{ selectedAgent.nomPrenoms}}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Nom d'utilisateur</p>
+            <p class="cds--body-long-01">{{ selectedAgent.nomUser}}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Email</p>
+            <p class="cds--body-long-01">{{ selectedAgent.email }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Classe</p>
+            <p class="cds--body-long-01">{{ selectedAgent.classe }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Spécialité</p>
+            <p class="cds--body-long-01">{{ selectedAgent.specialite }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Fonction</p>
+            <p class="cds--body-long-01">{{ selectedAgent.fonction }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Département</p>
+            <p class="cds--body-long-01">{{ selectedAgent.departement }}</p>
+          </div>
+          <div class="detail-row">
+            <p class="cds--label">Date d'embauche</p>
+            <p class="cds--body-long-01">{{ selectedAgent.dateEmbauche }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

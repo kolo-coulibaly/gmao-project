@@ -1,9 +1,38 @@
 @import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
+.user-create-page {
+  padding: $spacing-03;
+}
+
+.user-create-page__header {
+  padding-top: $spacing-06;
+  background-color: #fff;
+}
+
+.user-create-page__heading {
+  margin-bottom: $spacing-03;
+}
+
+.user-create-page__subheading {
+  color: var(--cds-text-secondary, #525252);
+  margin-bottom: $spacing-06;
+}
+
+.user-create-page__content {
+  padding-top: $spacing-05;
+  padding-bottom: $spacing-05;
+  margin-top: $spacing-02;
+  background-color: #fff;
+}
 
 .create-user-form__r {
   margin-bottom: $spacing-04;
 }
 
-.create-user-form__actions {
-  margin-top: $spacing-07;
+.create-user-form__r {
+  .cds--col {
+    display: flex;
+    flex-direction: column;
+  }
 }

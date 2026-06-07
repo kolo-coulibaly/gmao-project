@@ -18,17 +18,7 @@ import {
 } from 'carbon-components-angular';
 import { GridModule } from 'carbon-components-angular/grid';
 import { CreateUserFormComponent } from '../users-create-form/users-create.component';
-
-export interface User {
-  id: string;
-  nom: string;
-  prenom: string;
-  email: string;
-  departement: string;
-  role: string;
-  actif: boolean;
-  dateCreation: string;
-}
+import { User } from '../users.model';
 
 @Component({
   selector: 'app-users-list',
@@ -66,48 +56,7 @@ export class UsersListComponent implements OnInit, AfterViewInit {
   };
 
   // Données mockées
-  private users: User[] = [
-    {
-      id: '1',
-      nom: 'KOUASSI',
-      prenom: 'Jean',
-      email: 'jean.kouassi@gmao.ci',
-      departement: 'Maintenance',
-      role: 'Maintenancier',
-      actif: true,
-      dateCreation: '2024-01-10'
-    },
-    {
-      id: '2',
-      nom: 'BAMBA',
-      prenom: 'Aminata',
-      email: 'aminata.bamba@gmao.ci',
-      departement: 'Méthodes',
-      role: 'Ingénieur méthode',
-      actif: true,
-      dateCreation: '2024-02-15'
-    },
-    {
-      id: '3',
-      nom: 'KONÉ',
-      prenom: 'Ibrahim',
-      email: 'ibrahim.kone@gmao.ci',
-      departement: 'Production',
-      role: 'Opérateur',
-      actif: false,
-      dateCreation: '2024-03-20'
-    },
-    {
-      id: '4',
-      nom: 'DIALLO',
-      prenom: 'Fatou',
-      email: 'fatou.diallo@gmao.ci',
-      departement: 'IT',
-      role: 'Technicien IT',
-      actif: true,
-      dateCreation: '2024-04-05'
-    }
-  ];
+  private users: User[] = [];
 
   constructor(
     @Inject(ModalService) protected modalService: ModalService,
@@ -119,9 +68,8 @@ export class UsersListComponent implements OnInit, AfterViewInit {
       new TableHeaderItem({ data: 'Nom' }),
       new TableHeaderItem({ data: 'Prénom' }),
       new TableHeaderItem({ data: 'Email' }),
-      new TableHeaderItem({ data: 'Departement' }),
       new TableHeaderItem({ data: 'Role' }),
-      new TableHeaderItem({ data: 'Statut' }),
+      new TableHeaderItem({ data: 'Date d\'embauche' }),
       new TableHeaderItem({ data: 'Date de création' }),
     ];
   }
@@ -135,9 +83,8 @@ export class UsersListComponent implements OnInit, AfterViewInit {
       new TableItem({ data: u.nom }),
       new TableItem({ data: u.prenom }),
       new TableItem({ data: u.email }),
-      new TableItem({ data: u.departement }),
       new TableItem({ data: u.role }),
-      new TableItem({ data: u.actif ? 'Actif' : 'Inactif' }),
+      new TableItem({ data: u.dateEmbauche }),
       new TableItem({ data: u.dateCreation }),
     ]);
 
