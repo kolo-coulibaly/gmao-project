@@ -42,4 +42,8 @@ export const routes:Routes = [
         path: 'levels',
         loadComponent: () => import('./levels/level-list/level-list.component').then(c =>c.LevelListComponent)
     },
+    {
+        path: 'manufacturers',
+        loadComponent: () => import('./manufacturers/mannufacturer-list/mannufacturer-list.component').then(c =>c.MannufacturerListComponent)
+    }
 ]

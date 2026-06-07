@@ -1,0 +1,85 @@
+<ibm-modal size="md" [open]=true (overlaySelected)="closeModal()">
+    <ibm-modal-header (closeSelect)="closeModal()" [showCloseButton]=true>
+        <h2 cdsModalHeaderLabel>Fournisseurs </h2>
+        <h3 cdsModalHeaderHeading>Ajouter un fournisseur d'equipement</h3>
+    </ibm-modal-header>
+    <section ibmModalContent [hasForm]=true>
+        <p ibmModalContentText class="cds--modal-content__regular-content modal-text">
+            Veuillez remplir le formulaire pour ajouter un nouveau fournisseur.
+        </p>
+        <form [formGroup]="addManufacturerForm" class="">
+            <div ibmGrid class="p-0">
+                <div ibmRow class="manufactuer-create-form__row">
+                    <div ibmCol [columnNumbers]="{ lg: 5, md: 4, sm: 16 }">
+                        <ibm-text-label>
+                            Code
+                            <input formControlName="code" ibmText name="coder" placeholder="CXXXXX01" />
+                        </ibm-text-label>
+                    </div>
+                    <div ibmCol [columnNumbers]="{ lg: 11, md: 12, sm: 16 }">
+                        <ibm-text-label helperText="">
+                            Nom
+                            <input formControlName="name" ibmText name="level-name"
+                                placeholder="" />
+                        </ibm-text-label>
+                    </div>
+                </div>
+                <div ibmRow class="manufactuer-create-form__row">
+                    <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 16 }">
+                        <ibm-text-label>
+                            Langue
+                            <input formControlName="langKey" ibmText name="coder" placeholder="CXXXXX01" />
+                        </ibm-text-label>
+                    </div>
+                    <div ibmCol [columnNumbers]="{ lg: 8, md: 12, sm: 16 }">
+                        <ibm-text-label helperText="">
+                            Dévise
+                            <input formControlName="currency" ibmText name="level-name"
+                                placeholder="" />
+                        </ibm-text-label>
+                    </div>
+                </div>
+                <div ibmRow class="manufactuer-create-form__row">
+                    <div ibmCol [columnNumbers]="{ lg: 16, md: 8, sm: 4 }">
+                        <label class="cds--productive-heading-01 ">
+                            Representant(e)
+                        </label>
+                    </div>
+                </div>
+                <div ibmRow class="manufactuer-create-form__row">
+                    <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 16 }">
+                        <ibm-text-label>
+                            Nom
+                            <input formControlName="representativeFirstName" ibmText name="coder" placeholder="" />
+                        </ibm-text-label>
+                    </div>
+                    <div ibmCol [columnNumbers]="{ lg: 8, md: 12, sm: 16 }">
+                        <ibm-text-label helperText="">
+                            Prénoms
+                            <input formControlName="representativeLastName" ibmText name="level-name" placeholder="" />
+                        </ibm-text-label>
+                    </div>
+                </div>
+                <div ibmRow class="manufactuer-create-form__row">
+                    <div ibmCol [columnNumbers]="{ lg: 8, md: 4, sm: 16 }">
+                        <ibm-text-label>
+                            Téléphone
+                            <input formControlName="representativeTelephone" ibmText name="coder" placeholder="" />
+                        </ibm-text-label>
+                    </div>
+                    <div ibmCol [columnNumbers]="{ lg: 8, md: 12, sm: 16 }">
+                        <ibm-text-label helperText="">
+                            Adresse e-mail
+                            <input formControlName="representativeEmail" ibmText name="level-name" placeholder="" />
+                        </ibm-text-label>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </section>
+    <ibm-modal-footer>
+        <button class="cds--btn cds--btn--secondary" (click)="closeModal()">Annuler</button>
+        <button class="cds--btn cds--btn--primary" modal-primary-focus (click)="submitForm()">Créer</button>
+    </ibm-modal-footer>
+</ibm-modal>

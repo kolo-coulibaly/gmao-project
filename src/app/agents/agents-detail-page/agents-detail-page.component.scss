@@ -1,0 +1,32 @@
+@import 'carbon-components/scss/globals/scss/spacing';
+@import 'carbon-components/scss/globals/scss/typography';
+
+.agents-detail {
+    // background-color: #fff;
+    // padding: $spacing-05;
+}
+.agents-detail__header {
+    padding: $spacing-05;
+    background-color: #fff;
+}
+
+.agents-detail__content {
+    
+    background-color: #f4f4f4;
+    padding-left: 0px;
+    // margin: $spacing-05;
+
+}
+
+
+::ng-deep .cds--tabs {
+    background-color: #fff;
+}   
+
+::ng-deep .cds--col {
+    padding-inline: 0px;
+}
+
+::ng-deep .cds--tab-content {
+    padding-left: 0px;
+}

@@ -12,3 +12,4 @@ import { CreateEquipmentFormComponent } from '../create-equipment-form/create-eq
 export class EquipmentDetailsPageComponent {
 
 }
+

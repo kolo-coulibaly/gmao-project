@@ -50,6 +50,7 @@ export class HeaderComponent implements OnInit {
   userPanelOpen = false;
 
   usines:any[] = [];
+  usineSelected:any;
 
   currentUser = {
     profile: 'Mon profil',
@@ -65,7 +66,13 @@ export class HeaderComponent implements OnInit {
     this.usineSvc.getUsines().subscribe(
       (data ) => {
         this.usines = data;
-        if (this.usines.length > 0) this.appStateStore.changeSiteValue(this.usines[0])
+        if (!this.currentSite) {
+          if (this.usines.length > 0) {
+            console.log(this.usines[0])
+            this.selectUsine(this.usines[0]);
+          }
+        }
+        
       }
     );
     this.navigationItems = navigationItems;
@@ -81,8 +88,9 @@ export class HeaderComponent implements OnInit {
     if (this.userPanelOpen) this.usinesPanelOpen = false;
   }
 
-  selectUsine(usine: { id: string; name: string }): void {
-    //this.currentUser.usine = usine.name;
+  selectUsine(site:any): void {
+    this.usineSelected =  site;
+    this.appStateStore.changeSiteValue(this.usineSelected)
     this.usinesPanelOpen = false;
   }
 

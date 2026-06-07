@@ -1,0 +1,42 @@
+<div ibmGrid class="cds--grid--full-width cds--grid--no-gutter agent-details">
+
+    <!-- En-tête -->
+    <div ibmRow class="agent-details__header">
+        <div ibmCol >
+            <h3 class="cds--productive-heading-04 agent-details__heading">
+                #AG-001 / KOUASSI Jean Marie
+            </h3>
+            <p class="cds--body-long-01 agent-details__subheading">
+                Consultez et gérez les informations de l'agent.
+            </p>
+        </div>
+    </div>
+
+    <div ibmRow class="agent-details__content">
+        <div ibmCol>
+            <cds-tabs type="contained" [followFocus]='true' [isNavigation]=false [cacheActive]=true>
+                <cds-tab heading="Informations générales" [tabContent]="informations"></cds-tab>
+                <cds-tab heading="Compétences" [tabContent]="competences"></cds-tab>
+                <cds-tab heading="Interventions" [tabContent]="interventions"></cds-tab>
+                <cds-tab heading="Historiques" [tabContent]="historiques"></cds-tab>
+            </cds-tabs>
+        </div>
+    </div>
+
+</div>
+
+<ng-template #informations>
+    Informations générales
+</ng-template>
+
+<ng-template #competences>
+    Compétences
+</ng-template>
+
+<ng-template #interventions>
+    Interventions
+</ng-template>
+
+<ng-template #historiques>
+    Historiques
+</ng-template>

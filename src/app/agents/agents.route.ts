@@ -8,6 +8,10 @@ export const routes:Routes = [
     {
         path: 'create',
         loadComponent: () => import('./create-agents-form/agents.create.component').then(c => c.AgentsCreateComponent)
+    },
+    {
+        path: 'detail-page',
+        loadComponent: () => import('./agents-detail-page/agents-detail-page.component').then(c => c.AgentsDetailPageComponent)
     }
    
 ]
